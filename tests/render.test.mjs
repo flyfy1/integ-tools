@@ -34,8 +34,8 @@ test('all localized routes mount with the already-loaded comments SDK', async ()
     await act(async () => root.render(createElement(App)));
     for (const locale of locales) {
       await navigate(`/${locale}/`);
-      assert.equal(document.querySelectorAll('.catalog article').length, 65);
-      assert.equal(document.querySelectorAll('.card-category svg[aria-hidden="true"]').length, 65);
+      assert.equal(document.querySelectorAll('.catalog article').length, tools.length);
+      assert.equal(document.querySelectorAll('.card-category svg[aria-hidden="true"]').length, tools.length);
       assert.equal(document.querySelectorAll('.trust-column svg[aria-hidden="true"]').length, 3);
       assert.equal(document.querySelector('.hero-art').getAttribute('alt'), '');
       const t = copy[locale];
@@ -63,7 +63,7 @@ test('all localized routes mount with the already-loaded comments SDK', async ()
       await act(async () => { setValue.call(search, 'zzzz-no-matching-tool'); search.dispatchEvent(new window.Event('input', { bubbles: true })); });
       assert.equal(document.querySelectorAll('.catalog article').length, 0);
       await act(async () => { setValue.call(search, ''); search.dispatchEvent(new window.Event('input', { bubbles: true })); });
-      assert.equal(document.querySelectorAll('.catalog article').length, 65);
+      assert.equal(document.querySelectorAll('.catalog article').length, tools.length);
       for (const tool of tools) {
         await navigate(`/${locale}/${tool.slug}/`);
         assert.equal(document.querySelector('.tool-hero .time-sensitive')?.textContent ?? null, tool.category === 'ai' ? t.timeSensitive : null);
