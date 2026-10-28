@@ -220,3 +220,22 @@ export function redactPii(text: string, replacement = "[REDACTED]"): string {
   ensureText(text, "Text"); ensureText(replacement, "Replacement"); if (!replacement) throw new Error("Replacement cannot be empty.");
   return text.replace(/\bBearer\s+[A-Za-z0-9._~+\-/]+=*\b/gi, `Bearer ${replacement}`).replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, replacement).replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, replacement).replace(/\b(?:\+?\d[\d .()-]{7,}\d)\b/g, replacement).replace(/\b(?:\d[ -]*?){13,19}\b/g, replacement);
 }
+
+/** Escapes non-ASCII and control characters as JSON/JavaScript-valid \uXXXX sequences (astral characters become surrogate pairs). */
+export function unicodeEscape(text: string): string {
+  ensureText(text, "Text");
+  let out = "";
+  for (let i = 0; i < text.length; i++) { const code = text.charCodeAt(i); out += code > 0x7e || code < 0x20 ? `\\u${code.toString(16).padStart(4, "0")}` : text[i]; }
+  return out;
+}
+
+/** Decodes \uXXXX, \u{X…} and common single-character escapes. Unknown backslash sequences are kept as-is. */
+export function unicodeUnescape(text: string): string {
+  ensureText(text, "Text");
+  const simple: Record<string, string> = { n: "\n", r: "\r", t: "\t", b: "\b", f: "\f", '"': '"', "\\": "\\", "/": "/" };
+  return text.replace(/\\(?:u\{([0-9a-fA-F]{1,6})\}|u([0-9a-fA-F]{4})|([nrtbf"\\/]))/g, (match, braced?: string, fixed?: string, ch?: string) => {
+    if (braced) { const cp = parseInt(braced, 16); if (cp > 0x10ffff) throw new Error(`Code point out of range: U+${braced.toUpperCase()}`); return String.fromCodePoint(cp); }
+    if (fixed) return String.fromCharCode(parseInt(fixed, 16));
+    return ch ? simple[ch] : match;
+  });
+}

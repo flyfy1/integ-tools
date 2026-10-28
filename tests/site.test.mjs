@@ -51,3 +51,4 @@ test("AI Cost Lab notices appear only on the three billing tools in every built 
     } finally { catalog.window.close(); }
   }
 });
+test("unicode escape round-trips and stays JSON-valid",async()=>{const {unicodeEscape,unicodeUnescape}=await import("../src/engines/developer.ts");const sample="Hello 世界 مرحبا 😀";const enc=unicodeEscape(sample);assert.equal(unicodeUnescape(enc),sample);assert.equal(JSON.parse('"'+enc+'"'),sample);assert.equal(unicodeUnescape("\\u{1F600}"),"😀");assert.doesNotThrow(()=>unicodeUnescape("C:\\\\x"));assert.equal(unicodeUnescape("\\\\u0041"),"\\u0041");assert.throws(()=>unicodeUnescape("\\u{110000}"));const engine=getDeveloperEngine("unicode");assert.equal(await engine.run({input:await engine.run({input:engine.example,secondary:"",option:"encode"}),secondary:"",option:"decode"}),engine.example)});
