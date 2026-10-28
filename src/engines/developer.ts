@@ -215,10 +215,20 @@ export function validateJsonLines(jsonl: string): unknown[] { ensureText(jsonl, 
 /** A transparent heuristic token estimate suitable for sizing prompts, not billing. */
 export function estimateTokens(text: string): { tokens: number; method: string } { const value = ensureText(text, "Text"); if (!value) return { tokens: 0, method: "0 tokens for empty input" }; const cjk = (value.match(/[\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af]/g) || []).length; const other = value.length - cjk; return { tokens: Math.ceil(cjk * 1.5 + other / 4), method: "heuristic: ~1 token per 4 non-CJK characters; ~1.5 per CJK character" }; }
 
-/** Redacts common emails, phone numbers, IPv4 addresses, payment-card numbers and Bearer tokens. */
+/** Redacts Bearer tokens, JWTs, common API keys (OpenAI/Anthropic, GitHub, AWS, Slack, Google), emails, phone numbers, IPv4 addresses and payment-card numbers. */
 export function redactPii(text: string, replacement = "[REDACTED]"): string {
   ensureText(text, "Text"); ensureText(replacement, "Replacement"); if (!replacement) throw new Error("Replacement cannot be empty.");
-  return text.replace(/\bBearer\s+[A-Za-z0-9._~+\-/]+=*\b/gi, `Bearer ${replacement}`).replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, replacement).replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, replacement).replace(/\b(?:\+?\d[\d .()-]{7,}\d)\b/g, replacement).replace(/\b(?:\d[ -]*?){13,19}\b/g, replacement);
+  const secrets = [
+    /\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*/g,
+    /\bsk-(?:ant-|proj-)?[A-Za-z0-9_-]{16,}/g,
+    /\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})/g,
+    /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/g,
+    /\bxox[abposr]-[A-Za-z0-9-]{10,}/g,
+    /\bAIza[0-9A-Za-z_-]{35}/g,
+  ];
+  let out = text.replace(/\bBearer\s+[A-Za-z0-9._~+\-/]+=*/gi, `Bearer ${replacement}`);
+  for (const pattern of secrets) out = out.replace(pattern, replacement);
+  return out.replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, replacement).replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, replacement).replace(/\b(?:\+?\d[\d .()-]{7,}\d)\b/g, replacement).replace(/\b(?:\d[ -]*?){13,19}\b/g, replacement);
 }
 
 /** Escapes non-ASCII and control characters as JSON/JavaScript-valid \uXXXX sequences (astral characters become surrogate pairs). */
