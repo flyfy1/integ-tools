@@ -249,3 +249,17 @@ export function unicodeUnescape(text: string): string {
     return ch ? simple[ch] : match;
   });
 }
+
+/** WCAG contrast between two #rgb / #rrggbb colors. */
+export function colorContrast(foreground: string, background: string): string {
+  const rgb = (value: string) => {
+    let hex = ensureText(value, "Color").trim().replace(/^#/, "");
+    if (/^[0-9a-f]{3}$/i.test(hex)) hex = [...hex].map((c) => c + c).join("");
+    if (!/^[0-9a-f]{6}$/i.test(hex)) throw new Error("Colors must be #rgb or #rrggbb hex.");
+    return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  };
+  const luminance = (channels: number[]) => channels.map((v) => v / 255).map((v) => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const fg = rgb(foreground), [light, dark] = [luminance(fg), luminance(rgb(background))].sort((x, y) => y - x);
+  const ratio = (light + 0.05) / (dark + 0.05);
+  return `RGB: ${fg.join(", ")}\nContrast: ${ratio.toFixed(2)}:1\nWCAG AA normal text: ${ratio >= 4.5 ? "Pass" : "Fail"}\nWCAG AA large text: ${ratio >= 3 ? "Pass" : "Fail"}`;
+}

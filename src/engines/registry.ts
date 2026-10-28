@@ -1,4 +1,4 @@
-import { base32Decode, base32Encode, binaryToText, calculateSubnet, convertNumberBase, estimateDownloadTime, estimateTokens, formatSql, formatXml, getJsonPath, jsonToTypeScript, loremIpsum, lookupHttpStatus, lookupMimeType, markdownToHtml, parseQueryString, parseUserAgent, redactPii, textToBinary, unicodeEscape, unicodeUnescape, validateJsonLines } from "./developer.ts";
+import { base32Decode, base32Encode, binaryToText, calculateSubnet, colorContrast, convertNumberBase, estimateDownloadTime, estimateTokens, formatSql, formatXml, getJsonPath, jsonToTypeScript, loremIpsum, lookupHttpStatus, lookupMimeType, markdownToHtml, parseQueryString, parseUserAgent, redactPii, textToBinary, unicodeEscape, unicodeUnescape, validateJsonLines } from "./developer.ts";
 
 export type EngineInput = { input: string; secondary: string; option: string };
 export type EngineDefinition = { example: string; secondaryExample?: string; options?: string[]; secondaryLabel?: string; run: (input: EngineInput) => string | Promise<string> };
@@ -23,6 +23,7 @@ export const developerEngines: Record<string, EngineDefinition> = {
   downloadtime: { example: "1024", secondaryExample: "100", secondaryLabel: "Connection speed (Mbps)", run: ({ input, secondary }) => json(estimateDownloadTime(Number(input) * 1024 * 1024, Number(secondary))) },
   tokens: { example: "Estimate how much context this multilingual prompt may use. 你好，世界。", run: ({ input }) => json(estimateTokens(input)) },
   unicode: { example: "Hello 世界 مرحبا", options: ["encode", "decode"], run: ({ input, option }) => option === "decode" ? unicodeUnescape(input) : unicodeEscape(input) },
+  color: { example: "#111827", secondaryExample: "#ffffff", secondaryLabel: "Background", run: ({ input, secondary }) => colorContrast(input, secondary || "#ffffff") },
   redactor: { example: "Email ada@example.com, call +1 (415) 555-0123, server 192.168.1.10, Bearer eyJhbGciOiJIUzI1NiJ9.payload.signature", run: ({ input }) => redactPii(input) },
 };
 
