@@ -2,6 +2,7 @@ import { locales } from './i18n';
 import { tools } from './tools';
 
 const measurementId = 'G-G9R5B7MNQX';
+const GA_ROLLUP_ID = 'G-S3SWEL5RC8'; // shared integ.life all-sites rollup property
 const productionHost = 'tools.integ.life';
 const publicPaths = new Set(['/', ...locales.flatMap(locale => [
   `/${locale}/`, ...tools.map(tool => `/${locale}/${tool.slug}/`),
@@ -26,19 +27,21 @@ export function startAnalytics(win: AnalyticsWindow = window) {
   function gtag(..._args: unknown[]) { win.dataLayer!.push(arguments); }
   gtag('js', new Date());
   gtag('set', { allow_google_signals: false, allow_ad_personalization_signals: false });
-  gtag('config', measurementId, {
+  const config = {
     send_page_view: false,
     page_location: `https://${productionHost}${analyticsPath(win.location.pathname)}`,
     page_referrer: '',
     page_title: 'Integ Tools',
-  });
+  };
+  gtag('config', measurementId, config);
+  gtag('config', GA_ROLLUP_ID, config);
   let previous = '';
   const track = () => {
     const path = analyticsPath(win.location.pathname);
     if (path === previous) return;
     previous = path;
     gtag('set', { page_location: `https://${productionHost}${path}`, page_referrer: '', page_title: 'Integ Tools' });
-    gtag('event', 'page_view', { send_to: measurementId, page_location: `https://${productionHost}${path}`, page_referrer: '', page_title: 'Integ Tools' });
+    gtag('event', 'page_view', { send_to: [measurementId, GA_ROLLUP_ID], page_location: `https://${productionHost}${path}`, page_referrer: '', page_title: 'Integ Tools' });
   };
   for (const method of ['pushState', 'replaceState'] as const) {
     const original = win.history[method];

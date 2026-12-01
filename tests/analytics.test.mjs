@@ -20,7 +20,10 @@ test('only production top-level pages load analytics once', () => {
   startAnalytics(window);
   assert.equal(window.document.scripts.length, 1);
   assert.equal(views(window).length, 1);
-  assert.equal(views(window)[0][2].send_to, 'G-G9R5B7MNQX');
+  assert.deepEqual(views(window)[0][2].send_to, ['G-G9R5B7MNQX', 'G-S3SWEL5RC8']);
+  const configs = window.dataLayer.map(value => Array.from(value)).filter(value => value[0] === 'config');
+  assert.deepEqual(configs.map(value => value[1]), ['G-G9R5B7MNQX', 'G-S3SWEL5RC8']);
+  assert.ok(configs.every(value => value[2].send_page_view === false));
   window.close();
 });
 
