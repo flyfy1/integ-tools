@@ -711,14 +711,28 @@ export function localizedName(tool: Tool, locale: Locale) {
   const i = slugs.indexOf(tool.slug);
   return i < 0 ? tool.name : names[locale][i];
 }
+// Hand-written zh descriptions for the most searched tools; others use the template below.
+const zhDescriptions: Record<string, string> = {
+  "json-formatter": "在线格式化、压缩和校验 JSON，语法有错会直接提示。数据只在浏览器本地处理，接口返回和配置文件不会被上传。",
+  "qr-code-generator": "把网址或文字做成二维码，可调纠错级别、尺寸、边距和颜色，下载 PNG 或 SVG。二维码在浏览器本地生成，内容不会上传。",
+  "timestamp": "把 Unix 时间戳转换成 ISO 8601 和本地时间，自动识别秒和毫秒。在浏览器本地换算，不需要联网上传。",
+  "base64": "Base64 在线编码和解码，中文、emoji 等 UTF-8 字符也不会乱码。全部在浏览器本地完成，文本不会上传。",
+  "url-encoder": "URL 编码、解码，或把网址拆成参数逐项查看，中文和空格也能正确处理。在浏览器本地运行，链接里的参数不会上传。",
+  "regex-tester": "在线测试 JavaScript 正则表达式，列出每个匹配、位置和分组，可选 g、gi、gm 标志。测试文本只在浏览器本地处理。",
+  "text-diff": "逐行对比两段文本，标出不同的行，适合核对配置、代码片段和文稿改动。比较在浏览器本地进行，内容不会上传。",
+  "uuid": "用浏览器自带的安全随机数批量生成 UUID v4，一次最多 50 个，可直接复制。在本地生成，不经过服务器。",
+  "mortgage-payment": "输入房价、首付、年利率和贷款年限，算出等额本息的每月月供、总利息和还款总额。在浏览器本地计算，不上传数据。",
+  "mortgage-prepayment": "每月多还一点房贷，能省多少利息、提前几个月还清？输入贷款余额、利率、年限和每月多还的金额即可算出，本地计算。",
+};
 export function localizedDescription(tool: Tool, locale: Locale) {
+  if (locale === 'zh' && zhDescriptions[tool.slug]) return zhDescriptions[tool.slug];
   if (tool.kind === 'component-scanner' && locale === 'zh') return '用手机摄像头连续扫描色环，在本机读取标称阻值或电感量。实验版，请核对识别出的颜色。';
   if (locale === "en") return tool.description;
   const n = localizedName(tool, locale);
   if (locale === "zh")
     return tool.category === "finance"
-      ? `使用可调整参数分析${n}，结果即时在浏览器本地计算。`
-      : `快速使用${n}，所有数据仅在浏览器本地处理。`;
+      ? `${n}：改动参数即可看到结果，全部在浏览器本地计算，不上传数据。`
+      : `${n}：打开即用，数据只在浏览器本地处理，不会上传到服务器。`;
   if (locale === "es")
     return tool.category === "finance"
       ? `Analiza escenarios con ${n}; el cálculo se realiza localmente.`

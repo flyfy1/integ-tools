@@ -31,3 +31,26 @@ export const localizedToolNames: Record<Locale, Record<string, string>> = {
   ja: { "json-formatter": "JSON 整形・検証", "base64": "Base64 エンコード・デコード", "url-encoder": "URL エンコード・デコード", "jwt-inspector": "JWT インスペクター", "regex-tester": "正規表現テスター", "timestamp": "タイムスタンプ変換", "uuid": "UUID 生成", "text-diff": "テキスト差分", "json-yaml": "JSON から YAML", "mortgage-leverage": "住宅ローンレバレッジ", "mortgage-prepayment": "住宅ローン繰上返済", "rent-vs-buy": "賃貸・購入比較", "compound-interest": "複利計算", "fire": "FIRE 計算", "saas-runway": "SaaS ランウェイ", "break-even-roas": "損益分岐 ROAS" },
   id: { "json-formatter": "Pemformat dan Validator JSON", "base64": "Encoder dan Decoder Base64", "url-encoder": "Encoder dan Decoder URL", "jwt-inspector": "Inspektur JWT", "regex-tester": "Penguji Regex", "timestamp": "Konverter Timestamp", "uuid": "Generator UUID", "text-diff": "Perbandingan Teks", "json-yaml": "JSON ke YAML", "mortgage-leverage": "Leverage KPR", "mortgage-prepayment": "Pelunasan KPR Dipercepat", "rent-vs-buy": "Sewa atau Beli", "compound-interest": "Bunga Majemuk", "fire": "Kalkulator FIRE", "saas-runway": "Runway SaaS", "break-even-roas": "ROAS Impas" },
 };
+
+// Home page <title> and meta description per locale (brand once; tool titles stay "<tool> — <name>").
+export const homeMeta: Record<Locale, { title: string; desc: string }> = {
+  en: { title: "Free Online Developer Tools & Calculators | Integ Tools", desc: "Format JSON, decode JWTs, test regex, convert timestamps, make QR codes and run mortgage numbers. Free tools that run in your browser; nothing you paste is uploaded." },
+  zh: { title: "免费在线工具：JSON 格式化、时间戳转换、二维码、房贷计算 | Integ 工具", desc: "JSON 格式化、Base64 编解码、时间戳转换、正则测试、二维码生成、房贷和复利计算等免费在线工具。全部在浏览器本地运行，粘贴的内容不会上传。" },
+  es: { title: "Herramientas online gratis para desarrolladores y calculadoras | Integ Tools", desc: "Formatea JSON, decodifica JWT, prueba regex, convierte timestamps, crea códigos QR y calcula hipotecas. Herramientas gratis que funcionan en tu navegador; no se sube nada." },
+  hi: { title: "मुफ़्त ऑनलाइन डेवलपर टूल और कैलकुलेटर | Integ Tools", desc: "JSON फ़ॉर्मैट करें, JWT डिकोड करें, regex जाँचें, QR कोड बनाएँ और होम लोन EMI निकालें। मुफ़्त टूल जो आपके ब्राउज़र में ही चलते हैं; कुछ भी अपलोड नहीं होता।" },
+  ar: { title: "أدوات مجانية عبر الإنترنت للمطورين وحاسبات مالية | أدوات Integ", desc: "نسّق JSON، وافحص رموز JWT، واختبر التعابير النمطية، وأنشئ رموز QR، واحسب أقساط الرهن العقاري. أدوات مجانية تعمل داخل متصفحك ولا يُرفع أي شيء تلصقه." },
+  ja: { title: "無料オンラインツール：JSON 整形・正規表現・QR コード・ローン計算 | Integ ツール", desc: "JSON 整形、JWT デコード、正規表現テスト、タイムスタンプ変換、QR コード作成、住宅ローン計算などの無料ツール。すべてブラウザ内で動作し、入力内容はアップロードされません。" },
+  id: { title: "Alat Online Gratis untuk Developer dan Kalkulator | Integ Tools", desc: "Format JSON, decode JWT, uji regex, konversi timestamp, buat kode QR, dan hitung cicilan KPR. Alat gratis yang berjalan di browser Anda; tidak ada data yang diunggah." },
+};
+
+// Accessible name for the workbench option <select> (format/minify, encode/decode, flags...).
+export const optionLabel: Record<Locale, string> = { en: "Mode", zh: "模式", es: "Modo", hi: "मोड", ar: "الوضع", ja: "モード", id: "Mode" };
+
+// Small cross-site footer. Only the lab link carries ?from=tools.
+export const sisterTitle: Record<Locale, string> = { en: "More from Integ Life", zh: "Integ Life 的其他作品", es: "Más de Integ Life", hi: "Integ Life से और", ar: "المزيد من Integ Life", ja: "Integ Life のほかの作品", id: "Lainnya dari Integ Life" };
+export const sisters: { url: string; en: string; zh: string }[] = [
+  { url: "https://lab.integ.life/?from=tools", en: "Lab: new experiments", zh: "实验室：新玩意儿" },
+  { url: "https://visual.integ.life/", en: "Visual essays", zh: "知识图解" },
+  { url: "https://elements.integ.life/", en: "Say the Elements", zh: "元素怎么读" },
+  { url: "https://games.integ.life/", en: "Games", zh: "小游戏" },
+];
