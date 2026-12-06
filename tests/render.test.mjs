@@ -118,6 +118,7 @@ test('all localized routes mount with the already-loaded comments SDK', async ()
     assert.equal(document.documentElement.dataset.integTheme, 'dark');
     assert.equal(localStorage.getItem('integ-ui.appearance'), 'dark');
     assert.equal(document.querySelector('textarea[readonly]').value, beforeAppearance);
+    // @integ-life/ui 0.6.1 still exports uiVersion = '0.6.0' (constant not bumped upstream); build-version.json carries 0.6.1.
     assert.equal(document.querySelector('[data-ui-version]').dataset.uiVersion, '0.6.0');
   } finally { await act(async () => root.unmount()); dom.window.close(); }
 });
