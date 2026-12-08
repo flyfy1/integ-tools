@@ -89,3 +89,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:850px) { .hero { grid-template-columns:1fr; gap:24px; padding:28px 0; } .hero-art { max-width:520px; justify-self:center; } }
 @media(max-width:520px) { .trust-columns { grid-template-columns:1fr; } .hero-art { max-width:360px; } }
 @media(prefers-reduced-motion:reduce) { .grid article { transition:none; } .grid article:hover,.grid article:focus-within { transform:none; } }
+/* Usage steps, starting example and FAQ (also present in the static HTML before the app mounts). */
+.tool-steps { color:var(--il-muted); line-height:1.7; padding-inline-start:20px; margin:0 0 16px; }
+.tool-steps li + li { margin-top:6px; }
+.tool-example { background:var(--il-subtle); color:var(--il-text); border-radius:6px; padding:12px 14px; font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; white-space:pre-wrap; overflow-wrap:anywhere; max-height:180px; overflow:auto; margin:0 0 16px; direction:ltr; text-align:left; unicode-bidi:isolate; }
+.tool-faq { padding:0 0 48px; max-width:850px; }
+.tool-faq h2 { font-size:24px; font-weight:600; margin:0 0 12px; }
+.tool-faq h3 { font-size:16px; font-weight:600; margin:20px 0 6px; }
+.tool-faq p { color:var(--il-muted); line-height:1.7; margin:0; }
+.breadcrumbs a { color:inherit; }
+.tool-hero .eyebrow .category { color:inherit; font:inherit; letter-spacing:inherit; text-transform:inherit; }
