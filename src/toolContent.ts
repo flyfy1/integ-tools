@@ -18,14 +18,14 @@ export const exampleTitle: Record<Locale, string> = { en: "Starting example", zh
 
 const listJoin: Record<Locale, string> = { en: ", ", zh: "、", es: ", ", hi: ", ", ar: "، ", ja: "、", id: ", " };
 
-const devSteps: Record<Locale, { input: string; sample: string; mode: string; run: string; copy: string }> = {
-  en: { input: "Enter or paste your input in the “{input}” box.", sample: " A sample is already filled in.", mode: "Choose a mode: {options}.", run: "Press “{run}”; the result appears in “{output}”.", copy: "“{copy}” copies the result; “{reset}” restores the starting example." },
-  zh: { input: "在「{input}」框里输入或粘贴内容。", sample: "已预填一个示例。", mode: "选择模式：{options}。", run: "点「{run}」，结果显示在「{output}」框。", copy: "点「{copy}」复制结果，点「{reset}」恢复初始示例。" },
-  es: { input: "Escribe o pega el contenido en «{input}».", sample: " Ya incluye un ejemplo.", mode: "Elige un modo: {options}.", run: "Pulsa «{run}»; el resultado aparece en «{output}».", copy: "«{copy}» copia el resultado; «{reset}» restaura el ejemplo inicial." },
-  hi: { input: "“{input}” बॉक्स में इनपुट लिखें या पेस्ट करें।", sample: " एक उदाहरण पहले से भरा है।", mode: "मोड चुनें: {options}।", run: "“{run}” दबाएँ; नतीजा “{output}” में दिखेगा।", copy: "“{copy}” नतीजा कॉपी करता है; “{reset}” शुरुआती उदाहरण वापस लाता है।" },
-  ar: { input: "اكتب المدخلات أو الصقها في خانة «{input}».", sample: " يوجد مثال مُعبأ مسبقًا.", mode: "اختر الوضع: {options}.", run: "اضغط «{run}»؛ تظهر النتيجة في «{output}».", copy: "يَنسخ «{copy}» النتيجة، ويعيد «{reset}» المثال المبدئي." },
-  ja: { input: "「{input}」欄に入力するか貼り付けます。", sample: "サンプルが入力済みです。", mode: "モードを選択：{options}。", run: "「{run}」を押すと「{output}」に結果が表示されます。", copy: "「{copy}」で結果をコピー、「{reset}」で初期サンプルに戻します。" },
-  id: { input: "Ketik atau tempel input di kotak “{input}”.", sample: " Contoh sudah terisi.", mode: "Pilih mode: {options}.", run: "Tekan “{run}”; hasil muncul di “{output}”.", copy: "“{copy}” menyalin hasil; “{reset}” mengembalikan contoh awal." },
+const devSteps: Record<Locale, { input: string; sample: string; mode: string; run: string; copy: string; copyOnly: string }> = {
+  en: { input: "Enter or paste your input in the “{input}” box.", sample: " A sample is already filled in.", mode: "Choose a mode: {options}.", run: "Press “{run}”; the result appears in “{output}”.", copy: "“{copy}” copies the result; “{reset}” restores the starting example.", copyOnly: "“{copy}” copies the result." },
+  zh: { input: "在「{input}」框里输入或粘贴内容。", sample: "已预填一个示例。", mode: "选择模式：{options}。", run: "点「{run}」，结果显示在「{output}」框。", copy: "点「{copy}」复制结果，点「{reset}」恢复初始示例。", copyOnly: "点「{copy}」复制结果。" },
+  es: { input: "Escribe o pega el contenido en «{input}».", sample: " Ya incluye un ejemplo.", mode: "Elige un modo: {options}.", run: "Pulsa «{run}»; el resultado aparece en «{output}».", copy: "«{copy}» copia el resultado; «{reset}» restaura el ejemplo inicial.", copyOnly: "«{copy}» copia el resultado." },
+  hi: { input: "“{input}” बॉक्स में इनपुट लिखें या पेस्ट करें।", sample: " एक उदाहरण पहले से भरा है।", mode: "मोड चुनें: {options}।", run: "“{run}” दबाएँ; नतीजा “{output}” में दिखेगा।", copy: "“{copy}” नतीजा कॉपी करता है; “{reset}” शुरुआती उदाहरण वापस लाता है।", copyOnly: "“{copy}” नतीजा कॉपी करता है।" },
+  ar: { input: "اكتب المدخلات أو الصقها في خانة «{input}».", sample: " يوجد مثال مُعبأ مسبقًا.", mode: "اختر الوضع: {options}.", run: "اضغط «{run}»؛ تظهر النتيجة في «{output}».", copy: "يَنسخ «{copy}» النتيجة، ويعيد «{reset}» المثال المبدئي.", copyOnly: "يَنسخ «{copy}» النتيجة." },
+  ja: { input: "「{input}」欄に入力するか貼り付けます。", sample: "サンプルが入力済みです。", mode: "モードを選択：{options}。", run: "「{run}」を押すと「{output}」に結果が表示されます。", copy: "「{copy}」で結果をコピー、「{reset}」で初期サンプルに戻します。", copyOnly: "「{copy}」で結果をコピーします。" },
+  id: { input: "Ketik atau tempel input di kotak “{input}”.", sample: " Contoh sudah terisi.", mode: "Pilih mode: {options}.", run: "Tekan “{run}”; hasil muncul di “{output}”.", copy: "“{copy}” menyalin hasil; “{reset}” mengembalikan contoh awal.", copyOnly: "“{copy}” menyalin hasil." },
 };
 
 const calcSteps: Record<Locale, { fields: string; results: string }> = {
@@ -99,7 +99,8 @@ export function toolContent(tool: Tool, locale: Locale): ToolContent {
       fill(s.input, { input: t.input }) + (example ? s.sample : ""),
       ...(options ? [fill(s.mode, { options: options.join(join) })] : []),
       fill(s.run, { run: t.run, output: t.output }),
-      fill(s.copy, { copy: t.copy, reset: t.reset }),
+      // Reset restores the preloaded example; tools without one just clear the box.
+      fill(example ? s.copy : s.copyOnly, { copy: t.copy, reset: t.reset }),
     ];
   }
   const q = questions[locale], name = localizedName(tool, locale);
