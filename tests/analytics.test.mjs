@@ -4,7 +4,7 @@ import { build } from 'vite';
 import { JSDOM } from 'jsdom';
 
 await build({ configFile: false, logLevel: 'silent', build: { ssr: 'src/analytics.ts', outDir: 'work/analytics-tests' } });
-const { startAnalytics, analyticsPath } = await import('../work/analytics-tests/analytics.js');
+const { startAnalytics, analyticsPath, externalReferrer, utmQuery } = await import('../work/analytics-tests/analytics.js');
 const views = win => win.dataLayer.map(value => Array.from(value)).filter(value => value[0] === 'event');
 
 test('only production top-level pages load analytics once', () => {
@@ -40,5 +40,29 @@ test('history navigation counts once and excludes private URL data and titles', 
   assert.doesNotMatch(JSON.stringify(window.dataLayer), /PRIVATE_/);
   assert.equal(analyticsPath('/en'), '/en/');
   assert.equal(analyticsPath('/en/unknown-tool/'), '/not-found');
+  window.close();
+});
+
+test('utm params and an external referrer origin reach the first page_view only', () => {
+  assert.equal(utmQuery('?foo=bar&utm_medium=test&utm_source=sitecheck'), '?utm_source=sitecheck&utm_medium=test');
+  assert.equal(externalReferrer('https://www.google.com/search?q=x', 'tools.integ.life'), 'https://www.google.com/');
+  assert.equal(externalReferrer('https://tools.integ.life/zh/', 'tools.integ.life'), '');
+  const { window } = new JSDOM('', { url: 'https://tools.integ.life/en/?utm_source=sitecheck&foo=bar&utm_medium=test', referrer: 'https://www.google.com/search?q=x' });
+  startAnalytics(window);
+  window.history.pushState({}, '', '/zh/');
+  const configs = window.dataLayer.map(value => Array.from(value)).filter(value => value[0] === 'config');
+  assert.ok(configs.every(value => value[2].page_referrer === 'https://www.google.com/'));
+  assert.deepEqual(views(window).map(value => [value[2].page_location, value[2].page_referrer]), [
+    ['https://tools.integ.life/en/?utm_source=sitecheck&utm_medium=test', 'https://www.google.com/'],
+    ['https://tools.integ.life/zh/', ''],
+  ]);
+  assert.doesNotMatch(JSON.stringify(window.dataLayer), /foo/);
+  window.close();
+});
+
+test('a same-host referrer is not sent', () => {
+  const { window } = new JSDOM('', { url: 'https://tools.integ.life/en/', referrer: 'https://tools.integ.life/zh/' });
+  startAnalytics(window);
+  assert.equal(views(window)[0][2].page_referrer, '');
   window.close();
 });
