@@ -3,8 +3,9 @@
 // copy. Used by the React tool page and by scripts/generate-pages.mjs, so the
 // static HTML that crawlers read matches what the app renders after it mounts.
 import { copy, type Locale } from "./i18n.ts";
-import type { Tool } from "./tools.ts";
-import { localizedAbout, localizedHow, localizedName, translateField } from "./toolLocales.ts";
+import { tools, type Tool } from "./tools.ts";
+import { localizedAbout, localizedDescription, localizedHow, localizedName, translateField, translateResultValue } from "./toolLocales.ts";
+import { csv, escapeHtml, fromBase64, toBase64, yaml } from "./algorithms.ts";
 import { getCalculator, initialCalculatorValues } from "./calculators.ts";
 import { getDeveloperEngine } from "./engines/registry.ts";
 import { devExamples, devOptions } from "./toolExamples.ts";
@@ -15,6 +16,63 @@ const fill = (template: string, values: Fill) => template.replace(/\{(\w+)\}/g, 
 
 export const faqTitle: Record<Locale, string> = { en: "FAQ", zh: "常见问题", es: "Preguntas frecuentes", hi: "अक्सर पूछे जाने वाले प्रश्न", ar: "الأسئلة الشائعة", ja: "よくある質問", id: "Pertanyaan umum" };
 export const exampleTitle: Record<Locale, string> = { en: "Starting example", zh: "预填示例", es: "Ejemplo inicial", hi: "शुरुआती उदाहरण", ar: "المثال المبدئي", ja: "初期サンプル", id: "Contoh awal" };
+
+export const relatedTitle: Record<Locale, string> = { en: "Related tools", zh: "相关工具", es: "Herramientas relacionadas", hi: "संबंधित टूल", ar: "أدوات ذات صلة", ja: "関連ツール", id: "Alat terkait" };
+export const languagesTitle: Record<Locale, string> = { en: "This tool in other languages", zh: "此工具的其他语言版本", es: "Esta herramienta en otros idiomas", hi: "यह टूल अन्य भाषाओं में", ar: "هذه الأداة بلغات أخرى", ja: "このツールの他の言語版", id: "Alat ini dalam bahasa lain" };
+export const languageNames: Record<Locale, string> = { en: "English", zh: "中文", es: "Español", hi: "हिन्दी", ar: "العربية", ja: "日本語", id: "Bahasa Indonesia" };
+export const startingValuesTitle: Record<Locale, string> = { en: "With the starting values", zh: "按初始值计算", es: "Con los valores iniciales", hi: "शुरुआती मानों के साथ", ar: "بالقيم المبدئية", ja: "初期値での計算", id: "Dengan nilai awal" };
+
+// One sentence per tool built from its real fields, results and modes. It makes the meta
+// description and the first FAQ answer specific to the tool instead of repeating the tagline.
+const summaries: Record<Locale, { calc: string; modes: string; sample: string }> = {
+  en: { calc: "Enter {fields} to get {results}.", modes: "Modes: {options}.", sample: "For example, the input {input} gives {output}." },
+  zh: { calc: "输入{fields}，得到{results}。", modes: "可选模式：{options}。", sample: "例如，输入 {input} 得到 {output}。" },
+  es: { calc: "Introduce {fields} y obtén {results}.", modes: "Modos: {options}.", sample: "Por ejemplo, la entrada {input} da {output}." },
+  hi: { calc: "{fields} दर्ज करें और {results} पाएँ।", modes: "मोड: {options}।", sample: "उदाहरण: इनपुट {input} का नतीजा {output} है।" },
+  ar: { calc: "أدخل {fields} لتحصل على {results}.", modes: "الأوضاع: {options}.", sample: "مثال: المدخل {input} يعطي {output}." },
+  ja: { calc: "{fields}を入力すると、{results}が求められます。", modes: "モード：{options}。", sample: "例：{input} を入力すると {output} になります。" },
+  id: { calc: "Masukkan {fields} untuk mendapatkan {results}.", modes: "Mode: {options}.", sample: "Contoh: input {input} menghasilkan {output}." },
+};
+
+// Sample output for the built-in tools whose result is deterministic. Same expressions as
+// DeveloperTool.run in App.tsx (first mode), so the page shows what pressing Run really returns.
+const cap = (x: string) => x ? x[0].toUpperCase() + x.slice(1).toLowerCase() : "";
+const builtinSamples: Record<string, (a: string) => string> = {
+  json: a => JSON.stringify(JSON.parse(a), null, 2),
+  yaml: a => yaml(JSON.parse(a)),
+  csv: a => csv(JSON.parse(a)),
+  base64: a => toBase64(a),
+  url: a => encodeURIComponent(a),
+  html: a => escapeHtml(a),
+  unicode: a => [...a].map(c => c.codePointAt(0)! > 127 ? `\\u{${c.codePointAt(0)!.toString(16)}}` : c).join(""),
+  jwt: a => { const p = a.split("."); const dec = (x: string) => JSON.parse(fromBase64(x)); const payload = dec(p[1]); return JSON.stringify({ header: dec(p[0]), payload, expires: payload.exp ? new Date(payload.exp * 1000).toISOString() : null, warning: "Decoded only — signature not verified." }, null, 2); },
+  case: a => { const w = a.trim().split(/[^\p{L}\p{N}]+/u).filter(Boolean); return `camelCase: ${w[0]?.toLowerCase() || ""}${w.slice(1).map(cap).join("")}\nsnake_case: ${w.map(x => x.toLowerCase()).join("_")}\nkebab-case: ${w.map(x => x.toLowerCase()).join("-")}\nPascalCase: ${w.map(cap).join("")}`; },
+  lines: a => [...new Set(a.split("\n").filter(Boolean))].sort().join("\n"),
+  headers: a => JSON.stringify(Object.fromEntries(a.split("\n").map(x => { const i = x.indexOf(":"); return [x.slice(0, i).trim(), x.slice(i + 1).trim()]; })), null, 2),
+  datauri: a => `data:text/plain;charset=utf-8,${encodeURIComponent(a)}`,
+  slug: a => a.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, ""),
+};
+// Engines whose starting example depends on the visitor (their own user agent) get no fixed sample.
+const noSample = new Set(["useragent"]);
+const clip = (text: string) => { const lines = text.split("\n"); const cut = lines.slice(0, 14).join("\n").slice(0, 700); return cut.length < text.length ? cut + "\n…" : cut; };
+
+function sampleOutput(kind: string, example: string | undefined): string | undefined {
+  if (!example || noSample.has(kind)) return undefined;
+  try {
+    const engine = getDeveloperEngine(kind);
+    const result = engine ? engine.run({ input: example, secondary: engine.secondaryExample || "", option: engine.options?.[0] || "" }) : builtinSamples[kind]?.(example);
+    return typeof result === "string" && result.trim() ? clip(result) : undefined;
+  } catch { return undefined; }
+}
+
+// Same-category neighbours in catalog order (the list keeps similar tools together), wrapping
+// around; small categories are topped up from the rest of the catalog.
+export function relatedTools(tool: Tool, count = 6): Tool[] {
+  const same = tools.filter(x => x.category === tool.category), at = same.findIndex(x => x.slug === tool.slug);
+  const ring = [...same.slice(at + 1), ...same.slice(0, Math.max(0, at))];
+  const rest = tools.filter(x => x.category !== tool.category);
+  return [...ring, ...rest].slice(0, count);
+}
 
 const listJoin: Record<Locale, string> = { en: ", ", zh: "、", es: ", ", hi: ", ", ar: "، ", ja: "、", id: ", " };
 
@@ -70,19 +128,28 @@ const scannerPrivacy: Record<Locale, string> = {
 };
 
 // stepsFromHow: the steps are the existing "how" text split into sentences, so pages show them instead of that paragraph.
-export type ToolContent = { steps: string[]; stepsFromHow: boolean; example?: string; faq: { q: string; a: string }[] };
+// about: extra "about" copy beyond the description shown in the hero (undefined when there is none).
+// summary: the one-sentence description built from the tool's fields / modes.
+// exampleOutput: what the starting example returns. startingRows: a calculator's default inputs and results.
+export type Row = { label: string; value: string };
+export type ToolContent = { steps: string[]; stepsFromHow: boolean; about?: string; summary?: string; example?: string; exampleOutput?: string; startingRows?: { inputs: Row[]; results: Row[] }; faq: { q: string; a: string }[]; related: Tool[] };
 
 const sentences = (text: string) => text.split(/(?<=[.。])\s*/).map(s => s.trim()).filter(Boolean);
 
 
 export function toolContent(tool: Tool, locale: Locale): ToolContent {
   const t = copy[locale], join = listJoin[locale];
-  let steps: string[] = [], example: string | undefined;
+  let steps: string[] = [], example: string | undefined, exampleOutput: string | undefined, summary: string | undefined, startingRows: ToolContent["startingRows"];
+  const sum = summaries[locale];
   const calculator = tool.category === "finance" ? getCalculator(tool.kind) : undefined;
   if (calculator) {
     const s = calcSteps[locale];
-    const results = calculator.calculate(initialCalculatorValues(calculator)).map(row => translateField(row.label, locale));
-    steps = [fill(s.fields, { fields: calculator.fields.map(f => translateField(f.label, locale)).join(join) }), fill(s.results, { results: results.join(join) })];
+    const rows = calculator.calculate(initialCalculatorValues(calculator));
+    const results = rows.map(row => translateField(row.label, locale));
+    const fields = calculator.fields.map(f => translateField(f.label, locale)).join(join);
+    steps = [fill(s.fields, { fields }), fill(s.results, { results: results.join(join) })];
+    summary = fill(sum.calc, { fields, results: results.join(join) });
+    startingRows = { inputs: calculator.fields.map(f => ({ label: translateField(f.label, locale), value: String(f.defaultValue) })), results: rows.map(row => ({ label: translateField(row.label, locale), value: translateResultValue(row.value, locale) })) };
   } else if (tool.kind === "component-scanner") {
     steps = sentences(localizedHow(tool, locale));
   } else if (tool.kind === "qrcode") {
@@ -95,6 +162,9 @@ export function toolContent(tool: Tool, locale: Locale): ToolContent {
     const engine = getDeveloperEngine(tool.kind), s = devSteps[locale];
     example = engine?.example || devExamples[tool.kind] || undefined;
     const options = engine?.options || devOptions[tool.kind];
+    exampleOutput = sampleOutput(tool.kind, example);
+    const short = (text: string) => text.length <= 60 && !text.includes("\n");
+    summary = [options ? fill(sum.modes, { options: options.join(join) }) : "", example && exampleOutput && short(example) && short(exampleOutput) ? fill(sum.sample, { input: example, output: exampleOutput }) : ""].filter(Boolean).join(" ") || undefined;
     steps = [
       fill(s.input, { input: t.input }) + (example ? s.sample : ""),
       ...(options ? [fill(s.mode, { options: options.join(join) })] : []),
@@ -104,11 +174,25 @@ export function toolContent(tool: Tool, locale: Locale): ToolContent {
     ];
   }
   const q = questions[locale], name = localizedName(tool, locale);
+  // "About" copy that is the description again (alone or with the generic suffix) is not shown twice.
+  const description = localizedDescription(tool, locale), fullAbout = locale === "en" ? tool.about : localizedAbout(tool, locale);
+  const about = fullAbout.startsWith(description) ? undefined : fullAbout;
+  // "What does it do?" is only asked when there is a specific answer: the tool's own about text,
+  // a calculator's fields and results, or a developer tool's modes / sample result.
+  const whatAnswer = about || (calculator ? summary : summary && `${description} ${summary}`);
   const faq = [
-    { q: fill(q.what, { name }), a: locale === "en" ? tool.about : localizedAbout(tool, locale) },
+    ...(whatAnswer ? [{ q: fill(q.what, { name }), a: whatAnswer }] : []),
     { q: q.upload, a: tool.kind === "component-scanner" ? scannerPrivacy[locale] : t.privacyBody },
     ...(tool.category === "finance" ? [{ q: q.advice, a: t.note }] : []),
     ...(tool.category === "ai" ? [{ q: q.prices, a: t.timeSensitive }] : []),
   ];
-  return { steps, stepsFromHow: tool.kind === "component-scanner", example, faq };
+  return { steps, stepsFromHow: tool.kind === "component-scanner", about, summary, example, exampleOutput, startingRows, faq, related: relatedTools(tool) };
+}
+
+// Meta description: the tool's own description, plus the specific summary sentence when there is room.
+export function metaDescription(tool: Tool, locale: Locale) {
+  const description = localizedDescription(tool, locale), { summary } = toolContent(tool, locale);
+  // English tools without a summary fall back to the "about" line (description + where it runs).
+  const longer = summary ? `${description} ${summary}` : locale === "en" && description.length < 70 ? tool.about : description;
+  return longer.length <= 165 ? longer : description;
 }

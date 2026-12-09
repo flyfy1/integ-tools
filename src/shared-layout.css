@@ -99,3 +99,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .tool-faq p { color:var(--il-muted); line-height:1.7; margin:0; }
 .breadcrumbs a { color:inherit; }
 .tool-hero .eyebrow .category { color:inherit; font:inherit; letter-spacing:inherit; text-transform:inherit; }
+/* Starting-value results, related tools and language links under the FAQ (static HTML and app). */
+.tool-sample-inputs { color:var(--il-muted); margin:0 0 8px; }
+.tool-sample-results { list-style:none; padding:0; margin:0 0 16px; color:var(--il-muted); line-height:1.7; }
+.tool-sample-results strong { color:var(--il-text); font-weight:600; }
+.tool-related { padding:0 0 48px; max-width:850px; }
+.tool-related h2 { font-size:24px; font-weight:600; margin:0 0 12px; }
+.tool-related ul { list-style:none; padding:0; margin:0 0 16px; display:flex; flex-wrap:wrap; gap:8px 20px; }
+.tool-related a { color:var(--il-text); }
+.tool-languages { color:var(--il-muted); line-height:1.9; margin:0; }
