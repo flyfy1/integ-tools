@@ -94,3 +94,30 @@ test('the family GTM loader gets the sanitized page, follows route changes and n
   assert.doesNotMatch(JSON.stringify(window.dataLayer), /PRIVATE_/);
   window.close();
 });
+
+test('internal devices: ?internal=1 sets the family cookie and nothing loads; ?internal=0 clears it', () => {
+  const silent = window => {
+    assert.equal(window.dataLayer, undefined);
+    assert.equal(window.document.scripts.length, 0);
+  };
+  const { window: on } = new JSDOM('', { url: 'https://tools.integ.life/en/json-formatter/?internal=1' });
+  startAnalytics(on);
+  silent(on);
+  assert.match(on.document.cookie, /(?:^|; )integ_internal=1(?:;|$)/);
+  toolUse(on);
+  silent(on);
+  on.close();
+
+  const { window: later } = new JSDOM('', { url: 'https://tools.integ.life/en/' });
+  later.document.cookie = 'integ_internal=1; Domain=.integ.life; Path=/; Secure';
+  startAnalytics(later);
+  silent(later);
+  later.close();
+
+  const { window: off } = new JSDOM('', { url: 'https://tools.integ.life/en/?internal=0' });
+  off.document.cookie = 'integ_internal=1; Domain=.integ.life; Path=/; Secure';
+  startAnalytics(off);
+  assert.doesNotMatch(off.document.cookie, /integ_internal/);
+  assert.equal(views(off).length, 1);
+  off.close();
+});

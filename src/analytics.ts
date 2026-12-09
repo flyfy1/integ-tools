@@ -1,6 +1,6 @@
 import { locales } from './i18n';
 import { tools } from './tools';
-import { gtmEvent, gtmPage, startGtm, type GtmPage } from './gtm';
+import { gtmEvent, gtmPage, internalVisit, startGtm, type GtmPage } from './gtm';
 
 const measurementId = 'G-G9R5B7MNQX';
 const GA_ROLLUP_ID = 'G-S3SWEL5RC8'; // shared integ.life all-sites rollup property
@@ -43,6 +43,9 @@ export function analyticsPath(pathname: string) {
 
 export function startAnalytics(win: AnalyticsWindow = window) {
   if (win.location.hostname !== productionHost || win.top !== win.self || win.integAnalyticsStarted) return;
+  // An internal device (the owner's, cookie integ_internal=1 on .integ.life; ?internal=1 / ?internal=0 set and
+  // clear it): no gtag, no gtag.js, no container; toolUse() stays silent because the loader never started.
+  if (internalVisit(win)) return;
   win.integAnalyticsStarted = true;
   win.dataLayer = win.dataLayer || [];
   // The Google tag consumes the standard gtag Arguments command format.
