@@ -1,5 +1,6 @@
 import { locales } from './i18n';
 import { tools } from './tools';
+import { gtmEvent, gtmPage, startGtm, type GtmPage } from './gtm';
 
 const measurementId = 'G-G9R5B7MNQX';
 const GA_ROLLUP_ID = 'G-S3SWEL5RC8'; // shared integ.life all-sites rollup property
@@ -60,6 +61,7 @@ export function startAnalytics(win: AnalyticsWindow = window) {
   gtag('config', measurementId, config);
   gtag('config', GA_ROLLUP_ID, config);
   let previous = '';
+  let first: GtmPage | null = null;
   const track = () => {
     const path = analyticsPath(win.location.pathname);
     if (path === previous) return;
@@ -69,6 +71,9 @@ export function startAnalytics(win: AnalyticsWindow = window) {
     referrer = '';
     gtag('set', page);
     gtag('event', 'page_view', { send_to: [measurementId, GA_ROLLUP_ID], ...page });
+    // the family GTM container's universal events follow the current page (it never sends page_view itself)
+    if (first) gtmPage(page);
+    else first = page;
   };
   for (const method of ['pushState', 'replaceState'] as const) {
     const original = win.history[method];
@@ -83,4 +88,12 @@ export function startAnalytics(win: AnalyticsWindow = window) {
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
   win.document.head.append(script);
+  // The family GTM container and the universal events (gtm.ts, shared file), with the same sanitized page fields.
+  if (first) startGtm({ ga_id: measurementId, kind: 'tool', ...(first as GtmPage) }, win);
+}
+
+/** Run pressed on a tool page: the family "tool_use" conversion; item is the tool's slug, never its input. */
+export function toolUse(win: Window = window) {
+  const slug = analyticsPath(win.location.pathname).split('/')[2];
+  if (slug) gtmEvent('tool_use', { item: slug });
 }

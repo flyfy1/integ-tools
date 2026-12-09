@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FamilyBar } from "@integ-life/ui";
+import { toolUse } from "./analytics";
 import { copy, homeMeta, locales, optionLabel, sisterTitle, sisters, type Locale } from "./i18n";
 import { tools, findTool, type Tool } from "./tools";
 import { csv, digest, escapeHtml, fromBase64, toBase64, unescapeHtml, uuid, yaml } from "./algorithms";
@@ -54,7 +55,7 @@ function ToolComments({slug,locale}:{slug:string,locale:Locale}) {
 }
 
 function ToolBox({tool,locale}:{tool:Tool,locale:Locale}){ if(tool.kind==="component-scanner")return <ComponentScanner locale={locale}/>; if(tool.kind==="qrcode")return <QrCodeTool locale={locale}/>; if(tool.kind.startsWith("codex-"))return <CodexTool key={tool.kind} kind={tool.kind} locale={locale}/>; if(tool.category==="finance")return <Calculator key={tool.kind} kind={tool.kind} locale={locale}/>; return <DeveloperTool key={tool.kind} kind={tool.kind} locale={locale}/> }
-function Actions({run,reset,locale}:{run:()=>void,reset:()=>void,locale:Locale}){const t=copy[locale];return <div className="actions"><button className="primary" onClick={run}>{t.run}</button><button onClick={reset}>{t.reset}</button></div>}
+function Actions({run,reset,locale}:{run:()=>void,reset:()=>void,locale:Locale}){const t=copy[locale];return <div className="actions"><button className="primary" onClick={()=>{toolUse();run()}}>{t.run}</button><button onClick={reset}>{t.reset}</button></div>}
 
 function DeveloperTool({kind,locale}:{kind:string,locale:Locale}){
  const t=copy[locale],engine=getDeveloperEngine(kind),initialA=engine?.example||examples[kind]||"",initialB=engine?.secondaryExample||(kind==="diff"?"alpha\nbeta changed\ndelta":kind==="regex"?"The quick brown fox jumps over the lazy fox.":kind==="color"?"#ffffff":""),[a,setA]=useState(initialA),[b,setB]=useState(initialB),[out,setOut]=useState(""),[opt,setOpt]=useState(engine?.options?.[0]||(kind==="hash"?"SHA-256":kind==="regex"?"g":"format"));

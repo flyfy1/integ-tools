@@ -4,7 +4,7 @@ import { build } from 'vite';
 import { JSDOM } from 'jsdom';
 
 await build({ configFile: false, logLevel: 'silent', build: { ssr: 'src/analytics.ts', outDir: 'work/analytics-tests' } });
-const { startAnalytics, analyticsPath, externalReferrer, utmQuery } = await import('../work/analytics-tests/analytics.js');
+const { startAnalytics, analyticsPath, externalReferrer, utmQuery, toolUse } = await import('../work/analytics-tests/analytics.js');
 const views = win => win.dataLayer.map(value => Array.from(value)).filter(value => value[0] === 'event');
 
 test('only production top-level pages load analytics once', () => {
@@ -64,5 +64,33 @@ test('a same-host referrer is not sent', () => {
   const { window } = new JSDOM('', { url: 'https://tools.integ.life/en/', referrer: 'https://tools.integ.life/zh/' });
   startAnalytics(window);
   assert.equal(views(window)[0][2].page_referrer, '');
+  window.close();
+});
+
+test('the family GTM loader gets the sanitized page, follows route changes and never sends page_view', async () => {
+  const { window } = new JSDOM('', { url: 'https://tools.integ.life/en/json-formatter/?q=PRIVATE_INPUT&utm_source=a', referrer: 'https://www.google.com/search?q=PRIVATE_QUERY' });
+  const slug = analyticsPath('/en/json-formatter/') === '/not-found' ? null : 'json-formatter';
+  startAnalytics(window);
+  const plain = () => window.dataLayer.filter(value => typeof value.event === 'string');
+  assert.equal(plain()[0].event, 'integ_init');
+  assert.equal(plain()[0].integ.ga_id, 'G-G9R5B7MNQX');
+  assert.equal(plain()[0].integ.kind, 'tool');
+  assert.equal(plain()[0].integ.page_referrer, 'https://www.google.com/');
+  assert.equal(plain()[0].integ.page_location, `https://tools.integ.life${slug ? '/en/json-formatter/' : '/not-found'}?utm_source=a`);
+  window.history.pushState({}, '', '/zh/?q=PRIVATE_QUERY');
+  assert.deepEqual(plain().at(-1).integ.page_location, 'https://tools.integ.life/zh/');
+  assert.equal(plain().at(-1).event, 'integ_page');
+  assert.equal(plain().at(-1).integ.page_referrer, '');
+  toolUse(window);
+  assert.equal(plain().at(-1).event, 'integ_page', 'no tool_use outside a tool page');
+  if (slug) {
+    window.history.pushState({}, '', '/en/json-formatter/');
+    toolUse(window);
+    assert.deepEqual(JSON.parse(JSON.stringify(plain().at(-1))), { event: 'integ_event', integ_ev: { name: 'tool_use', item: 'json-formatter' } });
+  }
+  await new Promise(resolve => setTimeout(resolve, 20));
+  assert.deepEqual(Array.from(window.document.scripts, s => s.src).filter(src => src.includes('gtm.js')), ['https://www.googletagmanager.com/gtm.js?id=GTM-WCW8475B']);
+  assert.ok(!plain().some(value => value.event === 'page_view'));
+  assert.doesNotMatch(JSON.stringify(window.dataLayer), /PRIVATE_/);
   window.close();
 });
