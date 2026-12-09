@@ -10,6 +10,7 @@ import { getCalculator, initialCalculatorValues } from "./calculators.ts";
 import { getDeveloperEngine } from "./engines/registry.ts";
 import { devExamples, devOptions } from "./toolExamples.ts";
 import { labels as qrLabels } from "./qrLabels.ts";
+import { localizedIntro } from "./localizedIntro.ts";
 
 type Fill = Record<string, string>;
 const fill = (template: string, values: Fill) => template.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? "");
@@ -189,8 +190,16 @@ export function toolContent(tool: Tool, locale: Locale): ToolContent {
   return { steps, stepsFromHow: tool.kind === "component-scanner", about, summary, example, exampleOutput, startingRows, faq, related: relatedTools(tool) };
 }
 
-// Meta description: the tool's own description, plus the specific summary sentence when there is room.
+// Hero paragraph under the H1: the localized intro when there is one, else the description.
+export function heroText(tool: Tool, locale: Locale) {
+  return localizedIntro(tool.slug, locale)?.intro ?? localizedDescription(tool, locale);
+}
+
+// Meta description: the localized one when there is one; otherwise the tool's own description,
+// plus the specific summary sentence when there is room.
 export function metaDescription(tool: Tool, locale: Locale) {
+  const intro = localizedIntro(tool.slug, locale);
+  if (intro) return intro.meta;
   const description = localizedDescription(tool, locale), { summary } = toolContent(tool, locale);
   // English tools without a summary fall back to the "about" line (description + where it runs).
   const longer = summary ? `${description} ${summary}` : locale === "en" && description.length < 70 ? tool.about : description;

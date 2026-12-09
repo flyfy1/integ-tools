@@ -699,8 +699,17 @@ const dictionaries: Partial<
   },
 };
 
+// Camera reader titles (2026-12-09; previously the English name on every non-zh page).
+const scannerNames: Partial<Record<Locale, string>> = {
+  zh: "电阻 / 电感摄像头识别",
+  es: "Lector de resistencias e inductores con cámara",
+  hi: "रेसिस्टर और इंडक्टर कैमरा रीडर",
+  ar: "قارئ المقاومات والمحاثات بالكاميرا",
+  ja: "抵抗・インダクタのカメラ読み取り",
+  id: "Pembaca Resistor & Induktor dengan Kamera",
+};
 export function localizedName(tool: Tool, locale: Locale) {
-  if (tool.kind === 'component-scanner' && locale === 'zh') return '电阻 / 电感摄像头识别';
+  if (tool.kind === 'component-scanner' && scannerNames[locale]) return scannerNames[locale];
   if (locale === "en") return tool.name;
   if (locale === "ja" || locale === "id") {
     const direct = newNames[locale][tool.slug];
@@ -750,7 +759,7 @@ export function localizedDescription(tool: Tool, locale: Locale) {
       ? `Analisis skenario dengan ${n}; perhitungan dilakukan secara lokal di browser.`
       : `Gunakan ${n} dengan cepat dan privat langsung di browser Anda.`;
   return tool.category === "finance"
-    ? `حلّل السيناريوهات باستخدام ${n}、 وتُجرى الحسابات محليًا.`
+    ? `حلّل السيناريوهات باستخدام ${n}، وتُجرى الحسابات محليًا.`
     : `استخدم ${n} بسرعة وخصوصية داخل متصفحك.`;
 }
 export function localizedAbout(tool: Tool, locale: Locale) {
@@ -765,7 +774,7 @@ export function localizedHow(tool: Tool, locale: Locale) {
     : locale === "es"
       ? "Introduce los datos y consulta el resultado al instante; nada sale del dispositivo."
       : locale === "hi"
-        ? "इनपुट दर्ज करें और तुरंत परिणाम देखें; डेटा आपके डिवाइस से बाहर नहीं जाता。"
+        ? "इनपुट दर्ज करें और तुरंत परिणाम देखें; डेटा आपके डिवाइस से बाहर नहीं जाता।"
         : locale === "ja"
           ? "入力してすぐに結果を確認できます。データはこの端末から送信されません。"
           : locale === "id"

@@ -1,0 +1,262 @@
+{
+ "component-scanner": {
+  "intro": "Apunta la cámara trasera del móvil a una resistencia o un inductor y lee su valor nominal a partir de las bandas de colores: resistencias de 4 y 5 bandas, inductores EIA de 4 bandas e inductores MIL de 5 bandas. Revisa los colores que detecta la cámara y corrígelos si hace falta; es experimental y lee el valor marcado, no mide el componente.",
+  "meta": "Lee el valor nominal de resistencias e inductores por su código de colores con la cámara del móvil y corrige los colores detectados. Experimental."
+ },
+ "json-formatter": {
+  "intro": "Da formato a JSON con sangría de 2 espacios, minifícalo o comprueba si es válido y revisa su estructura. Pega una respuesta de API o un archivo de configuración y verás el resultado al instante. Todo se procesa en tu navegador.",
+  "meta": "Formatea, valida y minifica JSON en línea: embellecedor que indenta con 2 espacios y detecta errores de sintaxis al instante, sin subir tus datos."
+ },
+ "json-yaml": {
+  "intro": "Convierte objetos y arrays JSON en YAML legible, útil cuando quieres pasar una respuesta de API a un archivo de configuración. El ejemplo inicial convierte un objeto con name, private y tags en claves con sangría y una lista con guiones. Todo se procesa en tu navegador.",
+  "meta": "Convierte JSON a YAML legible: pega un objeto o un array y obtén YAML con sangría y listas con guiones. Conversor JSON a YAML en tu navegador."
+ },
+ "json-csv": {
+  "intro": "Convierte un array de objetos JSON en filas CSV con los valores correctamente entrecomillados. Resulta útil para exportar datos de una API a una hoja de cálculo. En el ejemplo inicial, las claves name y role forman la fila de encabezado y cada objeto pasa a ser una fila. Todo se procesa en tu navegador.",
+  "meta": "Convierte JSON a CSV online: pega un array de objetos y obtén filas CSV con comillas y encabezados, listas para exportar a una hoja de cálculo."
+ },
+ "base64": {
+  "intro": "Codifica texto a Base64 o decodifica una cadena Base64, con soporte para UTF-8 y caracteres Unicode como acentos, la ñ o ideogramas. Por ejemplo, un saludo que mezcla inglés y chino da SGVsbG8sIOS4lueVjCE=. Todo se procesa en el navegador.",
+  "meta": "Codifica y decodifica Base64 online con soporte UTF-8 y Unicode: pasa texto con acentos, ñ o ideogramas a Base64 y recupera el original."
+ },
+ "url-encoder": {
+  "intro": "Aplica codificación porcentual a una URL (%20, %3A, %2F), decodifícala o analiza sus parámetros de consulta. Sirve para revisar enlaces con espacios o caracteres especiales: el ejemplo inicial convierte https://tools.integ.life/search?q=hello world&safe=true en una cadena que empieza por https%3A%2F%2F. Todo se procesa en el navegador.",
+  "meta": "Codifica y decodifica URL con codificación porcentual (percent-encoding) y analiza los parámetros de consulta (query) de un enlace, en el navegador."
+ },
+ "html-entities": {
+  "intro": "Escapa HTML para mostrarlo como texto o convierte entidades comunes de nuevo en caracteres normales. Tiene dos modos, codificar y decodificar; el ejemplo inicial convierte <main class=\"tool\"> en &lt;main class=&quot;tool&quot;&gt;. Todo se procesa en tu navegador.",
+  "meta": "Codifica y decodifica entidades HTML online: escapa <, >, & y comillas dobles, o convierte entidades comunes en texto. Sin subir nada."
+ },
+ "unicode-escape": {
+  "intro": "Convierte los caracteres no ASCII de un texto en secuencias de escape Unicode como \\u{4e16} y, en el modo de decodificación, las devuelve a texto legible. Es útil para cadenas de JSON y JavaScript: las letras latinas como Hello se mantienen y el chino o el árabe pasan a \\u{...}.",
+  "meta": "Escapa y desescapa caracteres Unicode para JSON y JavaScript: pasa chino o árabe a secuencias \\u{...} y recupera el texto original."
+ },
+ "jwt-inspector": {
+  "intro": "Pega un token JWT y verás su header y su payload decodificados, junto con la fecha de caducidad que indica el claim exp. Sirve para revisar tokens de OAuth al depurar. Solo decodifica: no verifica la firma. Todo se procesa en el navegador.",
+  "meta": "Decodifica un JWT y consulta su header, su payload y la fecha de caducidad (exp). Solo decodifica, no verifica la firma. Sin subir datos."
+ },
+ "hash-hmac": {
+  "intro": "Calcula el hash SHA-256 o SHA-512 de un texto, o genera un HMAC-SHA256 añadiendo una clave secreta. Resulta útil para comprobar sumas de verificación o depurar la firma de una petición. Usa la API criptográfica nativa del navegador y todo se procesa en local.",
+  "meta": "Genera online hashes SHA-256 y SHA-512 o un HMAC-SHA256 con clave secreta, usando la API criptográfica nativa del navegador y sin subir nada."
+ },
+ "uuid": {
+  "intro": "Genera valores UUID v4 (también llamados GUID) aleatorios y seguros. Te sirve cuando necesitas un identificador único para una clave primaria, datos de prueba o una petición a una API. Todo se genera en tu navegador, sin enviar nada a un servidor.",
+  "meta": "Crea UUID v4 (GUID) aleatorios y seguros al instante para claves primarias, datos de prueba o APIs, directamente en tu navegador y sin subir nada."
+ },
+ "password-generator": {
+  "intro": "Genera contraseñas y secretos aleatorios de alta entropía cuando necesitas algo difícil de adivinar, ya sea para una cuenta nueva o para la configuración de una aplicación. Los valores se crean en tu navegador, sin enviarlos a ningún servidor.",
+  "meta": "Genera contraseñas y secretos aleatorios de alta entropía, difíciles de adivinar, para cuentas y aplicaciones. Sin registro y en tu navegador."
+ },
+ "regex-tester": {
+  "intro": "Prueba expresiones regulares de JavaScript y mira las coincidencias en vivo mientras escribes el patrón. Elige entre los modos g, gi y gm para buscar todas las coincidencias, ignorar mayúsculas y minúsculas o trabajar línea por línea. Arranca con fox como ejemplo y todo se procesa en el navegador.",
+  "meta": "Prueba expresiones regulares de JavaScript con coincidencias en vivo y los modos g, gi y gm. Comprueba tu regex en el navegador sin subir nada."
+ },
+ "text-diff": {
+  "intro": "Compara dos bloques de texto línea por línea y ve qué líneas se añadieron, se quitaron o siguen igual. Sirve para revisar cambios en un archivo de configuración, un fragmento de código o dos versiones de un documento. El ejemplo inicial usa las líneas alpha, beta y gamma.",
+  "meta": "Compara dos textos línea por línea y ve al instante qué líneas se añadieron o se eliminaron. Comparador de texto online y gratis, sin enviar tus datos."
+ },
+ "case-converter": {
+  "intro": "Convierte un texto a camelCase, snake_case, kebab-case, PascalCase y otras convenciones de nomenclatura. Con «Private browser tools» obtienes privateBrowserTools, private_browser_tools y private-browser-tools. Útil para nombrar variables, claves o slugs. Todo se procesa en tu navegador.",
+  "meta": "Convierte texto a camelCase, snake_case, kebab-case, PascalCase y más formatos. Útil para nombrar variables, claves y slugs, sin subir nada."
+ },
+ "sort-dedupe-lines": {
+  "intro": "Pega una lista y ordena sus líneas alfabéticamente, eliminando las repetidas. Es útil para limpiar listas de palabras, dominios o registros. Con pear, apple, pear y banana obtienes apple, banana y pear, y todo se procesa en tu navegador.",
+  "meta": "Ordena las líneas de texto y elimina las duplicadas: pega tu lista de palabras, dominios o registros y obtén líneas únicas y ordenadas, sin subir nada."
+ },
+ "timestamp": {
+  "intro": "Convierte marcas de tiempo Unix, en segundos o milisegundos, en fechas legibles, y fechas ISO 8601 en tiempo epoch. Te sirve para revisar logs, campos de una base de datos o respuestas de una API. Todo se procesa en el navegador.",
+  "meta": "Convierte timestamps Unix (epoch) en segundos o milisegundos a fechas ISO 8601 y viceversa. Conversor online gratuito para desarrolladores."
+ },
+ "timezone-converter": {
+  "intro": "Introduce una fecha y una hora y mira a qué hora corresponden en las principales zonas horarias del mundo. Te sirve para fijar una reunión con gente de otros países, revisar logs de un servidor o confirmar a qué hora sale un despliegue. Todo se calcula en tu navegador.",
+  "meta": "Convierte una fecha y una hora a las principales zonas horarias del mundo. Útil para cuadrar reuniones internacionales y revisar logs de servidor."
+ },
+ "cron-explainer": {
+  "intro": "Pega una expresión cron habitual y obtén una explicación en lenguaje claro junto con las próximas ejecuciones. Resulta útil para revisar una programación antes de llevarla al servidor o para entender una tarea programada que heredaste.",
+  "meta": "Entiende expresiones cron comunes en lenguaje sencillo y consulta las próximas ejecuciones. Revisa la programación de tus tareas desde el navegador."
+ },
+ "chmod-calculator": {
+  "intro": "Convierte números de permisos Unix, como 755 o 644, en su notación rwx para ver qué pueden leer, escribir o ejecutar el propietario, el grupo y los demás. Útil al preparar un comando chmod o revisar los permisos de un archivo en un servidor. Todo se calcula en el navegador.",
+  "meta": "Convierte permisos Unix numéricos (755, 644) a notación rwx para el comando chmod y ve qué pueden leer, escribir y ejecutar propietario, grupo y otros."
+ },
+ "color-contrast": {
+  "intro": "Convierte colores HEX a RGB y comprueba el contraste entre texto y fondo según WCAG, útil al elegir paletas accesibles para una web o una interfaz. El ejemplo inicial es #111827 y todo se calcula en tu navegador.",
+  "meta": "Convierte colores HEX a RGB y comprueba el contraste WCAG entre texto y fondo para elegir combinaciones de color legibles y accesibles."
+ },
+ "px-rem": {
+  "intro": "Convierte píxeles a rem y rem a píxeles a partir del tamaño de fuente raíz que indiques. Es útil al escribir CSS cuando el diseño te da un valor en px y necesitas su equivalente en rem, o al revés, sin hacer la división a mano. El cálculo se hace en tu navegador.",
+  "meta": "Conversor de px a rem y de rem a px para CSS: indica el tamaño de fuente raíz y obtén el valor equivalente al instante. Gratis."
+ },
+ "curl-to-fetch": {
+  "intro": "Pega una petición cURL habitual y obtén el código equivalente con fetch() para ejecutarlo en el navegador. Es útil cuando la documentación de una API solo trae ejemplos en cURL y necesitas llevarlos a JavaScript del lado del cliente. La conversión se hace en tu navegador.",
+  "meta": "Convierte una petición cURL en código Fetch de JavaScript para el navegador. Pega el comando y copia el resultado para probar una API."
+ },
+ "http-header-parser": {
+  "intro": "Pega cabeceras HTTP en bruto y obtén un objeto JSON con cada nombre y su valor. Te sirve para revisar cabeceras como content-type: application/json o cache-control: no-store en la respuesta de una API. Todo se procesa en tu navegador.",
+  "meta": "Analiza cabeceras HTTP en bruto y conviértelas en JSON estructurado, con un par nombre-valor por línea. Útil para depurar APIs y respuestas del servidor."
+ },
+ "data-uri": {
+  "intro": "Crea o inspecciona URI data: para recursos pequeños, como texto o imágenes, y úsalas directamente en HTML o CSS sin archivos aparte. Por ejemplo, Hello, world! se convierte en data:text/plain;charset=utf-8,Hello%2C%20world!. Todo se procesa en tu navegador.",
+  "meta": "Crea o inspecciona URI data: para imágenes y otros recursos pequeños e incrústalas en HTML o CSS. Gratis y sin subir nada: funciona en tu navegador."
+ },
+ "qr-code-generator": {
+  "intro": "Crea códigos QR personalizables a partir de un enlace o de un texto y descárgalos como PNG o SVG. Es útil para carteles, tarjetas, menús o cualquier material impreso o digital que deba llevar a una web o mostrar un texto. Todo se genera en tu navegador.",
+  "meta": "Convierte un enlace o un texto en un código QR personalizable y descárgalo en PNG o SVG. Gratis, sin registro y generado en tu navegador."
+ },
+ "slug-generator": {
+  "intro": "Convierte cualquier texto en un slug limpio para usar en una URL, por ejemplo al publicar un artículo o crear una página nueva. Con la entrada Private Browser Tools obtienes private-browser-tools. Todo se procesa en tu navegador, sin subir el texto.",
+  "meta": "Genera slugs limpios para URL a partir de cualquier texto: Private Browser Tools pasa a private-browser-tools. Útil para SEO y enlaces legibles."
+ },
+ "word-counter": {
+  "intro": "Pega o escribe un texto y obtén al instante el número de palabras, caracteres y líneas, además del tiempo de lectura estimado. Sirve para ajustar un artículo, un mensaje o una descripción a un límite de longitud. Viene con una frase de ejemplo para que veas cómo funciona, y todo se calcula en tu navegador.",
+  "meta": "Cuenta palabras, caracteres y líneas de cualquier texto y calcula el tiempo de lectura estimado. Pega tu texto y ve el resultado al instante, gratis."
+ },
+ "json-to-typescript": {
+  "intro": "Pega un objeto JSON o la respuesta de una API y obtén las definiciones de tipos de TypeScript sin escribirlas a mano. Con el ejemplo inicial, id se infiere como number, name como string y roles como array de strings. Todo se procesa en el navegador.",
+  "meta": "Genera interfaces y tipos de TypeScript a partir de un objeto JSON o la respuesta de una API: pega el JSON y se infiere el tipo de cada campo."
+ },
+ "jsonpath-tester": {
+  "intro": "Lee valores de JSON anidado con rutas de punto y corchetes al estilo JSONPath. Pega tu JSON, escribe la ruta y verás los valores coincidentes en un array; el ejemplo inicial extrae los nombres Ada y Lin del array users. Todo se procesa en tu navegador.",
+  "meta": "Prueba rutas JSONPath en línea: consulta JSON anidado con notación de punto y corchetes y obtén los valores que coinciden en un array."
+ },
+ "jsonl-validator": {
+  "intro": "Pega tu JSONL (JSON delimitado por saltos de línea) y comprueba que cada línea sea un JSON válido; si alguna falla, te indica la línea exacta. Es útil para revisar datasets de fine-tuning antes de subirlos. El ejemplo inicial trae dos mensajes con role y content.",
+  "meta": "Valida JSONL, NDJSON o JSON Lines online y localiza la línea exacta que falla. Revisa tus datos de fine-tuning antes de subirlos."
+ },
+ "sql-formatter": {
+  "intro": "Convierte una consulta SQL escrita en una sola línea en un formato legible: cláusulas como SELECT, FROM y WHERE en líneas separadas, palabras clave en mayúsculas, columnas con sangría y punto y coma al final. Útil para revisar y depurar consultas comunes; todo se procesa en el navegador.",
+  "meta": "Formatea y embellece consultas SQL online: cláusulas en líneas separadas, palabras clave en mayúsculas y sangría para revisar y depurar con más facilidad."
+ },
+ "xml-formatter": {
+  "intro": "Formatea o minifica XML y detecta el marcado mal formado. Pega, por ejemplo, un <catalog> escrito en una sola línea y verás cada etiqueta en su propia línea con la sangría de su nivel, o minifícalo para que ocupe menos. Todo se procesa en tu navegador.",
+  "meta": "Formatea XML con sangría o minifícalo quitando espacios sobrantes, y detecta marcado mal formado. Gratis, online y sin subir nada a ningún servidor."
+ },
+ "query-string-parser": {
+  "intro": "Pega una URL y obtén sus parámetros de consulta como JSON para revisarlos y editarlos. Las claves repetidas, como tag=tools&tag=privacy, se agrupan en un array, y los parámetros utm quedan a la vista. Todo se procesa en tu navegador.",
+  "meta": "Analiza y edita los parámetros de una URL online: convierte la query string a JSON, revisa los utm y ve las claves repetidas agrupadas en un array."
+ },
+ "number-base-converter": {
+  "intro": "Convierte números enteros entre binario, octal, decimal, hexadecimal y base 36. Por ejemplo, 255 en decimal es 11111111 en binario, algo útil al revisar máscaras de bits o colores hex. Todo se calcula en el navegador.",
+  "meta": "Convierte enteros de hex a decimal, binario u octal y viceversa, con bases 2, 8, 10, 16 y 36. Ejemplo: 255 en decimal es 11111111 en binario."
+ },
+ "binary-text-converter": {
+  "intro": "Convierte texto a bytes binarios en UTF-8 o decodifica binario para recuperar el texto, con un modo de codificación y otro de decodificación. El ejemplo inicial, «Hello,» seguido de dos caracteres chinos, da 13 bytes de ocho bits separados por espacios, porque cada carácter chino ocupa tres. Todo se procesa en tu navegador.",
+  "meta": "Traductor de binario a texto y de texto a binario en UTF-8: codifica caracteres ASCII o Unicode en bytes y decodifica secuencias de ceros y unos."
+ },
+ "base32-encoder": {
+  "intro": "Codifica texto a Base32 según RFC 4648 o decodifica una cadena Base32 para recuperar el original, por ejemplo al revisar una clave secreta TOTP. El ejemplo inicial, un saludo en inglés y chino, da JBSWY3DPFQQOJOEW46KYY===. Todo se procesa en tu navegador.",
+  "meta": "Codifica texto a Base32 o decodifica cadenas Base32 según RFC 4648, útil para revisar claves secretas TOTP. Todo se procesa en tu navegador."
+ },
+ "lorem-ipsum-generator": {
+  "intro": "Genera texto de relleno Lorem Ipsum para maquetas y prototipos cuando aún no tienes el contenido real. Indica cuántos párrafos quieres (el ejemplo inicial usa 3) y obtén el clásico Lorem ipsum dolor sit amet listo para copiar. Todo se genera en tu navegador.",
+  "meta": "Crea texto de relleno Lorem Ipsum (dummy text) para maquetas, diseños web y prototipos. Elige cuántos párrafos necesitas y copia el texto al instante."
+ },
+ "markdown-preview": {
+  "intro": "Convierte la sintaxis Markdown más habitual en HTML seguro, listo para previsualizar. Sirve para revisar un README o unas notas antes de publicarlos: los enlaces salen con rel=\"noopener noreferrer\". El procesamiento se hace en tu navegador.",
+  "meta": "Convierte Markdown a HTML seguro y previsualiza el resultado: encabezados, negritas y enlaces. Editor Markdown para pasar de md a HTML en tu navegador."
+ },
+ "user-agent-parser": {
+  "intro": "Pega una cadena User-Agent y el analizador reconoce navegadores, sistemas operativos y tipos de dispositivo comunes. Resulta útil para revisar registros del servidor o depurar peticiones; el ejemplo inicial es Node.js/26. Todo se procesa en tu navegador.",
+  "meta": "Analiza una cadena User-Agent y detecta navegador, sistema operativo y tipo de dispositivo. Detector de navegador y parser de dispositivos online."
+ },
+ "http-status-codes": {
+  "intro": "Escribe un código de respuesta HTTP como 404, 500 o 429 y consulta su nombre y su categoría. El ejemplo inicial es 429, que devuelve Too Many Requests dentro de la categoría 4xx. Útil al depurar una API o leer los logs de un servidor.",
+  "meta": "Consulta códigos de estado HTTP como 404, 500 o 429: significado, nombre y categoría (4xx, 5xx). Útil para depurar APIs y revisar errores del servidor."
+ },
+ "mime-type-lookup": {
+  "intro": "Busca el tipo de contenido más habitual de un archivo a partir de su extensión, o al revés, la extensión a partir del tipo MIME. Por ejemplo, si escribes report.json, obtienes application/json. Útil al configurar la cabecera Content-Type.",
+  "meta": "Consulta el tipo MIME (content type) de una extensión de archivo o busca la extensión de un tipo MIME. Ejemplo: report.json devuelve application/json."
+ },
+ "subnet-calculator": {
+  "intro": "Introduce una dirección en notación CIDR, como 192.168.1.10/24, y obtén la máscara de subred, la dirección de red y de broadcast, el primer y el último host, el total de direcciones y los hosts utilizables. Sirve para planificar subredes o comprobar un rango antes de configurarlo. El cálculo se hace en tu navegador.",
+  "meta": "Calcula la máscara, la red, el broadcast, el rango de hosts y el total de direcciones de una subred IPv4 a partir de un CIDR como 192.168.1.10/24."
+ },
+ "download-time-calculator": {
+  "intro": "Estima cuánto tardará en descargarse o transferirse un archivo a partir de su tamaño y la velocidad de la conexión en Mbps. Obtienes el resultado en segundos y en formato legible, por ejemplo 1m 26s con el valor de ejemplo 1024. Todo se calcula en el navegador.",
+  "meta": "Calcula el tiempo de descarga o transferencia de un archivo según su tamaño y la velocidad en Mbps. Resultado en segundos y en formato legible."
+ },
+ "token-estimator": {
+  "intro": "Pega un prompt y obtén una estimación de cuántos tokens ocupa y cuánto contexto consume. Usa una regla aproximada: alrededor de 1 token por cada 4 caracteres y unos 1,5 por cada carácter chino, japonés o coreano. Es una aproximación, no un tokenizador real, y el texto no sale del navegador.",
+  "meta": "Estima los tokens de un prompt y su uso de la ventana de contexto en ChatGPT y otros LLM. Cálculo aproximado por caracteres, sin subir el texto."
+ },
+ "pii-redactor": {
+  "intro": "Pega un texto y los correos electrónicos, teléfonos, direcciones IP, claves de API y tokens JWT que contenga se sustituyen por [REDACTED]. Sirve para limpiar logs, correos o prompts antes de compartirlos con un compañero o pegarlos en un chat de IA. Todo se procesa en tu navegador.",
+  "meta": "Oculta correos, teléfonos, direcciones IP, claves de API y JWT en cualquier texto antes de compartirlo. Elimina datos sensibles de logs y prompts."
+ },
+ "codex-plan-cost": {
+  "intro": "Compara lo que cuestan los planes de ChatGPT que incluyen Codex según el país, la moneda, los impuestos y el tamaño del equipo. Resulta útil para presupuestar la suscripción de un equipo antes de elegir plan. Los datos se procesan en el navegador.",
+  "meta": "Compara el precio de los planes de ChatGPT con Codex por país, moneda, impuestos y tamaño de equipo, y estima el coste de suscripción de tu equipo."
+ },
+ "codex-reset-timer": {
+  "intro": "Guarda la hora de reinicio que muestra Codex y consulta la cuenta atrás en esta página. Te sirve para saber cuándo se restablece el límite de 5 horas o cuándo llega el reinicio semanal. Los datos se guardan solo en tu navegador.",
+  "meta": "Guarda la hora de reinicio que indica Codex y sigue la cuenta atrás: controla el límite de uso de 5 horas y el reinicio semanal sin salir del navegador."
+ },
+ "codex-credit-estimator": {
+  "intro": "Calcula cuántos créditos de Codex consumirás a partir de los tokens de entrada, de entrada en caché y de salida, según la tarifa vigente. Útil para prever el uso antes de lanzar una tarea. Todo se calcula en tu navegador.",
+  "meta": "Estima créditos de Codex a partir de tokens de entrada, entrada en caché y salida con la tarifa actual. Calcula el coste de tokens y el uso previsto."
+ },
+ "mortgage-payment": {
+  "intro": "Calcula la cuota mensual de una hipoteca a tipo fijo, el interés total y el pago total a partir del precio de la vivienda, la entrada, el interés anual % y el plazo en años. En el ejemplo inicial, un préstamo de 400.000 al 4 % a 30 años da un pago mensual de 1.909,66. El cálculo se hace en tu navegador.",
+  "meta": "Calcula la cuota de tu hipoteca a tipo fijo, el interés total y la amortización del préstamo a partir del precio, la entrada, el interés y el plazo."
+ },
+ "mortgage-leverage": {
+  "intro": "Calcula cuánto capital te queda si el inmueble baja de precio. Introduce Valor del inmueble, Entrada %, Caída de precio % e Interés anual % y obtén Préstamo, Apalancamiento y Capital tras la caída. Con el ejemplo inicial (500000, 20 % de entrada y caída del 15 %) obtienes un préstamo de 400,000, un apalancamiento de 5.00× y 25,000 de capital.",
+  "meta": "Calculadora de apalancamiento hipotecario: obtén el préstamo, el apalancamiento y el capital que queda tras una caída del precio de la vivienda."
+ },
+ "mortgage-prepayment": {
+  "intro": "Calcula cuántos meses y cuántos intereses te ahorras si pagas una cantidad extra cada mes en tu hipoteca. Introduce el saldo del préstamo, el interés anual, el plazo en años y el extra al mes. Con el ejemplo inicial (400000, 4 %, 25 años y 500 extra) ahorras 85 meses y terminas de pagar en 215. El cálculo se hace en el navegador.",
+  "meta": "Descubre cuántos meses e intereses ahorras al pagar una cantidad extra cada mes en tu hipoteca, y en cuántos meses terminas de pagar el préstamo."
+ },
+ "rent-vs-buy": {
+  "intro": "Compara el coste estimado de alquilar frente a comprar durante los años que elijas. Indica el precio de la vivienda, el alquiler mensual, los años y el crecimiento anual % para ver el alquiler pagado, el coste estimado de compra y qué opción da la estimación menor. El ejemplo inicial: vivienda de 500000, alquiler de 2200 al mes y 10 años.",
+  "meta": "Compara alquilar o comprar vivienda: estima el alquiler pagado y el coste de compra en los años que elijas y mira qué opción sale más baja."
+ },
+ "rental-property-return": {
+  "intro": "Estima la rentabilidad de un inmueble en alquiler: introduce el precio del inmueble, el alquiler mensual, los gastos anuales y el porcentaje de entrada, y obtén el flujo de caja anual, la rentabilidad bruta y la tasa de capitalización. Con el ejemplo inicial (500.000 de precio y 3.000 al mes) salen 28.000, 7,2 % y 5,6 %.",
+  "meta": "Calcula la rentabilidad de un alquiler: flujo de caja anual, rentabilidad bruta y tasa de capitalización a partir del precio, el alquiler y los gastos."
+ },
+ "compound-interest": {
+  "intro": "Calcula cuánto puede crecer tu ahorro o inversión con aportes mensuales e interés compuesto. Introduce Capital inicial, Aporte mensual, Rentabilidad anual % y Años para obtener Valor futuro, Aportado y Crecimiento. Con el ejemplo inicial (10000, 500 al mes, 7 % durante 20 años) el valor futuro es 300,850.72, y todo se calcula en tu navegador.",
+  "meta": "Calcula el interés compuesto de tu ahorro con aportes mensuales: indica capital inicial, rentabilidad anual y años y obtén valor futuro y crecimiento."
+ },
+ "fire": {
+  "intro": "Calcula cuánto necesitas tener invertido para alcanzar la independencia financiera y en cuánto tiempo llegarías. Introduce Gasto anual, Inversiones actuales, Ahorro mensual y Tasa de retiro %, y obtén el Objetivo FIRE, el Tiempo estimado y la Diferencia. El ejemplo inicial (gasto anual de 60000 y tasa del 4 %) da un objetivo de 1,500,000.",
+  "meta": "Calcula tu objetivo FIRE para la jubilación anticipada, en cuánto tiempo lo alcanzarías y cuánto te falta según tu gasto anual, ahorro e inversiones."
+ },
+ "loan-payoff-vs-invest": {
+  "intro": "Compara qué pasa si destinas un extra mensual a amortizar el préstamo o a invertirlo. Introduce el saldo del préstamo, su interés, el extra al mes y el retorno de inversión que supones, y verás el interés evitado al año, el retorno anual esperado y qué tasa supuesta es mayor. Se calcula en tu navegador.",
+  "meta": "Compara amortizar un préstamo con invertir un extra mensual: calcula el interés evitado al año y el retorno anual esperado de la inversión."
+ },
+ "saas-runway": {
+  "intro": "Calcula cuánto tiempo puede aguantar tu SaaS con la caja actual a partir de Caja disponible, Ingresos mensuales, Gastos mensuales y Crecimiento mensual %. Obtienes el consumo mensual actual, el runway y los ingresos anualizados; el ejemplo inicial, con 500.000 en caja, da un consumo de 30.000 al mes. Todo se calcula en el navegador.",
+  "meta": "Estima cuánto dura la caja de tu SaaS según ingresos, gastos y crecimiento mensual. Calcula el burn mensual, el runway y los ingresos anualizados."
+ },
+ "product-profit": {
+  "intro": "Calcula cuánto ganas por cada pedido de un producto: introduce Precio de venta, Coste del producto, Comisiones % y Publicidad por pedido, y obtén Beneficio por pedido, Margen y Beneficio de 100 pedidos. Con los valores de ejemplo (100, 35, 8 % y 20) salen 37 por pedido y un 37 % de margen. Se calcula en el navegador.",
+  "meta": "Calcula el beneficio por pedido, el margen y el beneficio de 100 pedidos de un producto de ecommerce según el precio, el coste, las comisiones y la publicidad."
+ },
+ "break-even-roas": {
+  "intro": "Calcula el ROAS mínimo que necesita tu publicidad para no perder dinero. Introduce el precio de venta, el coste del producto, las comisiones (%) y otros costes variables, y obtén el margen de contribución, la publicidad de equilibrio y el ROAS de equilibrio. Con el ejemplo inicial, un precio de venta de 100, el ROAS de equilibrio sale 2,00×.",
+  "meta": "Calcula el ROAS de equilibrio en ecommerce: margen de contribución, publicidad de equilibrio y el retorno mínimo de tus anuncios para no perder dinero."
+ },
+ "percentage-change": {
+  "intro": "Calcula en cuánto ha subido o bajado un valor: introduce el valor original y el valor nuevo y obtén el cambio absoluto, el cambio porcentual y la dirección (aumento o disminución). Con el ejemplo inicial, de 80 a 100, el resultado es una diferencia de 20 y un aumento del 25 %. Todo se calcula en tu navegador.",
+  "meta": "Calcula el cambio porcentual entre dos valores: aumento o disminución en %, diferencia absoluta y dirección. Ejemplo: de 80 a 100 sube un 25 %."
+ },
+ "cagr": {
+  "intro": "Introduce Valor inicial, Valor final y Años para obtener el CAGR y el Crecimiento total. Sirve para comparar la rentabilidad de una inversión o el crecimiento de un negocio. En el ejemplo, pasar de 10000 a 18000 en 5 años da un CAGR del 12,47 % y un crecimiento total del 80 %.",
+  "meta": "Calcula la tasa de crecimiento anual compuesto (CAGR) y el crecimiento total a partir del valor inicial, el valor final y los años de tu inversión."
+ },
+ "margin-markup": {
+  "intro": "Introduce el coste y el precio de venta para obtener el beneficio bruto, el margen bruto y el markup, y comprueba cómo se relacionan al fijar precios. Con el ejemplo inicial, un coste de 60 y un precio de venta de 100 dan un beneficio bruto de 40, un margen bruto del 40 % y un markup del 66,67 %.",
+  "meta": "Calcula el margen de beneficio, el markup y el beneficio bruto a partir del coste y el precio de venta, y compara margen y recargo al fijar precios."
+ },
+ "vat-sales-tax": {
+  "intro": "Añade el IVA o impuesto sobre las ventas a un precio, o descuéntalo de uno que ya lo incluye. Con Precio y Tasa de impuesto % obtienes el precio con impuesto, el impuesto a añadir, el impuesto incluido en el precio y el precio antes de impuestos. El ejemplo parte de 100 al 20 %.",
+  "meta": "Suma o quita el IVA o el impuesto sobre las ventas de un precio y obtén el precio con impuesto, el impuesto incluido y el precio antes de impuestos."
+ },
+ "freelance-rate": {
+  "intro": "Calcula cuánto cobrar por hora como freelance a partir del objetivo anual de ingresos, los gastos del negocio, las horas facturables al año y las comisiones de plataforma. Con los valores iniciales, la tarifa mínima es 95,83 por hora y 106,48 con comisiones. También da la tarifa diaria de ocho horas y el objetivo mensual de ingresos.",
+  "meta": "Calcula tu tarifa por hora como freelance o consultor: tarifa mínima, tarifa con comisiones de plataforma, tarifa diaria y objetivo mensual de ingresos."
+ }
+}

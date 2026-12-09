@@ -1,0 +1,262 @@
+{
+ "component-scanner": {
+  "intro": "Arahkan kamera belakang ponsel ke resistor atau induktor untuk membaca nilai nominalnya dari gelang warna. Mendukung resistor 4/5 gelang, induktor EIA 4 gelang, dan induktor MIL 5 gelang. Periksa kandidat warna dari kamera dan koreksi bila perlu; fitur ini eksperimental dan hanya membaca nilai tertera, bukan mengukur komponen.",
+  "meta": "Baca nilai nominal resistor dan induktor dari kode warna lewat kamera ponsel, lalu koreksi warna yang terdeteksi. Eksperimental, diproses di browser."
+ },
+ "json-formatter": {
+  "intro": "Format JSON dengan indentasi 2 spasi, minify, atau periksa apakah JSON valid, lalu telusuri strukturnya. Tempel respons API atau file konfigurasi dan hasilnya langsung muncul. Semua diproses di browser Anda.",
+  "meta": "Format, validasi, dan minify JSON secara online. Beautifier dengan indentasi 2 spasi yang langsung menunjukkan kesalahan sintaks, tanpa unggah data."
+ },
+ "json-yaml": {
+  "intro": "Ubah objek dan array JSON menjadi YAML yang mudah dibaca, misalnya saat memindahkan respons API ke file konfigurasi. Contoh awalnya mengubah objek berisi name, private, dan tags menjadi kunci berindentasi dan daftar bertanda hubung. Diproses di browser Anda.",
+  "meta": "Ubah JSON ke YAML online: tempel objek atau array JSON dan dapatkan YAML berindentasi yang mudah dibaca untuk file konfigurasi, langsung di browser."
+ },
+ "json-csv": {
+  "intro": "Ubah array objek JSON menjadi baris CSV yang setiap nilainya diapit tanda kutip dengan benar. Berguna saat mengekspor data dari API ke spreadsheet. Pada contoh awal, kunci name dan role menjadi baris header, lalu tiap objek menjadi satu baris. Diproses di browser Anda.",
+  "meta": "Konversi JSON ke CSV online: tempel array objek, lalu dapatkan baris CSV bertanda kutip lengkap dengan header, siap untuk ekspor ke spreadsheet."
+ },
+ "base64": {
+  "intro": "Ubah teks menjadi Base64 atau decode string Base64 kembali ke teks asli, dengan dukungan UTF-8 dan Unicode untuk aksara non-Latin. Misalnya, sapaan singkat campuran bahasa Inggris dan Mandarin menghasilkan SGVsbG8sIOS4lueVjCE=. Semua diproses di browser.",
+  "meta": "Encode dan decode Base64 online untuk teks UTF-8 dan Unicode, termasuk aksara non-Latin. Ubah teks ke Base64 atau kembalikan ke teks aslinya."
+ },
+ "url-encoder": {
+  "intro": "Encode URL dengan percent-encoding, decode kembali, atau parse query parameter-nya satu per satu. Berguna saat tautan berisi spasi atau karakter khusus: contoh awalnya mengubah https://tools.integ.life/search?q=hello world&safe=true menjadi teks yang diawali https%3A%2F%2F. Diproses di browser.",
+  "meta": "Encode dan decode URL dengan percent-encoding, lalu parse query parameter dari sebuah tautan. Tersedia tiga mode: encode, decode, dan parse."
+ },
+ "html-entities": {
+  "intro": "Escape HTML agar aman ditampilkan sebagai teks, atau decode entitas umum kembali menjadi karakter biasa. Tersedia mode encode dan decode; contoh awalnya mengubah tag <main> dan tanda kutip ganda menjadi &lt; dan &quot;. Diproses langsung di browser.",
+  "meta": "Encode dan decode entitas HTML online: escape <, >, & dan tanda kutip ganda, atau ubah entitas umum kembali menjadi teks biasa di browser."
+ },
+ "unicode-escape": {
+  "intro": "Ubah karakter non-ASCII menjadi escape Unicode seperti \\u{4e16}, atau kembalikan urutan escape ke teks asli lewat mode decode. Berguna untuk string JSON dan JavaScript; huruf Latin seperti Hello tetap apa adanya, sedangkan aksara Arab dan Mandarin diubah menjadi \\u{...}.",
+  "meta": "Escape dan decode karakter Unicode untuk JSON dan JavaScript. Ubah teks Mandarin atau Arab ke urutan \\u{...} dan kembalikan ke teks asli."
+ },
+ "jwt-inspector": {
+  "intro": "Tempel token JWT untuk melihat header dan payload yang sudah didekode, lengkap dengan waktu kedaluwarsa dari klaim exp. Berguna saat men-debug token OAuth. Alat ini hanya mendekode dan tidak memverifikasi tanda tangan. Semua diproses di browser.",
+  "meta": "Dekode JWT dan lihat header, payload, serta waktu kedaluwarsa (exp). Hanya mendekode, tidak memverifikasi tanda tangan. Diproses di browser Anda."
+ },
+ "hash-hmac": {
+  "intro": "Hitung hash SHA-256 atau SHA-512 dari sebuah teks, atau buat HMAC-SHA256 dengan menambahkan kunci rahasia. Berguna untuk mencocokkan checksum atau men-debug tanda tangan request API. Memakai API kripto bawaan browser, dan semua diproses di perangkat Anda.",
+  "meta": "Buat hash SHA-256, SHA-512, dan HMAC-SHA256 dengan kunci rahasia secara online memakai API kripto bawaan browser, tanpa mengunggah data."
+ },
+ "uuid": {
+  "intro": "Buat nilai UUID v4 (GUID) acak yang aman. Berguna saat Anda butuh ID unik untuk primary key database, data uji, atau ID permintaan API. Semuanya diproses lokal di browser, tanpa mengunggah apa pun.",
+  "meta": "Buat UUID v4 (GUID) acak yang aman dan unik secara online untuk primary key database, data uji, atau API, langsung di browser tanpa mengunggah data."
+ },
+ "password-generator": {
+  "intro": "Buat kata sandi dan secret acak berentropi tinggi saat Anda butuh nilai yang sulit ditebak, misalnya untuk akun baru atau konfigurasi aplikasi. Nilai dibuat langsung di browser Anda dan tidak dikirim ke server mana pun.",
+  "meta": "Buat kata sandi dan secret acak berentropi tinggi yang sulit ditebak untuk akun dan konfigurasi aplikasi. Dibuat di browser, tanpa perlu daftar."
+ },
+ "regex-tester": {
+  "intro": "Uji ekspresi reguler JavaScript dan lihat hasil pencocokan langsung saat Anda mengetik pola. Pilih mode g, gi, atau gm untuk mencari semua kecocokan, mengabaikan huruf besar-kecil, atau mencocokkan per baris. Contoh awalnya fox, dan teks diproses di browser.",
+  "meta": "Penguji regex JavaScript online dengan hasil kecocokan langsung dan mode g, gi, gm. Uji ekspresi reguler di browser tanpa mengunggah data."
+ },
+ "text-diff": {
+  "intro": "Bandingkan dua blok teks baris demi baris untuk melihat baris mana yang ditambah, dihapus, atau tetap sama. Berguna saat memeriksa perubahan pada file konfigurasi, potongan kode, atau dua versi dokumen. Contoh awalnya berisi baris alpha, beta, dan gamma.",
+  "meta": "Bandingkan dua teks baris demi baris dan lihat langsung baris yang ditambah atau dihapus. Cocok untuk memeriksa perubahan kode dan dokumen, gratis."
+ },
+ "case-converter": {
+  "intro": "Ubah teks menjadi camelCase, snake_case, kebab-case, PascalCase, dan format penamaan lainnya. Contohnya, \"Private browser tools\" menjadi privateBrowserTools dan private_browser_tools. Berguna untuk nama variabel, key, atau slug. Semua diproses di browser.",
+  "meta": "Konversi teks ke camelCase, snake_case, kebab-case, PascalCase, dan format lainnya. Cocok untuk nama variabel, key, dan slug, diproses di browser."
+ },
+ "sort-dedupe-lines": {
+  "intro": "Urutkan baris teks sekaligus hapus baris duplikat, misalnya untuk merapikan daftar kata, domain, atau log. Contohnya, pear, apple, pear, banana menjadi apple, banana, pear. Semua diproses di browser Anda.",
+  "meta": "Urutkan baris teks dan hapus duplikat secara online. Tempel daftar, lalu dapatkan baris yang unik dan terurut. Semuanya diproses langsung di browser."
+ },
+ "timestamp": {
+  "intro": "Ubah timestamp Unix dalam detik atau milidetik menjadi tanggal yang mudah dibaca, serta tanggal ISO 8601 menjadi nilai epoch. Berguna saat memeriksa log, kolom database, atau respons API. Semua diproses langsung di browser.",
+  "meta": "Konversi timestamp Unix (epoch) dalam detik atau milidetik ke tanggal ISO 8601 dan sebaliknya. Konverter online gratis untuk developer."
+ },
+ "timezone-converter": {
+  "intro": "Masukkan tanggal dan jam, lalu lihat waktunya di berbagai zona waktu utama dunia. Berguna untuk menjadwalkan rapat dengan tim di negara lain, mencocokkan log server, atau memastikan jam rilis. Perhitungan dilakukan di browser Anda.",
+  "meta": "Masukkan tanggal dan jam, lalu lihat waktu yang setara di zona waktu utama dunia. Berguna untuk mengatur rapat lintas negara dan mencocokkan log."
+ },
+ "cron-explainer": {
+  "intro": "Masukkan ekspresi cron yang umum, lalu baca penjelasannya dalam bahasa yang mudah dipahami beserta jadwal eksekusi berikutnya. Berguna untuk memeriksa jadwal sebelum dipasang di server atau memahami cron job lama yang diwariskan.",
+  "meta": "Pahami ekspresi cron umum dalam bahasa sederhana dan lihat jadwal eksekusi berikutnya. Cek jadwal tugas terjadwal Anda langsung di browser."
+ },
+ "chmod-calculator": {
+  "intro": "Ubah angka izin Unix seperti 755 atau 644 menjadi notasi rwx untuk melihat apa saja yang boleh dilakukan pemilik, grup, dan pengguna lain: baca, tulis, atau eksekusi. Berguna saat menyusun perintah chmod atau memeriksa izin file di server. Perhitungan berjalan di browser.",
+  "meta": "Ubah angka izin Unix (755, 644) menjadi notasi rwx dan pahami izin baca, tulis, serta eksekusi untuk pemilik, grup, dan pengguna lain saat memakai chmod."
+ },
+ "color-contrast": {
+  "intro": "Ubah warna HEX ke RGB dan periksa kontras antara warna teks dan latar belakang sesuai WCAG. Berguna saat memilih palet untuk situs atau aplikasi agar tulisan tetap mudah dibaca. Contoh awalnya #111827, dan semuanya dihitung di browser.",
+  "meta": "Konversi warna HEX ke RGB dan cek rasio kontras WCAG antara teks dan latar belakang, supaya kombinasi warna situs atau aplikasi mudah dibaca."
+ },
+ "px-rem": {
+  "intro": "Ubah piksel ke rem dan sebaliknya berdasarkan ukuran font root yang Anda tentukan. Berguna saat menulis CSS dan desain memberi nilai dalam px, tetapi Anda butuh padanannya dalam rem tanpa menghitung manual. Perhitungan berjalan di browser Anda.",
+  "meta": "Konverter px ke rem dan rem ke px untuk CSS. Masukkan ukuran font root, lalu dapatkan nilai padanan untuk ukuran font, jarak, dan tata letak."
+ },
+ "curl-to-fetch": {
+  "intro": "Tempel permintaan cURL yang umum dan dapatkan kode Fetch yang bisa dijalankan di browser. Berguna saat dokumentasi API hanya memberi contoh cURL dan Anda perlu menggunakannya di JavaScript sisi klien. Konversi berjalan di browser Anda.",
+  "meta": "Ubah perintah cURL menjadi kode Fetch JavaScript untuk browser. Tempel permintaan, salin hasilnya, lalu gunakan untuk menguji atau mengintegrasikan API."
+ },
+ "http-header-parser": {
+  "intro": "Tempel header HTTP mentah dan dapatkan objek JSON berisi nama serta nilai tiap header. Berguna saat memeriksa header seperti content-type: application/json atau cache-control: no-store pada respons API. Pemrosesan berlangsung di browser Anda.",
+  "meta": "Urai header HTTP mentah menjadi JSON terstruktur, setiap baris nama: nilai menjadi pasangan kunci-nilai. Berguna untuk debugging API dan respons server."
+ },
+ "data-uri": {
+  "intro": "Buat atau periksa data: URI untuk aset kecil seperti teks atau gambar, lalu sematkan langsung di HTML atau CSS. Contohnya, Hello, world! menjadi data:text/plain;charset=utf-8,Hello%2C%20world!. Semua diproses di browser Anda.",
+  "meta": "Buat atau periksa data: URI untuk gambar, teks, dan aset kecil lainnya agar bisa disematkan di HTML atau CSS. Gratis dan diproses di browser Anda."
+ },
+ "qr-code-generator": {
+  "intro": "Buat kode QR yang bisa disesuaikan dari tautan atau teks, lalu unduh sebagai file PNG atau SVG. Cocok untuk poster, kartu nama, menu, atau materi cetak maupun digital yang perlu mengarahkan orang ke suatu alamat. Prosesnya berjalan di browser.",
+  "meta": "Ubah tautan atau teks menjadi kode QR yang bisa disesuaikan, lalu unduh dalam format PNG atau SVG. Gratis, tanpa akun, langsung di browser."
+ },
+ "slug-generator": {
+  "intro": "Ubah teks apa pun menjadi slug URL yang bersih, misalnya untuk tautan artikel atau halaman baru. Masukkan Private Browser Tools dan hasilnya private-browser-tools. Prosesnya berjalan di browser Anda, tanpa mengunggah teks.",
+  "meta": "Buat slug URL yang bersih dari teks apa pun. Private Browser Tools menjadi private-browser-tools, cocok untuk tautan rapi dan SEO."
+ },
+ "word-counter": {
+  "intro": "Tempelkan atau ketik teks untuk langsung melihat jumlah kata, karakter, dan baris, plus perkiraan waktu baca. Berguna saat menyesuaikan artikel, deskripsi, atau pesan dengan batas panjang tertentu. Ada kalimat contoh bawaan, dan semuanya dihitung di browser Anda.",
+  "meta": "Hitung jumlah kata, karakter, dan baris dari teks apa pun, lengkap dengan perkiraan waktu baca. Tempel teks dan hasil langsung muncul, gratis."
+ },
+ "json-to-typescript": {
+  "intro": "Tempel objek JSON atau respons API, lalu dapatkan definisi tipe TypeScript tanpa menulisnya secara manual. Pada contoh awal, id terdeteksi sebagai number, name sebagai string, dan roles sebagai array string. Pemrosesan berlangsung di browser.",
+  "meta": "Buat interface dan tipe TypeScript dari objek JSON atau respons API. Tempel JSON, tipe setiap field langsung disimpulkan secara otomatis."
+ },
+ "jsonpath-tester": {
+  "intro": "Ambil nilai di dalam JSON bersarang dengan path titik dan kurung siku. Tempel JSON, tulis path-nya, lalu lihat nilai yang cocok dalam bentuk array; contoh awalnya mengambil nama Ada dan Lin dari daftar users. Diproses langsung di browser.",
+  "meta": "Uji JSONPath secara online: query JSON bersarang dengan notasi titik dan kurung siku, lalu lihat nilai yang cocok, gratis tanpa akun."
+ },
+ "jsonl-validator": {
+  "intro": "Tempel data JSONL (JSON dipisah baris baru) untuk memeriksa apakah setiap baris adalah JSON yang valid. Jika ada yang salah, alat ini menunjukkan baris persisnya. Berguna untuk mengecek dataset fine-tuning sebelum diunggah. Contoh awalnya berisi dua baris pesan role/content.",
+  "meta": "Validasi JSONL, NDJSON, atau JSON Lines secara online dan temukan baris persis yang bermasalah. Cek data fine-tuning sebelum diunggah."
+ },
+ "sql-formatter": {
+  "intro": "Ubah query SQL satu baris menjadi format yang rapi: klausa seperti SELECT, FROM, dan WHERE di baris sendiri, kata kunci huruf besar, kolom dengan indentasi, serta titik koma di akhir. Berguna saat review kode atau debugging query umum; pemrosesan berlangsung di browser.",
+  "meta": "Rapikan query SQL satu baris secara online: klausa per baris, kata kunci huruf besar, dan indentasi agar query mudah di-review dan di-debug."
+ },
+ "xml-formatter": {
+  "intro": "Rapikan XML dengan indentasi atau minify agar lebih ringkas, sekaligus deteksi markup yang formatnya salah. Misalnya, tempel <catalog> yang ditulis dalam satu baris, dan setiap tag akan tampil di barisnya sendiri dengan indentasi sesuai levelnya. Semua diproses di browser Anda.",
+  "meta": "Rapikan XML dengan indentasi (beautify) atau minify kode XML, dan deteksi markup yang formatnya salah. Gratis, online, tanpa unggah file ke server."
+ },
+ "query-string-parser": {
+  "intro": "Urai query string pada URL menjadi JSON, lalu periksa dan ubah parameternya. Parameter utm seperti utm_source terlihat jelas, dan key yang berulang seperti tag=tools&tag=privacy digabung menjadi array. Diproses di browser Anda.",
+  "meta": "Urai parameter query URL secara online: lihat utm dan parameter lain sebagai JSON, edit nilainya, dan key yang berulang digabung menjadi array."
+ },
+ "number-base-converter": {
+  "intro": "Ubah bilangan bulat antara biner, oktal, desimal, heksadesimal, dan basis 36. Contohnya, 255 menjadi 11111111 dalam biner, berguna saat membaca bitmask, kode warna hex, atau izin file. Perhitungan berjalan di browser.",
+  "meta": "Konversi bilangan bulat dari hex ke desimal, biner, atau oktal dan sebaliknya, dengan basis 2, 8, 10, 16, dan 36. Contoh: 255 menjadi 11111111 di biner."
+ },
+ "binary-text-converter": {
+  "intro": "Ubah teks menjadi byte biner UTF-8 atau decode biner kembali menjadi teks lewat mode encode dan decode. Contoh awalnya, \"Hello,\" diikuti dua karakter Tionghoa, menghasilkan 13 byte 8 bit yang dipisahkan spasi karena tiap karakter Tionghoa memakai 3 byte. Semua diproses di browser Anda.",
+  "meta": "Konversi teks ke biner dan biner ke teks dengan UTF-8. Encode karakter ASCII atau Unicode menjadi byte 0 dan 1, lalu decode kembali ke teks."
+ },
+ "base32-encoder": {
+  "intro": "Encode teks ke Base32 sesuai RFC 4648 atau decode string Base32 kembali ke teks asli, misalnya saat memeriksa secret TOTP. Contoh awalnya, sapaan dalam bahasa Inggris dan Mandarin, menghasilkan JBSWY3DPFQQOJOEW46KYY===. Diproses di browser Anda.",
+  "meta": "Encode dan decode Base32 (RFC 4648) online: ubah teks menjadi Base32 atau kembalikan ke teks asli, berguna untuk secret TOTP. Berjalan di browser."
+ },
+ "lorem-ipsum-generator": {
+  "intro": "Buat teks placeholder Lorem Ipsum untuk layout dan prototipe saat konten asli belum siap. Masukkan jumlah paragraf (contoh awalnya 3) dan salin teks klasik yang diawali Lorem ipsum dolor sit amet. Teks dibuat langsung di browser Anda.",
+  "meta": "Buat teks dummy Lorem Ipsum online untuk layout dan prototipe web. Pilih jumlah paragraf, lalu salin teks placeholder-nya tanpa perlu akun."
+ },
+ "markdown-preview": {
+  "intro": "Ubah sintaks Markdown yang umum dipakai menjadi HTML aman yang siap dipratinjau. Cocok untuk memeriksa README atau catatan sebelum dipublikasikan; tautan otomatis diberi rel=\"noopener noreferrer\". Semua diproses di browser Anda.",
+  "meta": "Ubah Markdown ke HTML yang aman dan lihat pratinjaunya. Editor Markdown dan konverter md ke html untuk judul, teks tebal, dan tautan."
+ },
+ "user-agent-parser": {
+  "intro": "Tempel string user-agent untuk mengenali browser, sistem operasi, dan jenis perangkat yang umum. Berguna saat memeriksa log server atau men-debug request; contoh awalnya Node.js/26. Semua diproses di browser Anda.",
+  "meta": "Uraikan string user-agent untuk mengenali browser, sistem operasi, dan jenis perangkat. Pendeteksi browser dan parser perangkat online, tanpa unggah."
+ },
+ "http-status-codes": {
+  "intro": "Masukkan kode respons HTTP seperti 404, 500, atau 429 untuk melihat nama dan kategorinya. Contoh awalnya 429, yang menampilkan Too Many Requests dengan kategori 4xx. Berguna saat men-debug API atau membaca log server.",
+  "meta": "Cari kode status HTTP seperti 404, 500, atau 429 beserta arti, nama, dan kategorinya (4xx, 5xx). Membantu debug API dan membaca error server."
+ },
+ "mime-type-lookup": {
+  "intro": "Cari tipe konten (content type) umum dari ekstensi file, atau cari ekstensi dari tipe MIME. Misalnya, memasukkan report.json menghasilkan application/json. Berguna saat mengatur header Content-Type.",
+  "meta": "Cari tipe MIME (content type) dari ekstensi file, atau temukan ekstensi dari tipe MIME. Contoh: report.json menghasilkan application/json."
+ },
+ "subnet-calculator": {
+  "intro": "Masukkan alamat dalam notasi CIDR, misalnya 192.168.1.10/24, untuk melihat subnet mask, alamat jaringan dan broadcast, host pertama dan terakhir, total alamat, serta jumlah host yang bisa dipakai. Berguna saat merancang segmen jaringan atau memeriksa rentang IP. Perhitungan berjalan di browser.",
+  "meta": "Hitung subnet IPv4 dari CIDR: subnet mask, alamat jaringan, broadcast, rentang host, dan jumlah alamat yang dapat dipakai, langsung dari satu input."
+ },
+ "download-time-calculator": {
+  "intro": "Perkirakan berapa lama waktu yang dibutuhkan untuk mengunduh atau mentransfer file berdasarkan ukuran file dan kecepatan koneksi dalam Mbps. Hasilnya ditampilkan dalam detik dan format yang mudah dibaca, misalnya 1m 26s untuk contoh awal 1024. Perhitungan berjalan di browser.",
+  "meta": "Hitung perkiraan waktu unduh atau transfer file dari ukuran file dan kecepatan internet atau bandwidth (Mbps). Hasil dalam detik dan format menit-detik."
+ },
+ "token-estimator": {
+  "intro": "Tempel prompt untuk memperkirakan jumlah token dan seberapa banyak context window yang terpakai. Hitungannya memakai heuristik: sekitar 1 token per 4 karakter non-CJK dan sekitar 1,5 token per karakter Tionghoa, Jepang, atau Korea. Hasilnya perkiraan, bukan tokenizer asli, dan teks tetap di browser.",
+  "meta": "Perkirakan kasar jumlah token prompt dan pemakaian context window untuk ChatGPT dan LLM lain berdasarkan jumlah karakter. Teks tidak diunggah ke server."
+ },
+ "pii-redactor": {
+  "intro": "Tempel teks, lalu email, nomor telepon, alamat IP, API key, dan JWT di dalamnya diganti dengan [REDACTED]. Berguna untuk membersihkan log, pesan, atau prompt AI sebelum dibagikan. Pemrosesan berlangsung di browser Anda.",
+  "meta": "Samarkan email, nomor telepon, alamat IP, API key, dan JWT dalam teks sebelum dibagikan. Hapus data sensitif dari log dan prompt AI."
+ },
+ "codex-plan-cost": {
+  "intro": "Bandingkan biaya paket ChatGPT yang menyertakan Codex berdasarkan negara, mata uang, pajak, dan jumlah anggota tim. Berguna untuk menyusun anggaran langganan tim sebelum memilih paket. Perhitungan berjalan di browser.",
+  "meta": "Bandingkan harga paket ChatGPT dengan Codex menurut negara, mata uang, pajak, dan ukuran tim untuk memperkirakan biaya langganan tim Anda."
+ },
+ "codex-reset-timer": {
+  "intro": "Simpan waktu reset yang ditampilkan Codex, lalu pantau hitung mundurnya di halaman ini. Berguna untuk mengetahui kapan batas 5 jam dipulihkan atau kapan reset mingguan tiba. Data tersimpan hanya di browser Anda.",
+  "meta": "Simpan waktu reset dari Codex dan pantau hitung mundurnya. Pelacak penggunaan untuk batas 5 jam dan reset mingguan, langsung di browser."
+ },
+ "codex-credit-estimator": {
+  "intro": "Hitung perkiraan kredit Codex dari jumlah token input, input cache, dan output berdasarkan rate card yang berlaku saat ini. Berguna untuk memperkirakan pemakaian sebelum menjalankan tugas. Perhitungan berjalan di browser Anda.",
+  "meta": "Perkirakan kredit Codex dari token input, input cache, dan output memakai rate card terbaru. Cek biaya token dan estimasi pemakaian dengan cepat."
+ },
+ "mortgage-payment": {
+  "intro": "Hitung cicilan bulanan KPR bunga tetap beserta total bunga dan amortisasinya. Masukkan harga rumah, uang muka, suku bunga %, dan jangka waktu (tahun) untuk melihat jumlah pinjaman, cicilan bulanan, total bunga, dan total pembayaran. Pada contoh awal, pinjaman 400.000 dengan bunga 4% selama 30 tahun menghasilkan cicilan 1.909,66 per bulan.",
+  "meta": "Kalkulator KPR bunga tetap: hitung cicilan bulanan, total bunga, dan total pembayaran dari harga rumah, uang muka, suku bunga, dan tenor."
+ },
+ "mortgage-leverage": {
+  "intro": "Hitung berapa ekuitas yang tersisa jika harga properti turun. Masukkan Nilai properti, Uang muka %, Penurunan harga %, dan Suku bunga %, lalu lihat Pinjaman, Leverage, dan Ekuitas setelah penurunan. Pada contoh awal, properti 500000 dengan uang muka 20% yang turun 15% menghasilkan pinjaman 400,000, leverage 5.00×, dan ekuitas 25,000.",
+  "meta": "Hitung pinjaman, leverage, dan ekuitas setelah harga properti turun dengan kalkulator leverage KPR. Cukup isi nilai properti, uang muka, dan suku bunga."
+ },
+ "mortgage-prepayment": {
+  "intro": "Hitung berapa bulan dan berapa bunga yang bisa dihemat jika Anda menambah pembayaran KPR setiap bulan. Masukkan sisa pinjaman, suku bunga %, jangka waktu (tahun), dan tambahan per bulan. Pada contoh awal (400000, 4%, 25 tahun, tambahan 500), pinjaman lunas 85 bulan lebih cepat, yaitu dalam 215 bulan. Perhitungan dilakukan di browser.",
+  "meta": "Hitung berapa bulan dan berapa bunga pinjaman yang dihemat dengan tambahan pembayaran KPR setiap bulan, lengkap dengan waktu pelunasan barunya."
+ },
+ "rent-vs-buy": {
+  "intro": "Bandingkan perkiraan biaya tinggal dengan menyewa dan membeli rumah selama jangka waktu pilihan Anda. Isi harga rumah, sewa bulanan, tahun, dan pertumbuhan harga rumah %, lalu lihat total sewa dibayar, perkiraan biaya membeli, serta opsi dengan estimasi lebih rendah. Contoh awalnya: harga rumah 500000, sewa 2200 per bulan, selama 10 tahun.",
+  "meta": "Bandingkan total sewa dengan perkiraan biaya membeli rumah selama jangka waktu pilihan Anda dan lihat mana yang lebih rendah, langsung di browser."
+ },
+ "rental-property-return": {
+  "intro": "Hitung imbal hasil properti sewa dari harga properti, sewa bulanan, pengeluaran tahunan, dan persentase uang muka. Hasilnya berupa arus kas tahunan, imbal hasil bruto, dan tingkat kapitalisasi. Pada contoh awal (harga 500000 dan sewa 3000 per bulan) hasilnya 28.000, 7,2%, dan 5,6%.",
+  "meta": "Hitung imbal hasil properti sewa: arus kas tahunan, imbal hasil bruto, dan tingkat kapitalisasi dari harga, sewa bulanan, dan pengeluaran."
+ },
+ "compound-interest": {
+  "intro": "Hitung seberapa besar tabungan atau investasi tumbuh dengan setoran bulanan dan bunga majemuk. Masukkan Jumlah awal, Kontribusi bulanan, Imbal hasil tahunan %, dan Tahun untuk mendapatkan Nilai masa depan, Total kontribusi, dan Pertumbuhan. Pada contoh awal (10000, 500 per bulan, 7% selama 20 tahun), nilai masa depannya 300,850.72, dan semua dihitung di browser.",
+  "meta": "Hitung nilai masa depan tabungan dan investasi dengan bunga majemuk: isi jumlah awal, kontribusi bulanan, imbal hasil tahunan, dan jangka waktu."
+ },
+ "fire": {
+  "intro": "Hitung berapa dana yang dibutuhkan untuk mencapai kebebasan finansial dan berapa lama waktunya. Masukkan Pengeluaran tahunan, Investasi saat ini, Tabungan bulanan, dan Tingkat penarikan %, lalu lihat Target FIRE, Perkiraan waktu, dan Kekurangan. Pada contoh awal, pengeluaran tahunan 60000 dan tingkat penarikan 4% menghasilkan target 1,500,000.",
+  "meta": "Hitung target dana FIRE untuk pensiun dini, perkiraan waktu mencapainya, dan kekurangannya berdasarkan pengeluaran, tabungan, dan investasi."
+ },
+ "loan-payoff-vs-invest": {
+  "intro": "Bandingkan dua pilihan untuk dana tambahan bulanan: mempercepat pelunasan pinjaman atau menginvestasikannya. Isi sisa pinjaman, suku bunga pinjaman %, tambahan per bulan, dan imbal hasil investasi %, lalu lihat bunga yang dihindari per tahun, perkiraan imbal hasil investasi per tahun, serta tingkat asumsi yang lebih tinggi. Dihitung di browser Anda.",
+  "meta": "Bandingkan pelunasan pinjaman dengan investasi dana tambahan bulanan: hitung bunga yang dihindari per tahun dan perkiraan imbal hasil investasi."
+ },
+ "saas-runway": {
+  "intro": "Perkirakan berapa lama kas bisnis SaaS Anda akan bertahan. Masukkan Saldo kas, Pendapatan bulanan, Pengeluaran bulanan, dan Pertumbuhan bulanan % untuk melihat Burn bulanan saat ini, Runway, dan Pendapatan tahunan. Pada contoh awal, burn bulanan 30.000 dan runway lebih dari 20 tahun, semuanya dihitung di browser.",
+  "meta": "Hitung berapa lama kas SaaS Anda bertahan dari pendapatan, pengeluaran, dan pertumbuhan bulanan. Lihat burn bulanan, runway, dan pendapatan tahunan."
+ },
+ "product-profit": {
+  "intro": "Hitung berapa laba tiap pesanan untuk produk jualan online: isi Harga jual, Biaya produk, Biaya % dan Biaya iklan per pesanan, lalu lihat Laba per pesanan, Margin, dan hasil untuk 100 pesanan. Dengan nilai awal (100, 35, 8%, 20), labanya 37 per pesanan dengan margin 37%.",
+  "meta": "Hitung laba per pesanan, margin, dan laba 100 pesanan untuk produk e-commerce dari harga jual, biaya produk, persentase biaya, dan biaya iklan per pesanan."
+ },
+ "break-even-roas": {
+  "intro": "Hitung ROAS minimum agar iklan Anda tidak merugi. Masukkan harga jual, biaya produk, biaya % dan biaya variabel lain untuk mendapatkan margin kontribusi, belanja iklan titik impas, serta ROAS titik impas. Dengan contoh awal (harga jual 100), ROAS titik impasnya 2,00×.",
+  "meta": "Hitung ROAS titik impas untuk toko online: lihat margin kontribusi, belanja iklan titik impas, dan ROAS minimum agar iklan Anda tidak merugi."
+ },
+ "percentage-change": {
+  "intro": "Masukkan nilai awal dan nilai baru untuk melihat seberapa besar kenaikan atau penurunannya. Kalkulator ini menampilkan perubahan absolut, perubahan persentase, dan arah perubahan. Pada contoh awal, dari 80 ke 100 perubahannya 20 atau naik 25%. Dihitung langsung di browser.",
+  "meta": "Hitung persentase kenaikan dan penurunan antara dua nilai, lengkap dengan selisih absolut dan arah perubahan. Contoh: 80 ke 100 naik 25%."
+ },
+ "cagr": {
+  "intro": "Masukkan Nilai awal, Nilai akhir, dan Tahun untuk menghitung CAGR serta Total pertumbuhan. Berguna untuk membandingkan imbal hasil investasi atau pertumbuhan bisnis per tahun. Pada contohnya, 10000 menjadi 18000 dalam 5 tahun menghasilkan CAGR 12,47%.",
+  "meta": "Kalkulator CAGR online untuk menghitung tingkat pertumbuhan tahunan majemuk dan total pertumbuhan dari nilai awal, nilai akhir, dan jumlah tahun."
+ },
+ "margin-markup": {
+  "intro": "Masukkan biaya dan harga jual untuk melihat laba kotor, margin kotor, dan markup sekaligus. Cocok saat menentukan harga dan ingin tahu beda margin dengan markup. Contoh awalnya: biaya 60 dan harga jual 100 menghasilkan laba kotor 40, margin kotor 40%, dan markup 66,67%.",
+  "meta": "Hitung margin kotor, persentase markup, dan laba kotor dari biaya dan harga jual. Membantu menentukan harga jual dan membandingkan margin dengan markup."
+ },
+ "vat-sales-tax": {
+  "intro": "Tambahkan PPN atau pajak penjualan ke sebuah harga, atau pisahkan pajak dari harga yang sudah termasuk pajak. Isi Harga dan Tarif pajak % untuk melihat harga termasuk pajak, pajak yang ditambahkan, pajak dalam harga, dan harga sebelum pajak. Contoh awalnya 100 dengan tarif 20%.",
+  "meta": "Tambahkan atau keluarkan PPN dan pajak penjualan dari harga, lalu lihat harga termasuk pajak, pajak dalam harga, dan harga sebelum pajak."
+ },
+ "freelance-rate": {
+  "intro": "Hitung berapa tarif per jam yang perlu Anda patok sebagai freelancer berdasarkan target pendapatan tahunan, biaya usaha, jam yang dapat ditagihkan per tahun, serta biaya platform dan pembayaran. Dengan nilai awal, tarif minimum per jam adalah 95,83 dan 106,48 termasuk biaya. Tersedia juga tarif per hari delapan jam dan target pendapatan bulanan.",
+  "meta": "Hitung tarif per jam freelancer atau konsultan: tarif minimum, tarif termasuk biaya platform, tarif harian delapan jam, dan target pendapatan bulanan."
+ }
+}
