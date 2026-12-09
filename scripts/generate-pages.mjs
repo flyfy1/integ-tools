@@ -34,7 +34,9 @@ for(const locale of locales){
   const dir=`dist${path}`; await mkdir(dir,{recursive:true}); await writeFile(dir+"index.html",html);
  }
 }
-await writeFile("dist/index.html", template.replace('<div id="root"></div>', `<div id="root">${catalogMarkup("en")}</div>`));
+// The root page (English catalog, canonical https://tools.integ.life/) gets the same WebSite JSON-LD as /en/.
+const rootSchema={"@context":"https://schema.org","@type":"WebSite",name:copy.en.name,url:`${base}/`,description:homeMeta.en.desc,inLanguage:locales,publisher:{"@type":"Organization",name:"Integ Life",url:"https://integ.life/"}};
+await writeFile("dist/index.html", template.replace("</head>",`<script type="application/ld+json">${JSON.stringify(rootSchema).replace(/</g,"\\u003c")}</script>\n  </head>`).replace('<div id="root"></div>', `<div id="root">${catalogMarkup("en")}</div>`));
 await writeFile("dist/sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(p=>`<url><loc>${base}${p}</loc><lastmod>${modified}</lastmod><changefreq>monthly</changefreq><priority>${/^\/[a-z]{2}\/$/.test(p)?"1.0":"0.8"}</priority></url>`).join("")}</urlset>`);
 await writeFile("dist/robots.txt", await readFile("public/robots.txt","utf8"));
 // llms.txt: a plain summary of the site and every tool (English names; localized roots listed).
