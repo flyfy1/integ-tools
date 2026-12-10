@@ -1,6 +1,9 @@
 /* Shared styles for the polished encoding/web/network tools. Scoped to .dk so other tools are unaffected. */
 .dk { --dk-ok:#1f7a4d; --dk-warn:#a86400; --dk-bad:var(--il-danger, #a0392e); --dk-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
 :root[data-integ-theme="dark"] .dk { --dk-ok:#8fd4a8; --dk-warn:#f2c46d; }.dk .dk-mono, .dk textarea, .dk .dk-input-mono { font-family:var(--dk-mono); }
+/* Code and data read left-to-right even on RTL pages; prose (incl. English fallback) takes its own direction. */
+.dk textarea, .dk .dk-input-mono, .dk .dk-mono, .dk pre, .dk-cron-input, .dk-cron-fields, .dk-jwt-color, .dk-json, .dk-bits { direction:ltr; }
+.dk-cron-fields b, .dk-cron-fields small, .dk-cron-fields em, .dk-summary strong, .dk-summary > span, .dk-hint, .dk-error, .dk-rows dt, .dk-rows dd, .dk-list li span, .dk-label, .dk-section-title, .dk-table td, .dk-check, .dk-drop { unicode-bidi:plaintext; }
 .dk-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; align-items:start; }
 .dk-grid.wide-left { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); }
 .dk-stack { display:grid; gap:14px; min-width:0; }
