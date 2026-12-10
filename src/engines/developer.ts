@@ -75,44 +75,6 @@ export function getJsonPath(value: unknown, path: string): JsonPathValue[] {
   }), [value]);
 }
 
-/** Formats SQL keywords and line breaks while preserving quoted string content. */
-export function formatSql(sql: string): string {
-  ensureText(sql, "SQL");
-  if (!sql.trim()) throw new Error("SQL cannot be empty.");
-  const pieces = sql.match(/'(?:''|[^'])*'|"(?:""|[^"])*"|`(?:``|[^`])*`|\S+/g);
-  if (!pieces) throw new Error("Could not tokenize SQL.");
-  const keyword = new Set(["SELECT", "FROM", "WHERE", "GROUP", "ORDER", "HAVING", "LIMIT", "OFFSET", "JOIN", "LEFT", "RIGHT", "INNER", "OUTER", "ON", "UNION", "INSERT", "INTO", "VALUES", "UPDATE", "SET", "DELETE", "CREATE", "TABLE", "ALTER", "DROP", "AS", "AND", "OR", "CASE", "WHEN", "THEN", "ELSE", "END"]);
-  const breaks = new Set(["FROM", "WHERE", "GROUP", "ORDER", "HAVING", "LIMIT", "OFFSET", "JOIN", "LEFT", "RIGHT", "INNER", "OUTER", "UNION", "INSERT", "UPDATE", "DELETE", "VALUES", "SET"]);
-  let output = "";
-  for (const token of pieces) {
-    const upper = token.toUpperCase();
-    const next = keyword.has(upper) ? upper : token;
-    if (breaks.has(upper) && output.trim()) output = output.trimEnd() + "\n";
-    output += (output && !output.endsWith("\n") ? " " : "") + next;
-  }
-  return output.replace(/\s*,\s*/g, ", ").replace(/, (?=\w+\s+FROM\b)/i, ",\n  ").trim() + ";";
-}
-
-/** Indents a well-formed XML document without parsing external entities. */
-export function formatXml(xml: string, indent = "  "): string {
-  ensureText(xml, "XML");
-  if (!xml.trim()) throw new Error("XML cannot be empty.");
-  if (!indent) throw new Error("Indent cannot be empty.");
-  const compact = xml.replace(/>\s+</g, "><").trim();
-  const tokens = compact.match(/<!--[\s\S]*?-->|<\?.*?\?>|<!\[CDATA\[[\s\S]*?]]>|<[^>]+>|[^<]+/g);
-  if (!tokens || tokens.join("") !== compact) throw new Error("Invalid XML token sequence.");
-  let depth = 0; const lines: string[] = []; const stack: string[] = [];
-  for (const token of tokens) {
-    if (!token.trim()) continue;
-    if (/^<\//.test(token)) { depth--; const tag = token.match(/^<\/\s*([^\s>]+)/)?.[1]; if (depth < 0 || stack.pop() !== tag) throw new Error("Mismatched XML closing tag."); lines.push(indent.repeat(depth) + token); }
-    else if (/^<[^!?/][^>]*\/>$/.test(token) || /^<\?/.test(token) || /^<!/.test(token)) lines.push(indent.repeat(depth) + token);
-    else if (/^<[^!?/]/.test(token)) { const tag = token.match(/^<\s*([^\s/>]+)/)?.[1]; if (!tag) throw new Error("Invalid XML opening tag."); lines.push(indent.repeat(depth) + token); stack.push(tag); depth++; }
-    else lines.push(indent.repeat(depth) + token.trim());
-  }
-  if (stack.length) throw new Error(`Unclosed XML tag: ${stack[stack.length - 1]}.`);
-  return lines.join("\n");
-}
-
 /** Parses a query string or URL, keeping repeated keys as arrays. */
 export function parseQueryString(input: string): QueryValues {
   ensureText(input, "Query string");
@@ -160,13 +122,6 @@ export function base32Decode(encoded: string): string {
   const plain = source.replace(/=+$/, ""); let bits = 0, count = 0; const out: number[] = [];
   for (const char of plain) { bits = (bits << 5) | BASE32.indexOf(char); count += 5; if (count >= 8) { out.push((bits >> (count - 8)) & 255); count -= 8; } }
   try { return new TextDecoder("utf-8", { fatal: true }).decode(new Uint8Array(out)); } catch { throw new Error("Base32 bytes are not valid UTF-8 text."); }
-}
-
-/** Returns deterministic Lorem Ipsum text. Paragraphs must be between 1 and 100. */
-export function loremIpsum(paragraphs = 1, wordsPerParagraph = 48): string {
-  if (!Number.isInteger(paragraphs) || paragraphs < 1 || paragraphs > 100 || !Number.isInteger(wordsPerParagraph) || wordsPerParagraph < 1 || wordsPerParagraph > 500) throw new Error("Paragraph and word counts must be sensible positive integers.");
-  const words = "lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit voluptate velit esse cillum fugiat nulla pariatur".split(" ");
-  return Array.from({ length: paragraphs }, (_, p) => Array.from({ length: wordsPerParagraph }, (_, i) => words[(p * wordsPerParagraph + i) % words.length]).join(" ").replace(/^./, x => x.toUpperCase()) + ".").join("\n\n");
 }
 
 /**
@@ -288,9 +243,3 @@ export function validateJsonLines(jsonl: string): unknown[] { ensureText(jsonl, 
 
 /** A transparent heuristic token estimate suitable for sizing prompts, not billing. */
 export function estimateTokens(text: string): { tokens: number; method: string } { const value = ensureText(text, "Text"); if (!value) return { tokens: 0, method: "0 tokens for empty input" }; const cjk = (value.match(/[\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af]/g) || []).length; const other = value.length - cjk; return { tokens: Math.ceil(cjk * 1.5 + other / 4), method: "heuristic: ~1 token per 4 non-CJK characters; ~1.5 per CJK character" }; }
-
-/** Redacts common emails, phone numbers, IPv4 addresses, payment-card numbers and Bearer tokens. */
-export function redactPii(text: string, replacement = "[REDACTED]"): string {
-  ensureText(text, "Text"); ensureText(replacement, "Replacement"); if (!replacement) throw new Error("Replacement cannot be empty.");
-  return text.replace(/\bBearer\s+[A-Za-z0-9._~+\-/]+=*\b/gi, `Bearer ${replacement}`).replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, replacement).replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, replacement).replace(/\b(?:\+?\d[\d .()-]{7,}\d)\b/g, replacement).replace(/\b(?:\d[ -]*?){13,19}\b/g, replacement);
-}
