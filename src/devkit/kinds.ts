@@ -1,7 +1,7 @@
 import type { Locale } from "../i18n.ts";
 
 /** Tool kinds with a live devkit UI (results update as you type, no Run button). Keep in sync with polishedTools in ./index.tsx. */
-export const liveKinds = new Set(["base64", "base32", "binarytext", "datauri", "url", "querystring", "jwt", "hash", "uuid", "password", "timestamp", "timezone", "cron"]);
+export const liveKinds = new Set(["base64", "base32", "binarytext", "datauri", "url", "querystring", "jwt", "hash", "uuid", "password", "timestamp", "timezone", "cron", "curl", "headers", "httpstatus", "mime", "useragent"]);
 
 /** Replaces the "press Run" step on the static page for live tools. */
 export const liveStep: Record<Locale, string> = {

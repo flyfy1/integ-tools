@@ -205,3 +205,55 @@ test("cron: parsing, errors per field, descriptions and next runs", () => {
   assert.ok(both.every(([date, day]) => date % 2 === 1 && day === 1), "a * field means both must match");
   assert.equal(time.nextRuns(time.parseCron("0 0 30 2 *"), new Date(2026, 0, 1), 1).length, 0);
 });
+
+import * as web from "../src/devkit/web.ts";
+
+test("curl: shell quoting and the flags people paste", () => {
+  assert.deepEqual(web.shellTokens(`curl 'a b' "c \\"d\\"" $'e\\nf' g\\ h \\\n -X`), ["curl", "a b", 'c "d"', "e\nf", "g h", "-X"]);
+  const r = web.parseCurl(`curl 'https://api.x.dev/u' -H 'Authorization: Bearer T' -H 'content-type: application/json' --data-raw '{"a":1}' --compressed -sSL`);
+  assert.equal(r.method, "POST"); assert.equal(r.url, "https://api.x.dev/u"); assert.deepEqual(r.json, { a: 1 });
+  assert.deepEqual(r.headers, [["Authorization", "Bearer T"], ["content-type", "application/json"]]);
+  const code = web.curlToFetch(r);
+  assert.match(code, /await fetch\("https:\/\/api\.x\.dev\/u", \{\n  method: "POST",/);
+  assert.match(code, /body: JSON\.stringify\(\{\n    "a": 1\n  \}\)/);
+  assert.match(code, /response\.json\(\)/);
+  const auth = web.parseCurl("curl -u ada:pw -XPUT example.com/x -d a=1 -d b=2");
+  assert.equal(auth.method, "PUT"); assert.equal(auth.url, "http://example.com/x"); assert.equal(auth.body, "a=1&b=2");
+  assert.deepEqual(auth.headers.find(([n]) => n === "Authorization"), ["Authorization", `Basic ${Buffer.from("ada:pw").toString("base64")}`]);
+  assert.equal(auth.headers.find(([n]) => n === "Content-Type")[1], "application/x-www-form-urlencoded");
+  const json = web.parseCurl(`curl --json '{"x":true}' https://h.dev`);
+  assert.equal(json.method, "POST"); assert.deepEqual(json.json, { x: true });
+  const get = web.parseCurl("curl -G https://h.dev/s --data-urlencode 'q=a b' -d n=1");
+  assert.equal(get.method, "GET"); assert.equal(get.url, "https://h.dev/s?q=a%20b&n=1");
+  const form = web.parseCurl("curl -F 'file=@photo.jpg' -F name=Ada https://h.dev/up -k -b 'sid=1' -A 'Bot/1'");
+  assert.deepEqual(form.form, [["file", "photo.jpg", true], ["name", "Ada", false]]);
+  assert.ok(form.notes.includes("insecure"));
+  assert.match(web.curlToFetch(form), /new FormData\(\)[\s\S]*form\.append\("file", fileInput\.files\[0\]\)[\s\S]*body: form/);
+  assert.match(web.curlToFetch(web.parseCurl("curl -I https://h.dev"), "then"), /method: "HEAD"[\s\S]*\.then\(response =>/);
+  assert.throws(() => web.parseCurl("wget x"), /start with curl/);
+  assert.throws(() => web.parseCurl("curl -H 'x: y'"), /No URL/);
+  assert.throws(() => web.parseCurl("curl 'oops"), /Unclosed/);
+});
+
+test("headers, status codes, MIME and User-Agent lookups", () => {
+  const h = web.parseHeaders("HTTP/2 200\ncontent-type: text/html; charset=utf-8\nset-cookie: a=1; Secure; HttpOnly\nx-long: one\n  two");
+  assert.equal(h.startLine.status, 200); assert.equal(h.headers.length, 3); assert.equal(h.headers[2].value, "one two");
+  assert.deepEqual(web.directives("Set-Cookie", "a=1; Secure; HttpOnly"), ["a=1", "Secure", "HttpOnly"]);
+  assert.deepEqual(web.directives("cache-control", "no-store"), null);
+  assert.throws(() => web.parseHeaders("no colon here"), /colon/);
+  assert.deepEqual(web.searchStatuses("429").map(s => s.code), [429]);
+  assert.deepEqual(web.searchStatuses("30x").map(s => s.code), [300, 301, 302, 303, 304, 307, 308]);
+  assert.ok(web.searchStatuses("rate limit").some(s => s.code === 429));
+  assert.ok(web.searchStatuses("重定向").some(s => s.code === 302));
+  assert.deepEqual(web.searchMime("Report.JSON")[0], ["json", "application/json"]);
+  assert.deepEqual(web.searchMime("image/jpeg").slice(0, 2).map(([e]) => e), ["jpg", "jpeg"]);
+  assert.ok(web.searchMime("font").every(([, t]) => t.includes("font")));
+  const ua = web.parseUaDetails("Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/25.0 Chrome/121.0.0.0 Mobile Safari/537.36");
+  assert.deepEqual([ua.browser, ua.browserVersion, ua.engine, ua.os, ua.osVersion, ua.device, ua.model], ["Samsung Internet", "25.0", "Blink", "Android", "14", "mobile", "SM-S918B"]);
+  const ios = web.parseUaDetails("Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/131.0 Mobile/15E148 Safari/604.1");
+  assert.deepEqual([ios.browser, ios.engine, ios.os, ios.osVersion], ["Chrome (iOS)", "WebKit", "iOS", "18.1"]);
+  assert.equal(web.parseUaDetails("Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.2903.70").browser, "Microsoft Edge");
+  assert.equal(web.parseUaDetails("Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)").bot, "Googlebot");
+  assert.equal(web.parseUaDetails("Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)").device, "bot");
+  assert.equal(web.parseUaDetails("Mozilla/5.0 (Linux; Android 13; V2148A Build/TP1A; wv) Chrome/116.0 Mobile Safari/537.36 MicroMessenger/8.0.47").browser, "WeChat");
+});

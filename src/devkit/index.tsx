@@ -3,6 +3,7 @@ import type { Locale } from "../i18n";
 import { Base32Tool, Base64Tool, BinaryTextTool, DataUriTool, QueryStringTool, UrlEncoderTool } from "./encodingTools";
 import { HashTool, JwtTool, PasswordTool, UuidTool } from "./securityTools";
 import { CronTool, TimestampTool, TimezoneTool } from "./timeTools";
+import { CurlTool, HeadersTool, HttpStatusTool, MimeTool, UserAgentTool } from "./webTools";
 
 /** Live, purpose-built UIs for developer tools (keyed by tool kind). Kinds listed here bypass the generic textarea workbench. */
 export const polishedTools: Record<string, ComponentType<{ locale: Locale }>> = {
@@ -19,4 +20,9 @@ export const polishedTools: Record<string, ComponentType<{ locale: Locale }>> = 
   timestamp: TimestampTool,
   timezone: TimezoneTool,
   cron: CronTool,
+  curl: CurlTool,
+  headers: HeadersTool,
+  httpstatus: HttpStatusTool,
+  mime: MimeTool,
+  useragent: UserAgentTool,
 };
