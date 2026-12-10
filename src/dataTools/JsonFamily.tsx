@@ -17,7 +17,7 @@ const parseInput = (text: string): ParsedPlain => {
   catch (e) { if (e instanceof JsonSyntaxError) return { plain: null, error: e }; throw e; }
 };
 
-function Shell({ locale, className, run, toolbar, children, actions }: { locale: Locale; className: string; run: () => void; toolbar?: ReactNode; children: ReactNode; actions: ReactNode }) {
+export function Shell({ locale, className, run, toolbar, children, actions }: { locale: Locale; className: string; run: () => void; toolbar?: ReactNode; children: ReactNode; actions: ReactNode }) {
   const t = copy[locale];
   return <section className={`workbench dt ${className}`} onKeyDown={runShortcut(run)}>
     <div className="work-head"><b>{t.local}</b><span>● {t.noUpload}</span></div>
@@ -27,11 +27,11 @@ function Shell({ locale, className, run, toolbar, children, actions }: { locale:
   </section>;
 }
 
-function InputPane({ locale, value, onChange, area, label, accept = ".json,application/json,.txt" }: { locale: Locale; value: string; onChange: (v: string) => void; area: RefObject<HTMLTextAreaElement | null>; label?: string; accept?: string }) {
+export function InputPane({ locale, value, onChange, area, label, accept = ".json,application/json,.txt", dir = "ltr", code = true }: { locale: Locale; value: string; onChange: (v: string) => void; area?: RefObject<HTMLTextAreaElement | null>; label?: string; accept?: string; dir?: "ltr" | "auto"; code?: boolean }) {
   const t = copy[locale];
   return <DropZone locale={locale} onText={onChange} className="dt-input-pane">
     <div className="dt-editor-head"><OpenFileButton locale={locale} accept={accept} onText={onChange} /></div>
-    <label>{label ?? t.input}<textarea ref={area} value={value} dir="ltr" spellCheck={false} autoCapitalize="off" autoCorrect="off" onChange={e => onChange(e.target.value)} /></label>
+    <label>{label ?? t.input}<textarea ref={area} data-main-input value={value} dir={dir} spellCheck={!code} autoCapitalize="off" autoCorrect="off" onChange={e => onChange(e.target.value)} /></label>
   </DropZone>;
 }
 
@@ -43,7 +43,7 @@ function OutputPane({ locale, title, error, text, area, value, wrapOff }: { loca
   </div>;
 }
 
-const Actions = ({ locale, run, reset, extra }: { locale: Locale; run: () => void; reset: () => void; extra?: ReactNode }) => {
+export const Actions = ({ locale, run, reset, extra }: { locale: Locale; run: () => void; reset: () => void; extra?: ReactNode }) => {
   const t = copy[locale];
   return <div className="actions"><button className="primary" onClick={run}>{t.run}</button><button onClick={reset}>{t.reset}</button>{extra}</div>;
 };

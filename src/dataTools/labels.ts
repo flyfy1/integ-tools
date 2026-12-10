@@ -36,6 +36,20 @@ const en = {
   validLines: "{n} valid", invalidLines: "{n} invalid", blankLines: "{n} blank", keyFreq: "Keys per line", downloadValid: "↓ Valid lines only", copyArray: "Copy as JSON array",
   allValid: "Every line is valid JSON.", inconsistent: "{n} lines are missing keys that other lines have.",
   path: "JSONPath", results: "{n} results", tryLabel: "Try:", treeHint: "Click a node in the tree to use its path.", noResults: "No results for this path.",
+  // text tools
+  keywordCase: "Keywords", kwUpper: "UPPERCASE keywords", kwLower: "lowercase keywords", kwKeep: "Keep keyword case",
+  xmlError: "Malformed XML", sortMode: "Order", sortAsc: "A → Z", sortDesc: "Z → A", sortNatural: "Natural (2 before 10)", sortLength: "By length", sortNone: "Keep order", sortReverse: "Reverse",
+  dedupe: "Remove duplicates", trimLines: "Trim spaces", removeEmpty: "Remove empty lines",
+  lineStats: "{input} lines → {output} lines", dupStats: "{n} duplicates removed", emptyStats: "{n} empty lines removed", duplicatesTitle: "Repeated lines",
+  perLine: "Convert each line separately",
+  statWords: "Words", statCjk: "CJK characters", statLatin: "Latin words", statChars: "Characters", statCharsNoSpaces: "Characters (no spaces)", statLines: "Lines", statSentences: "Sentences", statParagraphs: "Paragraphs", statReading: "Reading time", statSpeaking: "Speaking time", statBytes: "UTF-8 bytes", topWords: "Most frequent words",
+  minutes: "{n} min", seconds: "{n} s", wordsNote: "Each Chinese, Japanese or Korean character counts as one word.",
+  count: "How many", unitParagraphs: "Paragraphs", unitSentences: "Sentences", unitWords: "Words", wordsPerParagraph: "Words per paragraph", language: "Language", latin: "Latin (Lorem ipsum)", chinese: "Chinese placeholder", startClassic: "Start with “Lorem ipsum…”", wrapP: "Wrap in <p> tags", regenerate: "↻ New text",
+  separator: "Separator", lowercase: "Lowercase", asciiOnly: "ASCII only (drop other scripts)", maxLength: "Max length", onePerLine: "One slug per input line.",
+  encode: "Encode", decode: "Decode", encodeMinimal: "Only & < > \" '", encodeNonAscii: "Also non-ASCII characters", encodeAll: "All symbols", escapeFormat: "Format", escapeAscii: "Escape ASCII too",
+  kinds: { email: "Emails", phone: "Phone numbers", ip: "IP addresses", card: "Card numbers", secret: "API keys, tokens & private keys", idcard: "ID card numbers (CN)" } as Record<string, string>,
+  placeholder: "Replace with", plRedacted: "[REDACTED]", plNumbered: "Numbered: [EMAIL_1], [PHONE_1]…", found: "Found", mapping: "Placeholder → original (stays on this device)", redacted: "Redacted text", nothingFound: "Nothing sensitive found.",
+  tokens: "Estimated tokens", contextUse: "Context window use", estimateNote: "Heuristic: ~1 token per 4 non-CJK characters, ~1.5 per CJK character. Real tokenizers differ by model.",
 };
 type Labels = typeof en;
 
@@ -69,6 +83,19 @@ const zh: Labels = {
   validLines: "{n} 行有效", invalidLines: "{n} 行无效", blankLines: "{n} 个空行", keyFreq: "各字段出现的行数", downloadValid: "↓ 只下载有效行", copyArray: "复制为 JSON 数组",
   allValid: "每一行都是有效的 JSON。", inconsistent: "有 {n} 行缺少其他行里有的字段。",
   path: "JSONPath 表达式", results: "{n} 个结果", tryLabel: "试试：", treeHint: "点击树中的节点，自动填入它的路径。", noResults: "这个路径没有匹配结果。",
+  keywordCase: "关键字", kwUpper: "关键字大写", kwLower: "关键字小写", kwKeep: "保持关键字原样",
+  xmlError: "XML 格式有误", sortMode: "排序", sortAsc: "A → Z（中文按拼音）", sortDesc: "Z → A", sortNatural: "自然排序（2 在 10 前）", sortLength: "按长度", sortNone: "保持原顺序", sortReverse: "倒序",
+  dedupe: "删除重复行", trimLines: "去掉首尾空格", removeEmpty: "删除空行",
+  lineStats: "{input} 行 → {output} 行", dupStats: "删除重复 {n} 行", emptyStats: "删除空行 {n} 行", duplicatesTitle: "重复出现的行",
+  perLine: "逐行分别转换",
+  statWords: "字数", statCjk: "中日韩文字", statLatin: "英文单词", statChars: "字符数", statCharsNoSpaces: "字符数（不含空格）", statLines: "行数", statSentences: "句数", statParagraphs: "段落数", statReading: "阅读时间", statSpeaking: "朗读时间", statBytes: "UTF-8 字节", topWords: "高频词",
+  minutes: "{n} 分钟", seconds: "{n} 秒", wordsNote: "每个汉字（以及日文、韩文字符）算一个字，英文按单词计。",
+  count: "数量", unitParagraphs: "段落", unitSentences: "句子", unitWords: "单词", wordsPerParagraph: "每段词数", language: "语言", latin: "拉丁文（Lorem ipsum）", chinese: "中文假文", startClassic: "以“Lorem ipsum…”开头", wrapP: "用 <p> 标签包裹", regenerate: "↻ 换一批",
+  separator: "分隔符", lowercase: "转小写", asciiOnly: "只保留 ASCII（去掉中文等字符）", maxLength: "最大长度", onePerLine: "每行输入生成一个 slug。",
+  encode: "编码", decode: "解码", encodeMinimal: "只转 & < > \" '", encodeNonAscii: "非 ASCII 字符也转", encodeAll: "所有符号都转", escapeFormat: "格式", escapeAscii: "ASCII 字符也转义",
+  kinds: { email: "邮箱", phone: "电话号码", ip: "IP 地址", card: "银行卡号", secret: "API 密钥、令牌和私钥", idcard: "身份证号" },
+  placeholder: "替换为", plRedacted: "[REDACTED]", plNumbered: "编号：[EMAIL_1]、[PHONE_1]…", found: "找到", mapping: "占位符 → 原文（只保存在本机）", redacted: "脱敏后的文本", nothingFound: "没有发现敏感信息。",
+  tokens: "估算 token 数", contextUse: "上下文窗口占用", estimateNote: "粗略估算：每 4 个非中日韩字符约 1 个 token，每个中日韩字符约 1.5 个。不同模型的分词器结果不同。",
 };
 
 export type DataLabels = Labels;

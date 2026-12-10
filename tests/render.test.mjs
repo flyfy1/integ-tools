@@ -87,7 +87,7 @@ test('all localized routes mount with the already-loaded comments SDK', async ()
         }
         if (locale === 'en' && !tool.kind.startsWith('codex-')) {
           const engine = getDeveloperEngine(tool.kind);
-          if (engine) assert.equal(document.querySelector('textarea').value, engine.example, `${tool.slug}: stale input`);
+          if (engine) assert.equal((document.querySelector('[data-main-input]') || document.querySelector('textarea')).value, engine.example, `${tool.slug}: stale input`);
           const run = document.querySelector('.actions .primary');
           if (run) {
             await act(async () => run.click());
