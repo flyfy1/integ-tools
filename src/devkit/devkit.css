@@ -118,7 +118,7 @@
 .dk-meter { height:8px; border-radius:999px; background:var(--il-subtle); overflow:hidden; border:1px solid var(--il-border); }
 .dk-meter > i { display:block; height:100%; background:var(--dk-ok); }
 .dk-meter.weak > i { background:var(--dk-bad); } .dk-meter.fair > i { background:var(--dk-warn); }
-.dk-secret { font:15px/1.5 var(--dk-mono); overflow-wrap:anywhere; }
+.dk .dk-summary .dk-secret { font:600 22px/1.4 var(--dk-mono); overflow-wrap:anywhere; letter-spacing:.02em; }
 .dk input[type=range] { width:100%; accent-color:var(--il-accent); }
 .dk-tz-row .is-night { color:var(--il-muted); }
 .dk-dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; vertical-align:middle; background:var(--il-border); }

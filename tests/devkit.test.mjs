@@ -76,3 +76,78 @@ test("URL encode modes, decoding and query editing", () => {
   assert.deepEqual(enc.parseUrlParts("?a=1&b=2").params.map(x => x.key), ["a", "b"]);
   assert.equal(enc.buildUrl(p.base, [{ key: "q", value: "a b" }, { key: "", value: "" }], p.hash), "https://example.com:8080/p/a?q=a%20b#top");
 });
+
+import * as sec from "../src/devkit/security.ts";
+import { createHmac, createHash, generateKeyPairSync, createSign } from "node:crypto";
+
+test("hashes: MD5 vectors and WebCrypto digests/HMAC", async () => {
+  assert.equal(sec.md5(text("")), "d41d8cd98f00b204e9800998ecf8427e");
+  assert.equal(sec.md5(text("The quick brown fox jumps over the lazy dog")), "9e107d9d372bb6826bd81d3542a419d6");
+  const long = text("a".repeat(1000));
+  assert.equal(sec.md5(long), createHash("md5").update("a".repeat(1000)).digest("hex"));
+  for (const name of ["SHA-1", "SHA-256", "SHA-384", "SHA-512"]) {
+    const node = name.replace("-", "").toLowerCase();
+    assert.equal(enc.toHex(await sec.hashBytes(name, text("abc"))), createHash(node).update("abc").digest("hex"));
+    assert.equal(enc.toHex(await sec.hashBytes(name, text("abc"), text("key"))), createHmac(node, "key").update("abc").digest("hex"));
+  }
+  await assert.rejects(sec.hashBytes("MD5", text("x"), text("k")), /HMAC-MD5/);
+  assert.equal(sec.normaliseDigest("SHA256: AB CD"), "abcd");
+  assert.equal(sec.normaliseDigest("q80="), "abcd");
+});
+
+const b64url = s => Buffer.from(s).toString("base64url");
+test("JWT: decode, expiry status, HS256 and RS256/ES256 verification", async () => {
+  const head = b64url(JSON.stringify({ alg: "HS256", typ: "JWT" })), body = b64url(JSON.stringify({ sub: "1", exp: 2000, nbf: 1000 }));
+  const sig = createHmac("sha256", "secret").update(`${head}.${body}`).digest("base64url");
+  const token = `${head}.${body}.${sig}`;
+  const d = sec.decodeJwt(`Bearer ${token}`);
+  assert.equal(d.header.alg, "HS256"); assert.equal(d.payload.sub, "1"); assert.equal(d.signatureBytes, 32);
+  assert.deepEqual(sec.jwtStatus(d.payload, 500), { state: "not-yet", seconds: 500 });
+  assert.deepEqual(sec.jwtStatus(d.payload, 1500), { state: "valid", seconds: 500 });
+  assert.deepEqual(sec.jwtStatus(d.payload, 2600), { state: "expired", seconds: 600 });
+  assert.equal(await sec.verifyJwt(token, "secret"), true);
+  assert.equal(await sec.verifyJwt(token, "wrong"), false);
+  assert.equal(await sec.verifyJwt(token, Buffer.from("secret").toString("base64"), true), true);
+  assert.throws(() => sec.decodeJwt("a.b"), /3 dot-separated parts/);
+  assert.throws(() => sec.decodeJwt("a.b.c.d.e"), /JWE/);
+  assert.throws(() => sec.decodeJwt(`${head}.bm90IGpzb24.${sig}`), /payload is not valid JSON/);
+  for (const [alg, type, opts, sign] of [["RS256", "rsa", { modulusLength: 2048 }, {}], ["ES256", "ec", { namedCurve: "P-256" }, { dsaEncoding: "ieee-p1363" }]]) {
+    const { publicKey, privateKey } = generateKeyPairSync(type, opts);
+    const h = b64url(JSON.stringify({ alg })), p = b64url(JSON.stringify({ sub: "x" }));
+    const s = createSign("SHA256").update(`${h}.${p}`).sign({ key: privateKey, ...sign }).toString("base64url");
+    const pem = publicKey.export({ type: "spki", format: "pem" });
+    assert.equal(await sec.verifyJwt(`${h}.${p}.${s}`, pem), true, alg);
+    assert.equal(await sec.verifyJwt(`${h}.${p}.${s}`, JSON.stringify(publicKey.export({ format: "jwk" }))), true, `${alg} jwk`);
+    assert.equal(await sec.verifyJwt(`${h}.${b64url('{"sub":"y"}')}.${s}`, pem), false, `${alg} tampered`);
+  }
+  await assert.rejects(sec.verifyJwt(`${b64url('{"alg":"none"}')}.${body}.`, "x"), /none/);
+});
+
+test("passwords: unbiased sampling, every chosen set present, entropy", () => {
+  let calls = 0;
+  const fake = () => new Uint32Array([calls++ === 0 ? 0xffffffff : 5]);
+  assert.equal(sec.randomInt(10, fake), 5, "values above the rejection limit are re-drawn");
+  const opts = { length: 12, upper: true, lower: true, digits: true, symbols: true, avoidAmbiguous: true };
+  for (let i = 0; i < 50; i++) {
+    const p = sec.generatePassword(opts);
+    assert.equal(p.length, 12);
+    assert.match(p, /[A-Z]/); assert.match(p, /[a-z]/); assert.match(p, /\d/); assert.match(p, /[^A-Za-z0-9]/);
+    assert.doesNotMatch(p, /[Il1O0o|]/);
+  }
+  assert.throws(() => sec.generatePassword({ ...opts, upper: false, lower: false, digits: false, symbols: false }), /at least one/);
+  assert.equal(Math.round(sec.entropyBits(20, 64)), 120);
+  assert.equal(sec.strength(30), "weak"); assert.equal(sec.strength(130), "excellent");
+});
+
+test("UUIDs: v4/v7 layout, formatting and inspection", () => {
+  const v4 = sec.uuidV4(new Uint8Array(16).fill(255));
+  assert.equal(v4, "ffffffff-ffff-4fff-bfff-ffffffffffff");
+  const v7 = sec.uuidV7(1700000000000, new Uint8Array(10));
+  assert.equal(v7, "018bcfe5-6800-7000-8000-000000000000");
+  const info = sec.inspectUuid(`{${v7.toUpperCase()}}`);
+  assert.equal(info.version, 7); assert.equal(info.timestamp, 1700000000000); assert.equal(info.variant, "RFC 9562");
+  assert.equal(sec.inspectUuid("c232ab00-9414-11ec-b3c8-9f6bdeced846").timestamp, Date.UTC(2022, 1, 22, 19, 22, 22));
+  assert.equal(sec.inspectUuid("00000000-0000-0000-0000-000000000000").nil, true);
+  assert.throws(() => sec.inspectUuid("not-a-uuid"), /32 hex digits/);
+  assert.equal(sec.formatUuid(v7, { upper: true, hyphens: false, braces: true }), "{018BCFE5680070008000000000000000}");
+});
