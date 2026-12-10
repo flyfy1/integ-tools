@@ -54,6 +54,9 @@ export function getJsonPath(value: unknown, path: string): JsonPathValue[] {
       tokens.push(match[0]); i += match[0].length + 1; continue;
     }
     if (path[i] === "[") {
+      // Quoted keys may contain "]" and backslash escapes: ['a\'b'] or ["x]y"].
+      const quoted = path.slice(i + 1).match(/^\s*(['"])((?:\\.|(?!\1).)*)\1\s*]/);
+      if (quoted) { tokens.push(quoted[2].replace(/\\(.)/g, "$1")); i += quoted[0].length + 1; continue; }
       const end = path.indexOf("]", i + 1);
       if (end < 0) throw new Error("Unclosed JSONPath bracket.");
       const raw = path.slice(i + 1, end).trim();

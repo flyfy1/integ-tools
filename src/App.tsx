@@ -11,6 +11,7 @@ import { CodexTool } from "./codexTools";
 import { QrCodeTool } from "./qrCodeTool";
 import { iconPaths, type IconName } from "./icons";
 import { ComponentScanner } from "./componentScanner";
+import { dataTool } from "./dataTools";
 
 import { devExamples as examples, devOptions as selects } from "./toolExamples";
 import { exampleTitle, faqTitle, heroText, languageNames, languagesTitle, relatedTitle, startingValuesTitle, toolContent } from "./toolContent";
@@ -58,7 +59,9 @@ function ToolComments({slug,locale}:{slug:string,locale:Locale}) {
  return <div ref={host}/>;
 }
 
-function ToolBox({tool,locale}:{tool:Tool,locale:Locale}){ if(tool.kind==="component-scanner")return <ComponentScanner locale={locale}/>; if(tool.kind==="qrcode")return <QrCodeTool locale={locale}/>; if(tool.kind.startsWith("codex-"))return <CodexTool key={tool.kind} kind={tool.kind} locale={locale}/>; if(tool.category==="finance")return <Calculator key={tool.kind} kind={tool.kind} locale={locale}/>; return <DeveloperTool key={tool.kind} kind={tool.kind} locale={locale}/> }
+function ToolBox({tool,locale}:{tool:Tool,locale:Locale}){
+ const data=dataTool(tool.kind,locale); if(data)return data;
+ if(tool.kind==="component-scanner")return <ComponentScanner locale={locale}/>; if(tool.kind==="qrcode")return <QrCodeTool locale={locale}/>; if(tool.kind.startsWith("codex-"))return <CodexTool key={tool.kind} kind={tool.kind} locale={locale}/>; if(tool.category==="finance")return <Calculator key={tool.kind} kind={tool.kind} locale={locale}/>; return <DeveloperTool key={tool.kind} kind={tool.kind} locale={locale}/> }
 function Actions({run,reset,locale}:{run:()=>void,reset:()=>void,locale:Locale}){const t=copy[locale];return <div className="actions"><button className="primary" onClick={()=>{toolUse();run()}}>{t.run}</button><button onClick={reset}>{t.reset}</button></div>}
 
 function DeveloperTool({kind,locale}:{kind:string,locale:Locale}){

@@ -22,6 +22,8 @@ class IntegComments extends HTMLElement {
 window.customElements.define('integ-comments', IntegComments);
 const { createRoot } = await import('react-dom/client');
 const { App } = await import('../work/render-tests/App.js');
+// A tool's result: tools with a rich view mark it [data-output]; the rest use a read-only textarea.
+const outputText = () => { const el = document.querySelector('[data-output]') || document.querySelector('textarea[readonly]'); return !el ? '' : el.tagName === 'TEXTAREA' ? el.value : el.textContent; };
 
 async function navigate(path) {
   await act(async () => { history.pushState({}, '', path); dispatchEvent(new PopStateEvent('popstate')); });
@@ -90,10 +92,10 @@ test('all localized routes mount with the already-loaded comments SDK', async ()
           if (run) {
             await act(async () => run.click());
             // WebCrypto may complete after the click handler's first act flush.
-            for (let attempt = 0; !document.querySelector('textarea[readonly]').value && attempt < 40; attempt++) {
+            for (let attempt = 0; !outputText() && attempt < 40; attempt++) {
               await act(async () => { await new Promise(resolve => setTimeout(resolve, 25)); });
             }
-            const output = document.querySelector('textarea[readonly]').value;
+            const output = outputText();
             if (!output || /Error:|NaN|undefined/.test(output)) failures.push(`${tool.slug}: ${output}`);
           } else {
             assert.ok(document.querySelector('.result strong'));
@@ -104,7 +106,7 @@ test('all localized routes mount with the already-loaded comments SDK', async ()
     }
     await navigate('/en/pii-redactor/');
     await act(async () => document.querySelector('.actions .primary').click());
-    const output = document.querySelector('textarea[readonly]').value;
+    const output = outputText();
     assert.ok(output.length > 0);
     assert.doesNotMatch(output, /ada@example\.com|192\.168\.1\.10|Error:/);
     assert.deepEqual(failures, []);
@@ -112,12 +114,12 @@ test('all localized routes mount with the already-loaded comments SDK', async ()
     await navigate('/zh/pii-redactor/');
     assert.equal(document.querySelector('integ-comments').loadedLanguage, 'zh');
     // Appearance is local presentation and must preserve the current tool output.
-    const beforeAppearance = document.querySelector('textarea[readonly]').value;
+    const beforeAppearance = outputText();
     const appearance = document.querySelector('.il-appearance select');
     await act(async () => { appearance.value = 'dark'; appearance.dispatchEvent(new window.Event('change', { bubbles: true })); });
     assert.equal(document.documentElement.dataset.integTheme, 'dark');
     assert.equal(localStorage.getItem('integ-ui.appearance'), 'dark');
-    assert.equal(document.querySelector('textarea[readonly]').value, beforeAppearance);
+    assert.equal(outputText(), beforeAppearance);
     // The exported uiVersion follows the package version (since 0.6.5).
     assert.equal(document.querySelector('[data-ui-version]').dataset.uiVersion, '0.7.0');
     // The wordmark goes to the current locale's home, client-side (same document, catalog renders).
