@@ -115,13 +115,26 @@ test('all localized routes mount with the already-loaded comments SDK', async ()
     assert.equal(document.querySelector('integ-comments').loadedLanguage, 'zh');
     // Appearance is local presentation and must preserve the current tool output.
     const beforeAppearance = outputText();
-    const appearance = document.querySelector('.il-appearance select');
+    const appearance = document.querySelector('.il-family-bar .il-icon-slot--appearance select');
     await act(async () => { appearance.value = 'dark'; appearance.dispatchEvent(new window.Event('change', { bubbles: true })); });
     assert.equal(document.documentElement.dataset.integTheme, 'dark');
     assert.equal(localStorage.getItem('integ-ui.appearance'), 'dark');
     assert.equal(outputText(), beforeAppearance);
     // The exported uiVersion follows the package version (since 0.6.5).
-    assert.equal(document.querySelector('[data-ui-version]').dataset.uiVersion, '0.7.0');
+    assert.equal(document.querySelector('[data-ui-version]').dataset.uiVersion, '0.8.0');
+    // 0.8.0 shell: no account, so the bar's right side is language + appearance only (no Sign in, no avatar).
+    const bar = document.querySelector('.il-family-bar');
+    assert.equal(bar.hasAttribute('data-il-signed-in'), false);
+    assert.equal(bar.querySelector('.il-signin, .il-avatar'), null);
+    assert.equal(bar.querySelectorAll('.il-icon-slot--language').length, 1);
+    // The shell's language select (not a host languageControl) switches locale and keeps the current tool.
+    const language = bar.querySelector('.il-icon-slot--language select');
+    assert.deepEqual([...language.options].map(o => o.value), ['en', 'zh', 'es', 'hi', 'ar', 'ja', 'id']);
+    assert.equal(language.value, 'zh');
+    await act(async () => { language.value = 'ja'; language.dispatchEvent(new window.Event('change', { bubbles: true })); });
+    assert.equal(window.location.pathname, '/ja/pii-redactor/');
+    assert.equal(document.querySelector('integ-comments').loadedLanguage, 'ja');
+    await navigate('/zh/pii-redactor/');
     // The wordmark goes to the current locale's home, client-side (same document, catalog renders).
     const wordmark = document.querySelector('a.il-wordmark');
     assert.equal(wordmark.getAttribute('href'), '/zh/');
