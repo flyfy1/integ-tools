@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "../i18n";
 import { copy } from "../i18n";
 import { devExamples } from "../toolExamples";
@@ -76,12 +76,14 @@ export function JwtTool({ locale }: { locale: Locale }) {
 export function HashTool({ locale }: { locale: Locale }) {
   const tr = useTr(locale), used = useToolUse();
   const [text, setText] = useState("The quick brown fox jumps over the lazy dog");
-  const [file, setFile] = useState<{ name: string; bytes: Uint8Array } | null>(null);
+  // drop counts every file read, so re-dropping a same-name, same-size file still re-hashes it.
+  const [file, setFile] = useState<{ name: string; bytes: Uint8Array; drop: number } | null>(null);
+  const drops = useRef(0);
   const [key, setKey] = useState("");
   const [format, setFormat] = useState<"hex" | "HEX" | "base64">("hex");
   const [expected, setExpected] = useState("");
   const data = file ? file.bytes : utf8(text);
-  const sourceKey = file ? `file:${file.name}:${file.bytes.length}` : `text:${text}`;
+  const sourceKey = file ? `file:${file.drop}:${file.name}:${file.bytes.length}` : `text:${text}`;
   const result = useAsync(`${sourceKey}\u0000${key}`, async () => {
     const rows: [HashName, Uint8Array | null][] = [];
     for (const name of HASHES) rows.push([name, key && name === "MD5" ? null : await hashBytes(name, data, key ? utf8(key) : undefined)]);
@@ -94,7 +96,7 @@ export function HashTool({ locale }: { locale: Locale }) {
     <div className="dk-grid">
       <div className="dk-stack">
         <Field label={file ? tr("File", "文件") : tr("Text", "文本")}><textarea value={file ? "" : text} disabled={Boolean(file)} placeholder={file ? `${file.name} · ${formatBytes(file.bytes.length)}` : ""} spellCheck={false} onChange={e => { setText(e.target.value); used(); }}/></Field>
-        <FileDrop label={file ? `${file.name} · ${formatBytes(file.bytes.length)}` : tr("Or drop a file to get its checksum", "或拖入文件计算校验和")} hint={file ? tr("Click to choose another file", "点击选择其他文件") : tr("Read locally; never uploaded", "仅在本地读取，不会上传")} onFile={(f, bytes) => { setFile({ name: f.name, bytes }); used(); }}/>
+        <FileDrop label={file ? `${file.name} · ${formatBytes(file.bytes.length)}` : tr("Or drop a file to get its checksum", "或拖入文件计算校验和")} hint={file ? tr("Click to choose another file", "点击选择其他文件") : tr("Read locally; never uploaded", "仅在本地读取，不会上传")} onFile={(f, bytes) => { drops.current += 1; setFile({ name: f.name, bytes, drop: drops.current }); used(); }}/>
         {file && <div><button type="button" onClick={() => setFile(null)}>{tr("Back to text", "改回文本")}</button></div>}
         <Field label={tr("HMAC key (optional)", "HMAC 密钥（可选）")}><input className="dk-input-mono" value={key} onChange={e => setKey(e.target.value)} placeholder={tr("Leave empty for a plain hash", "留空则计算普通哈希")} autoComplete="off" spellCheck={false}/></Field>
         <Field label={tr("Compare with an expected hash", "与预期哈希比对")}><input className="dk-input-mono" value={expected} onChange={e => setExpected(e.target.value)} placeholder={tr("Paste the checksum from the download page", "粘贴下载页公布的校验值")} spellCheck={false}/></Field>

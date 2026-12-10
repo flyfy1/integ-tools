@@ -12,7 +12,8 @@ import { getDeveloperEngine } from "./engines/registry.ts";
 import { devExamples, devOptions } from "./toolExamples.ts";
 import { labels as qrLabels } from "./qrLabels.ts";
 import { localizedIntro } from "./localizedIntro.ts";
-import { liveKinds, liveStep } from "./devkit/kinds.ts";
+import { liveKeepsModes, liveKinds, liveStep } from "./devkit/kinds.ts";
+import { buildDataUri } from "./devkit/encoding.ts";
 
 type Fill = Record<string, string>;
 const fill = (template: string, values: Fill) => template.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? "");
@@ -52,7 +53,7 @@ const builtinSamples: Record<string, (a: string) => string> = {
   case: a => { const w = a.trim().split(/[^\p{L}\p{N}]+/u).filter(Boolean); return `camelCase: ${w[0]?.toLowerCase() || ""}${w.slice(1).map(cap).join("")}\nsnake_case: ${w.map(x => x.toLowerCase()).join("_")}\nkebab-case: ${w.map(x => x.toLowerCase()).join("-")}\nPascalCase: ${w.map(cap).join("")}`; },
   lines: a => [...new Set(a.split("\n").filter(Boolean))].sort().join("\n"),
   headers: a => JSON.stringify(Object.fromEntries(a.split("\n").map(x => { const i = x.indexOf(":"); return [x.slice(0, i).trim(), x.slice(i + 1).trim()]; })), null, 2),
-  datauri: a => `data:text/plain;charset=utf-8,${encodeURIComponent(a)}`,
+  datauri: a => buildDataUri(new TextEncoder().encode(a), "text/plain"),
   slug: a => a.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, ""),
 };
 // Engines whose starting example depends on the visitor (their own user agent) get no fixed sample.
@@ -164,7 +165,7 @@ export function toolContent(tool: Tool, locale: Locale): ToolContent {
   } else {
     const engine = getDeveloperEngine(tool.kind), s = devSteps[locale];
     example = engine?.example || devExamples[tool.kind] || undefined;
-    const options = engine?.options || devOptions[tool.kind];
+    const options = liveKinds.has(tool.kind) && !liveKeepsModes.has(tool.kind) ? undefined : engine?.options || devOptions[tool.kind];
     exampleOutput = sampleOutput(tool.kind, example);
     const short = (text: string) => text.length <= 60 && !text.includes("\n");
     summary = [options ? fill(sum.modes, { options: options.join(join) }) : "", example && exampleOutput && short(example) && short(exampleOutput) ? fill(sum.sample, { input: example, output: exampleOutput }) : ""].filter(Boolean).join(" ") || undefined;

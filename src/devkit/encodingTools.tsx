@@ -180,7 +180,10 @@ export function UrlEncoderTool({ locale }: { locale: Locale }) {
   }), [input, mode, style, plus, tr]);
   const detect = mode === "encode" && looksUrlEncoded(input) ? <DetectHint text={tr("This already contains percent-escapes.", "输入中已经包含百分号转义。")} action={tr("Decode it", "解码")} onClick={() => setMode("decode")}/>
     : mode === "decode" && result.ok && stillEncoded(result.text) ? <DetectHint text={tr("Looks double-encoded.", "看起来被编码了两次。")} action={tr("Decode again", "再解码一次")} onClick={() => setInput(result.text)}/> : null;
-  const styles: [UrlMode, string][] = [["component", tr("Value / component", "参数值")], ["uri", tr("Full URL", "完整 URL")], ["form", tr("Form (+ for space)", "表单（空格为 +）")]];
+  // Parse: whichever side is the readable URL (the input when encoding, the output when decoding).
+  const readable = mode === "encode" ? input : result.ok ? result.text : "";
+  const params = /^[a-z][a-z0-9+.-]*:\/\/[^?\s]*\?\S/i.test(readable.trim()) || /^\?[^\s]/.test(readable.trim()) ? parseUrlParts(readable).params : [];
+  const styles: [UrlMode, string][] =[["component", tr("Value / component", "参数值")], ["uri", tr("Full URL", "完整 URL")], ["form", tr("Form (+ for space)", "表单（空格为 +）")]];
   return <Shell locale={locale}>
     <Converter locale={locale} mode={mode} setMode={setMode} input={input} setInput={setInput} result={result} detect={detect}
       extra={mode === "encode" ? <Seg label={tr("What are you encoding?", "编码对象")} value={style} onChange={setStyle} options={styles}/> : <label className="dk-check"><input type="checkbox" checked={plus} onChange={e => setPlus(e.target.checked)}/>{tr("Treat + as space", "把 + 当作空格")}</label>}>
@@ -189,6 +192,11 @@ export function UrlEncoderTool({ locale }: { locale: Locale }) {
         uri: tr("encodeURI: keeps : / ? & = # so a whole URL stays usable; only spaces and non-ASCII are escaped.", "encodeURI：保留 : / ? & = #，整条 URL 仍可用，只转义空格和非 ASCII 字符。"),
         form: tr("application/x-www-form-urlencoded, as HTML forms send it: spaces become +.", "application/x-www-form-urlencoded，与 HTML 表单提交一致：空格变成 +。"),
       }[style] : tr("Form data and many query strings use + for spaces; turn this off when + is a literal plus sign.", "表单数据和许多查询字符串用 + 表示空格；如果 + 是真正的加号，请关闭此选项。")}</p>
+      {params.length > 0 && <>
+        <p className="dk-section-title">{tr("Query parameters (decoded)", "查询参数（已解码）")}</p>
+        <Rows locale={locale} rows={params.map(p => ({ label: <span className="dk-mono">{p.key}</span>, value: p.value }))}/>
+        <p className="dk-hint"><a href={`/${locale}/query-string-parser/`}>{tr("Edit parameters and rebuild the URL in the Query String Parser →", "在查询字符串解析器中编辑参数并重建 URL →")}</a></p>
+      </>}
     </Converter>
   </Shell>;
 }
