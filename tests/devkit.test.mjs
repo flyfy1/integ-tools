@@ -336,3 +336,16 @@ test("download time: units, efficiency and formatting", () => {
   assert.equal(num.humanDuration(0.25), "250 ms");
   assert.equal(num.humanDuration(90, true), "1 分 30 秒");
 });
+
+import { qrPayload, emptyQrFields } from "../src/devkit/qr.ts";
+
+test("QR templates: Wi-Fi escaping, mailto, tel and SMS payloads", () => {
+  const f = { ...emptyQrFields, ssid: 'Cafe;"Guest"', password: "p:a,ss\\1", security: "WPA" };
+  assert.equal(qrPayload("wifi", f), 'WIFI:T:WPA;S:Cafe\\;\\"Guest\\";P:p\\:a\\,ss\\\\1;;');
+  assert.equal(qrPayload("wifi", { ...f, security: "nopass", hidden: true }), 'WIFI:T:nopass;S:Cafe\\;\\"Guest\\";H:true;;');
+  assert.equal(qrPayload("wifi", { ...f, ssid: "" }), "");
+  assert.equal(qrPayload("email", { ...emptyQrFields, email: "a@b.co", subject: "Hi there", body: "1&2" }), "mailto:a@b.co?subject=Hi%20there&body=1%262");
+  assert.equal(qrPayload("phone", { ...emptyQrFields, phone: "+65 6123-4567" }), "tel:+6561234567");
+  assert.equal(qrPayload("sms", { ...emptyQrFields, phone: "+1 (415) 555", message: "On my way" }), "SMSTO:+1415555:On my way");
+  assert.equal(qrPayload("text", { ...emptyQrFields, text: "hello" }), "hello");
+});
