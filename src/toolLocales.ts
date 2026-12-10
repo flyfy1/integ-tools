@@ -1,5 +1,6 @@
 import type { Locale } from "./i18n";
 import type { Tool } from "./tools";
+import { financeLabel } from "./financeLabels.ts";
 
 const slugs = [
   "json-formatter",
@@ -1333,7 +1334,7 @@ const additionalLabels: Partial<Record<Locale, Record<string, string>>> = {
 export function translateField(label: string, locale: Locale) {
   if (locale === "en") return label;
   const direct =
-    additionalLabels[locale]?.[label] || dictionaries[locale]?.[label];
+    additionalLabels[locale]?.[label] || dictionaries[locale]?.[label] || financeLabel(label, locale);
   if (direct) return direct;
   const i = resultKeys.indexOf(label);
   return i < 0 ? label : resultValues[locale]?.[i] || label;
