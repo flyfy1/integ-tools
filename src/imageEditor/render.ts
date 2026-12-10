@@ -1,6 +1,6 @@
 // One render pipeline for the on-screen preview (main thread, downscaled source) and the export
 // (a worker with OffscreenCanvas when available, full resolution). Works with either canvas kind.
-import { applyAdjustPixels, cornerRadius, coverScale, filterString, isNeutral, outputGeometry, type Recipe } from "./model.ts";
+import { applyAdjustPixels, cornerRadius, coverScale, filterString, isNeutral, outputGeometry, stripJpegMetadata, type Recipe } from "./model.ts";
 
 export type Surface = HTMLCanvasElement | OffscreenCanvas;
 type Ctx = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
@@ -106,6 +106,9 @@ export function renderOutput(src: CanvasImageSource, srcW: number, srcH: number,
 
 /** Encode a canvas; `type` is the blob's real type (browsers silently fall back to PNG for formats they can't write). */
 export async function encode(canvas: Surface, mime: string, quality: number): Promise<Blob> {
-  if ("convertToBlob" in canvas) return canvas.convertToBlob({ type: mime, quality });
-  return new Promise((resolve, reject) => (canvas as HTMLCanvasElement).toBlob(b => b ? resolve(b) : reject(new Error("encode failed")), mime, quality));
+  const blob = "convertToBlob" in canvas ? await canvas.convertToBlob({ type: mime, quality })
+    : await new Promise<Blob>((resolve, reject) => (canvas as HTMLCanvasElement).toBlob(b => b ? resolve(b) : reject(new Error("encode failed")), mime, quality));
+  if (blob.type !== "image/jpeg") return blob;
+  const bytes = new Uint8Array(await blob.arrayBuffer()), clean = stripJpegMetadata(bytes);
+  return clean === bytes ? blob : new Blob([clean as BlobPart], { type: "image/jpeg" });
 }

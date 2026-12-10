@@ -380,6 +380,30 @@ export function sourceFormat(type: string, name: string) {
 }
 
 /**
+ * Remove APP1 (EXIF / XMP) and APP13 (Photoshop / IPTC) segments from a JPEG. Canvas encoders add
+ * none of the photo's metadata, but Safari writes its own small EXIF block; this keeps every export clean.
+ * JFIF (APP0), ICC colour profiles (APP2) and Adobe colour info (APP14) stay.
+ */
+export function stripJpegMetadata(bytes: Uint8Array): Uint8Array {
+  if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return bytes;
+  const keep: Uint8Array[] = [bytes.subarray(0, 2)];
+  let p = 2, dropped = false;
+  while (p + 4 <= bytes.length && bytes[p] === 0xff) {
+    const marker = bytes[p + 1];
+    if (marker === 0xda || marker === 0xd9) break; // image data follows: copy the rest as is
+    const end = p + 2 + ((bytes[p + 2] << 8) | bytes[p + 3]);
+    if (marker === 0xe1 || marker === 0xed) dropped = true; else keep.push(bytes.subarray(p, end));
+    p = end;
+  }
+  if (!dropped) return bytes;
+  keep.push(bytes.subarray(p));
+  const out = new Uint8Array(keep.reduce((n, k) => n + k.length, 0));
+  let o = 0;
+  for (const k of keep) { out.set(k, o); o += k.length; }
+  return out;
+}
+
+/**
  * What a JPEG carries that export will drop: any EXIF block, and whether it has GPS position.
  * Reads the APP1 "Exif" segment and IFD0's GPS pointer (tag 0x8825).
  */

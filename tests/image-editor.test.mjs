@@ -113,6 +113,19 @@ test("JPEG metadata scan finds EXIF, GPS and orientation (both byte orders)", ()
   assert.equal(M.scanJpegMeta(new Uint8Array([0x89, 0x50, 0x4e, 0x47])).exif, false);
 });
 
+test("export clean-up strips EXIF and Photoshop blocks but keeps JFIF and the image data", () => {
+  const withExif = jpegWithExif();
+  const app13 = [0xff, 0xed, 0, 6, 0x38, 0x42, 0x49, 0x4d];
+  const jfif = [0xff, 0xe0, 0, 4, 1, 2];
+  const head = [...withExif.slice(0, 2)], rest = [...withExif.slice(2)];
+  const input = new Uint8Array([...head, ...jfif, ...app13, ...rest]);
+  const out = M.stripJpegMetadata(input);
+  assert.equal(M.scanJpegMeta(out).exif, false);
+  assert.deepEqual([...out], [0xff, 0xd8, ...jfif, 0xff, 0xda, 0, 2]);
+  const clean = new Uint8Array([0xff, 0xd8, ...jfif, 0xff, 0xda, 0, 2]);
+  assert.equal(M.stripJpegMetadata(clean), clean);
+});
+
 test("every locale has every label (translations fall back to English only for missing keys)", () => {
   for (const [locale, t] of Object.entries(labels)) {
     for (const key of Object.keys(labels.en)) assert.ok(t[key], `${locale}: ${key}`);
