@@ -18,19 +18,29 @@ const plans = {
 } as const;
 type PlanKey = keyof typeof plans;
 // FX: Federal Reserve H.10, week of 2026-12-04 (GBP/EUR/AUD inverted from USD per unit).
-// IDR is not in H.10 and was not re-checked. Tax: standard consumer rate on digital services, editable.
+// IDR: Bank Indonesia JISDOR 2026-12-09 = 18,391 (ECB 2026-12-09 cross rate 19,992.38 / 1.0880 ≈ 18,375 agrees).
+// Tax: consumer rate on digital services, editable.
+// CN 6%: VAT on value-added telecom / internet / IT services (13% is the goods rate).
+// BR: varies — 2026 is the CBS/IBS test year with no collection by non-residents (KPMG, 2026-05-06);
+// collection starts 2027-01-01 (CBS ≈ 8.8%) while ISS/PIS/COFINS still apply, so no single default.
 const countries = {
   US: ["United States", "USD", 1, 0],
   SG: ["Singapore", "SGD", 1.2945, 9],
-  CN: ["China", "CNY", 6.6701, 0],
+  CN: ["China", "CNY", 6.6701, 6],
   JP: ["Japan", "JPY", 160.55, 10],
   IN: ["India", "INR", 92.97, 18],
   GB: ["United Kingdom", "GBP", 0.769, 20],
   DE: ["Germany", "EUR", 0.922, 19],
   AU: ["Australia", "AUD", 1.516, 10],
   BR: ["Brazil", "BRL", 5.6746, 0],
-  ID: ["Indonesia", "IDR", 16250, 11],
+  ID: ["Indonesia", "IDR", 18391, 11],
 } as const;
+type CountryKey = keyof typeof countries;
+const taxNotes: Partial<Record<CountryKey, { en: string; zh: string }>> = {
+  CN: { en: "6% VAT on internet / IT services. Your receipt may show no tax if the seller doesn't collect it.", zh: "互联网 / 信息技术服务增值税 6%。如果卖家不代收，账单上可能没有税。" },
+  BR: { en: "Varies — enter the tax on your receipt. 2026 is the CBS/IBS test year; collection from foreign sellers starts in 2027 (CBS ≈ 8.8%).", zh: "因情况而异，请填账单上的实际税额。2026 年是 CBS/IBS 试行年，2027 年起向境外卖家征收（CBS 约 8.8%）。" },
+  ID: { en: "11% effective (12% VAT on an 11/12 base).", zh: "实际 11%（12% 增值税按 11/12 税基计算）。" },
+};
 // Credits per 1M tokens at Standard speed: input, cached input, output.
 const rates = {
   "gpt-6.2-astra": ["GPT-6.2 Astra", 200, 10, 1000],
@@ -56,7 +66,7 @@ const labels = (locale: Locale) =>
         country: "国家/地区", plan: "计划", seats: "席位", rate: "1 USD 兑换", tax: "税率 %",
         monthly: "每月估算", annual: "每年估算", usd: "税前美元基准",
         compare: "所有方案（当前国家、汇率和税率）", perMonth: "每月", perYear: "每年",
-        caveat: `基于公开美元标价、可编辑汇率（美联储 H.10，2026-12-04）和税率的估算，不是 OpenAI 结账报价。App Store、Google Play 和本地定价可能不同。Enterprise / Edu 需联系销售。价格核对于 ${CHECKED}。`,
+        caveat: `基于公开美元标价、可编辑汇率（美联储 H.10，2026-12-04；印尼盾为印尼央行 JISDOR，2026-12-09）和税率的估算，不是 OpenAI 结账报价。App Store、Google Play 和本地定价可能不同。Enterprise / Edu 需联系销售。价格核对于 ${CHECKED}。`,
         resetAt: "5 小时额度重置时间", weeklyAt: "每周额度重置时间（可选）", in5h: "从现在起 +5 小时", clear: "清除",
         remaining: "剩余时间", weeklyRemaining: "每周额度剩余时间", ready: "额度应已重置", at: "重置于", notSet: "未设置",
         resetHint: `从 Codex Usage 页面复制实际显示的重置时间，修改后自动保存在本机。Plus 和 Business 标准席位有 5 小时窗口，也可能有每周限额；Pro 目前没有 5 小时限额（${CHECKED} 核对）。此工具不会读取你的账户。`,
@@ -70,7 +80,7 @@ const labels = (locale: Locale) =>
         country: "Country / region", plan: "Plan", seats: "Seats", rate: "Local currency per USD", tax: "Tax %",
         monthly: "Estimated monthly", annual: "Estimated annual", usd: "USD list-price subtotal",
         compare: "Every plan (this country, FX and tax)", perMonth: "Monthly", perYear: "Annual",
-        caveat: `Estimate based on public USD list prices plus editable FX (Federal Reserve H.10, 2026-12-04) and tax—not an OpenAI checkout quote. App Store, Google Play and localized prices may differ. Enterprise / Edu: contact sales. Prices checked ${CHECKED}.`,
+        caveat: `Estimate based on public USD list prices plus editable FX (Federal Reserve H.10, 2026-12-04; IDR from Bank Indonesia JISDOR, 2026-12-09) and tax—not an OpenAI checkout quote. App Store, Google Play and localized prices may differ. Enterprise / Edu: contact sales. Prices checked ${CHECKED}.`,
         resetAt: "5-hour limit resets at", weeklyAt: "Weekly limit resets at (optional)", in5h: "+5 hours from now", clear: "Clear",
         remaining: "Time remaining", weeklyRemaining: "Weekly limit time remaining", ready: "Limit should be reset", at: "Resets", notSet: "Not set",
         resetHint: `Copy the reset time shown on your Codex Usage page; changes save automatically on this device. Plus and Standard Business seats have a five-hour window and weekly limits may also apply; Pro plans currently have no five-hour limit (checked ${CHECKED}). This tool never reads your account.`,
@@ -133,7 +143,7 @@ function PlanCost({ locale }: { locale: Locale }) {
         </label>
         {business && <label>{t.seats}<input type="number" min={plan === "businessAnnual" ? 2 : 1} value={seats} onChange={(e) => setSeats(Number(e.target.value))} /></label>}
         <label>{t.rate} ({preset[1]})<input type="number" min="0" step="0.0001" value={rate} onChange={(e) => setRate(Number(e.target.value))} /></label>
-        <label>{t.tax}<input type="number" min="0" step="0.1" value={tax} onChange={(e) => setTax(Number(e.target.value))} /></label>
+        <label>{t.tax}<input type="number" min="0" step="0.1" value={tax} onChange={(e) => setTax(Number(e.target.value))} />{taxNotes[country] && <small className="calc-hint">{taxNotes[country]![locale === "zh" ? "zh" : "en"]}</small>}</label>
       </div>
       <div className="result">
         <div><span>{t.usd}</span><strong>${subtotal.toFixed(2)}</strong></div>
