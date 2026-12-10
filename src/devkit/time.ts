@@ -156,7 +156,9 @@ function fieldWords(raw: string, index: number, zh: boolean): string {
 export function fieldMeaning(cron: Cron, index: number, zh: boolean): string {
   const f = cron.fields[index];
   if (f.any) return zh ? ["每分钟", "每小时", "每天", "每月", "每天"][index] : ["every minute", "every hour", "every day", "every month", "any weekday"][index];
-  return fieldWords(f.raw, index, zh);
+  const words = fieldWords(f.raw, index, zh);
+  if (index > 2 || f.raw.includes("/")) return words;
+  return zh ? `${words} ${["分", "点", "号"][index]}` : `${["minute", "hour", "day"][index]} ${words}`;
 }
 /** crontab.guru-style sentence, e.g. "At 09:00 on every day-of-week from Monday through Friday." */
 export function describeCron(cron: Cron, zh = false): string {

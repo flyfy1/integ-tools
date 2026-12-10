@@ -151,3 +151,57 @@ test("UUIDs: v4/v7 layout, formatting and inspection", () => {
   assert.throws(() => sec.inspectUuid("not-a-uuid"), /32 hex digits/);
   assert.equal(sec.formatUuid(v7, { upper: true, hyphens: false, braces: true }), "{018BCFE5680070008000000000000000}");
 });
+
+import * as time from "../src/devkit/time.ts";
+
+test("timestamps: unit detection, dates and relative time", () => {
+  assert.deepEqual(time.parseTimeInput("1700000000"), { ms: 1700000000000, unit: "seconds" });
+  assert.deepEqual(time.parseTimeInput("1700000000123"), { ms: 1700000000123, unit: "milliseconds" });
+  assert.equal(time.parseTimeInput("1700000000123456").unit, "microseconds");
+  assert.equal(time.parseTimeInput("1700000000123456789").ms, 1700000000123.4568);
+  assert.equal(time.parseTimeInput("1,700,000,000").ms, 1700000000000);
+  assert.deepEqual(time.parseTimeInput("2023-11-14T22:13:20Z"), { ms: 1700000000000, unit: "date" });
+  assert.throws(() => time.parseTimeInput("next tuesday"), /Not a recognised/);
+  assert.equal(time.relativeTime(0, 3 * 86400000, "en"), "3 days ago");
+  assert.equal(time.relativeTime(7200000, 0, "en"), "in 2 hours");
+  assert.equal(time.shortDuration(3725), "1 h 2 min");
+  assert.equal(time.shortDuration(3725, true), "1 小时 2 分钟");
+});
+
+test("time zones: offsets with DST, wall time round-trip, day shift", () => {
+  const summer = Date.UTC(2026, 6, 1, 12), winter = Date.UTC(2026, 0, 1, 12);
+  assert.equal(time.zoneOffset(summer, "America/New_York"), -240);
+  assert.equal(time.zoneOffset(winter, "America/New_York"), -300);
+  assert.equal(time.zoneOffset(winter, "Asia/Kolkata"), 330);
+  assert.equal(time.wallTimeToUtc("2026-07-01T09:00", "Europe/London"), Date.UTC(2026, 6, 1, 8));
+  assert.equal(time.utcToWallTime(Date.UTC(2026, 6, 1, 8), "Asia/Tokyo"), "2026-07-01T17:00");
+  assert.equal(time.dayShift(Date.UTC(2026, 6, 1, 20), "America/New_York", "Asia/Tokyo"), 1);
+  assert.equal(time.formatOffset(330), "UTC+05:30");
+  assert.equal(time.formatOffset(-240), "UTC−04:00");
+});
+
+test("cron: parsing, errors per field, descriptions and next runs", () => {
+  const c = time.parseCron("*/15 9-17 * JAN,jul MON-FRI");
+  assert.deepEqual(c.fields[0].values, [0, 15, 30, 45]);
+  assert.deepEqual(c.fields[3].values, [1, 7]);
+  assert.deepEqual(c.fields[4].values, [1, 2, 3, 4, 5]);
+  assert.deepEqual(time.parseCron("0 0 * * 7").fields[4].values, [0]);
+  assert.equal(time.parseCron("@daily").macro, "@daily");
+  for (const [expr, field] of [["60 * * * *", 0], ["* 24 * * *", 1], ["* * 0 * *", 2], ["* * * 13 *", 3], ["* * * * 8", 4], ["5-1 * * * *", 0], ["*/0 * * * *", 0]]) {
+    assert.throws(() => time.parseCron(expr), e => e.field === field, expr);
+  }
+  assert.throws(() => time.parseCron("* * *"), /5 fields/);
+  assert.throws(() => time.parseCron("0 0 * * * *"), /6 fields/);
+  assert.equal(time.describeCron(time.parseCron("0 9 * * 1-5")), "At 09:00 on Monday through Friday.");
+  assert.equal(time.describeCron(time.parseCron("*/15 * * * *")), "At every 15th minute.");
+  assert.equal(time.describeCron(time.parseCron("0 0 13 * 5")), "At 00:00 on day-of-month 13 or on Friday.");
+  assert.equal(time.describeCron(time.parseCron("0 9 * * 1-5"), true), "周一到周五 09:00 执行。");
+  assert.equal(time.describeCron(time.parseCron("*/15 * * * *"), true), "每 15 分钟执行。");
+  const runs = time.nextRuns(time.parseCron("30 9 * * 1-5"), new Date(2026, 11, 11, 10, 0), 3); // Fri 11 Dec 2026, 10:00 local
+  assert.deepEqual(runs.map(d => [d.getDate(), d.getDay(), d.getHours(), d.getMinutes()]), [[14, 1, 9, 30], [15, 2, 9, 30], [16, 3, 9, 30]]);
+  const either = time.nextRuns(time.parseCron("0 0 13 * 5"), new Date(2026, 11, 10, 12), 3).map(d => d.getDate());
+  assert.deepEqual(either, [11, 13, 18], "day-of-month OR day-of-week when both are restricted");
+  const both = time.nextRuns(time.parseCron("0 0 */2 * 1"), new Date(2026, 11, 1), 2).map(d => [d.getDate(), d.getDay()]);
+  assert.ok(both.every(([date, day]) => date % 2 === 1 && day === 1), "a * field means both must match");
+  assert.equal(time.nextRuns(time.parseCron("0 0 30 2 *"), new Date(2026, 0, 1), 1).length, 0);
+});
