@@ -208,8 +208,8 @@
   "meta": "Descubre cuántos meses e intereses ahorras al pagar una cantidad extra cada mes en tu hipoteca, y en cuántos meses terminas de pagar el préstamo."
  },
  "rent-vs-buy": {
-  "intro": "Compara el coste estimado de alquilar frente a comprar durante los años que elijas. Indica el precio de la vivienda, el alquiler mensual, los años y el crecimiento anual % para ver el alquiler pagado, el coste estimado de compra y qué opción da la estimación menor. El ejemplo inicial: vivienda de 500000, alquiler de 2200 al mes y 10 años.",
-  "meta": "Compara alquilar o comprar vivienda: estima el alquiler pagado y el coste de compra en los años que elijas y mira qué opción sale más baja."
+  "intro": "¿Alquilar o comprar? Indica el precio de la vivienda, el alquiler mensual, los años y el crecimiento anual % para comparar el patrimonio final de cada opción con el mismo presupuesto mensual: la compra incluye entrada, intereses de la hipoteca, costes de propiedad y de compraventa; quien alquila invierte la diferencia. También calcula el alquiler de equilibrio y a partir de cuántos años compensa comprar. El ejemplo inicial: vivienda de 500000, alquiler de 2200 al mes y 10 años.",
+  "meta": "¿Alquilar o comprar vivienda? Compara el patrimonio final de cada opción, el alquiler de equilibrio y los años a partir de los que compensa comprar."
  },
  "rental-property-return": {
   "intro": "Estima la rentabilidad de un inmueble en alquiler: introduce el precio del inmueble, el alquiler mensual, los gastos anuales y el porcentaje de entrada, y obtén el flujo de caja anual, la rentabilidad bruta y la tasa de capitalización. Con el ejemplo inicial (500.000 de precio y 3.000 al mes) salen 28.000, 7,2 % y 5,6 %.",
@@ -224,8 +224,8 @@
   "meta": "Calcula tu objetivo FIRE para la jubilación anticipada, en cuánto tiempo lo alcanzarías y cuánto te falta según tu gasto anual, ahorro e inversiones."
  },
  "loan-payoff-vs-invest": {
-  "intro": "Compara qué pasa si destinas un extra mensual a amortizar el préstamo o a invertirlo. Introduce el saldo del préstamo, su interés, el extra al mes y el retorno de inversión que supones, y verás el interés evitado al año, el retorno anual esperado y qué tasa supuesta es mayor. Se calcula en tu navegador.",
-  "meta": "Compara amortizar un préstamo con invertir un extra mensual: calcula el interés evitado al año y el retorno anual esperado de la inversión."
+  "intro": "Compara qué pasa si destinas un extra mensual a amortizar el préstamo o a invertirlo. Introduce el saldo, el interés, los años restantes, el extra al mes y el retorno que supones: con el mismo presupuesto mensual hasta el final del plazo verás el interés ahorrado, cuánto antes terminas de pagar y el patrimonio final de cada opción. Se calcula en tu navegador.",
+  "meta": "Compara amortizar un préstamo con invertir un extra mensual: patrimonio final de cada opción, interés ahorrado y meses que adelantas el pago."
  },
  "saas-runway": {
   "intro": "Calcula cuánto tiempo puede aguantar tu SaaS con la caja actual a partir de Caja disponible, Ingresos mensuales, Gastos mensuales y Crecimiento mensual %. Obtienes el consumo mensual actual, el runway y los ingresos anualizados; el ejemplo inicial, con 500.000 en caja, da un consumo de 30.000 al mes. Todo se calcula en el navegador.",

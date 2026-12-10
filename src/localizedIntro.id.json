@@ -208,8 +208,8 @@
   "meta": "Hitung berapa bulan dan berapa bunga pinjaman yang dihemat dengan tambahan pembayaran KPR setiap bulan, lengkap dengan waktu pelunasan barunya."
  },
  "rent-vs-buy": {
-  "intro": "Bandingkan perkiraan biaya tinggal dengan menyewa dan membeli rumah selama jangka waktu pilihan Anda. Isi harga rumah, sewa bulanan, tahun, dan pertumbuhan harga rumah %, lalu lihat total sewa dibayar, perkiraan biaya membeli, serta opsi dengan estimasi lebih rendah. Contoh awalnya: harga rumah 500000, sewa 2200 per bulan, selama 10 tahun.",
-  "meta": "Bandingkan total sewa dengan perkiraan biaya membeli rumah selama jangka waktu pilihan Anda dan lihat mana yang lebih rendah, langsung di browser."
+  "intro": "Sewa atau beli? Isi harga rumah, sewa bulanan, tahun, dan pertumbuhan harga rumah % untuk membandingkan kekayaan bersih di akhir periode dengan anggaran bulanan yang sama: membeli memperhitungkan uang muka, bunga KPR, biaya kepemilikan, serta biaya beli dan jual, sedangkan penyewa menginvestasikan selisihnya. Juga dihitung sewa impas dan setelah berapa tahun membeli lebih menguntungkan. Contoh awalnya: harga rumah 500000, sewa 2200 per bulan, selama 10 tahun.",
+  "meta": "Sewa atau beli rumah? Bandingkan kekayaan bersih kedua pilihan, sewa impas, dan setelah berapa tahun membeli lebih menguntungkan, langsung di browser."
  },
  "rental-property-return": {
   "intro": "Hitung imbal hasil properti sewa dari harga properti, sewa bulanan, pengeluaran tahunan, dan persentase uang muka. Hasilnya berupa arus kas tahunan, imbal hasil bruto, dan tingkat kapitalisasi. Pada contoh awal (harga 500000 dan sewa 3000 per bulan) hasilnya 28.000, 7,2%, dan 5,6%.",
@@ -224,8 +224,8 @@
   "meta": "Hitung target dana FIRE untuk pensiun dini, perkiraan waktu mencapainya, dan kekurangannya berdasarkan pengeluaran, tabungan, dan investasi."
  },
  "loan-payoff-vs-invest": {
-  "intro": "Bandingkan dua pilihan untuk dana tambahan bulanan: mempercepat pelunasan pinjaman atau menginvestasikannya. Isi sisa pinjaman, suku bunga pinjaman %, tambahan per bulan, dan imbal hasil investasi %, lalu lihat bunga yang dihindari per tahun, perkiraan imbal hasil investasi per tahun, serta tingkat asumsi yang lebih tinggi. Dihitung di browser Anda.",
-  "meta": "Bandingkan pelunasan pinjaman dengan investasi dana tambahan bulanan: hitung bunga yang dihindari per tahun dan perkiraan imbal hasil investasi."
+  "intro": "Bandingkan dua pilihan untuk dana tambahan bulanan: mempercepat pelunasan pinjaman atau menginvestasikannya. Isi sisa pinjaman, suku bunga pinjaman %, sisa tahun, tambahan per bulan, dan imbal hasil investasi %. Dengan anggaran bulanan yang sama hingga akhir tenor, lihat bunga yang dihemat, berapa bulan lebih cepat lunas, dan kekayaan bersih kedua pilihan. Dihitung di browser Anda.",
+  "meta": "Bandingkan pelunasan pinjaman dengan investasi dana tambahan bulanan: kekayaan bersih akhir, bunga yang dihemat, dan berapa bulan lebih cepat lunas."
  },
  "saas-runway": {
   "intro": "Perkirakan berapa lama kas bisnis SaaS Anda akan bertahan. Masukkan Saldo kas, Pendapatan bulanan, Pengeluaran bulanan, dan Pertumbuhan bulanan % untuk melihat Burn bulanan saat ini, Runway, dan Pendapatan tahunan. Pada contoh awal, burn bulanan 30.000 dan runway lebih dari 20 tahun, semuanya dihitung di browser.",
