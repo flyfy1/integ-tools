@@ -70,7 +70,7 @@ function CalculatorForm({ definition, locale }: { definition: CalculatorDefiniti
     </div>}
     <div className="form-grid">{main.map(input)}</div>
     {advanced.length > 0 && <details className="calc-advanced"><summary>{tr("More assumptions")} ({advanced.length})</summary><div className="form-grid">{advanced.map(input)}</div></details>}
-    <div className="result"><p className="eyebrow">{t.result}</p>{headline && <p className="calc-headline" aria-live="polite">{headline}</p>}{results.map(item => <div key={item.key}><span>{tr(item.label)}</span><strong>{translateResultValue(item.value, locale)}</strong></div>)}</div>
+    <div className="result"><p className="eyebrow">{t.result}</p>{headline && <p className="calc-headline" aria-live="polite" lang={lang} dir={locale === lang ? undefined : "ltr"}>{headline}</p>}{results.map(item => <div key={item.key}><span>{tr(item.label)}</span><strong>{translateResultValue(item.value, locale)}</strong></div>)}</div>
     {(split || chart || table) && <div className="calc-extras">
       {split && <SplitBar spec={split} fmt={fmt} tr={tr} />}
       {chart && <LineChart spec={chart} fmt={fmt} tr={tr} />}

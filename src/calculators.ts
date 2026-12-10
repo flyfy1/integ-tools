@@ -161,7 +161,12 @@ export const calculators: Record<string, CalculatorDefinition> = {
       if (!x.reached) return say(lang, `At this savings rate and a ${f.pct(v.annualReturn)} return, the ${f.money(x.target)} target is more than 100 years away. Save more or spend less.`, `按当前储蓄和 ${f.pct(v.annualReturn)} 的年回报，${f.money(x.target)} 的目标 100 年内达不到，需要多存或少花。`);
       return say(lang, `You need ${f.money(x.target)} (${f.num(100 / (v.withdrawalRate || 4))}× annual spending). Saving ${f.money(v.monthlySavings)} a month at a ${f.pct(v.annualReturn)} real return gets you there in ${spanEn(x.months)}, around age ${Math.floor(v.currentAge + x.months / 12)}.`, `需要 ${f.money(x.target)}（年支出的 ${f.num(100 / (v.withdrawalRate || 4))} 倍）。每月存 ${f.money(v.monthlySavings)}、实际年化 ${f.pct(v.annualReturn)}，约 ${spanZh(x.months)}后达成，届时约 ${Math.floor(v.currentAge + x.months / 12)} 岁。`);
     },
-    chart: v => { const x = fireNumbers(v), path = x.reached && x.months % 12 ? [...x.path, x.target] : x.path; const shown = path.slice(0, 61); return { x: shown.map((_, i) => v.currentAge + i), xLabel: "Age", series: [{ label: "Portfolio", values: shown, tone: "accent" }, { label: "FIRE target", values: shown.map(() => x.target), tone: "danger", dashed: true }] }; },
+    chart: v => {
+      // Yearly samples, plus the exact month the target is reached (e.g. age 55.7, not 56).
+      const x = fireNumbers(v), partial = x.reached && x.months % 12 > 0, path = partial ? [...x.path, x.target] : x.path;
+      const ages = path.map((_, i) => partial && i === path.length - 1 ? Math.round((v.currentAge + x.months / 12) * 10) / 10 : v.currentAge + i);
+      const shown = path.slice(0, 61);
+      return { x: ages.slice(0, 61), xLabel: "Age", series: [{ label: "Portfolio", values: shown, tone: "accent" }, { label: "FIRE target", values: shown.map(() => x.target), tone: "danger", dashed: true }] }; },
   },
   payoffinvest: {
     fields: [money("loanBalance", "Loan balance", 100000), pctField("loanRate", "Loan rate %", 5, { min: 0 }), field("termYears", "Years remaining", 15, { min: 1, max: 50 }), money("extraMonthly", "Extra / month", 1000), pctField("investmentReturn", "Investment return %", 7)],

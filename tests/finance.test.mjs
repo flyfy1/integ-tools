@@ -113,6 +113,10 @@ test("FIRE uses the entered return and reports unreachable targets", () => {
   assert.equal(zero.estimatedTime, `${Math.floor(540 / 12)}y ${540 % 12}m`, "(1.5M - 150k) / 2.5k = 540 months");
   assert.notEqual(results("fire", { annualReturn: 7 }).estimatedTime, results("fire", { annualReturn: 3 }).estimatedTime);
   assert.equal(results("fire", { monthlySavings: 0, annualReturn: 0 }).estimatedTime, "100+ years");
+  // The chart ends at the age the target is reached (35 + 540 / 12 = 80), not a year later.
+  const d = getCalculator("fire"), chart = d.chart({ ...initialCalculatorValues(d), annualReturn: 0, monthlySavings: 2400 });
+  near(chart.x.at(-1), Math.round((35 + Math.ceil(1350000 / 2400) / 12) * 10) / 10, 1e-9);
+  near(chart.series[0].values.at(-1), 1500000, 1e-6);
 });
 
 test("rent vs buy and payoff vs invest are internally consistent", () => {
