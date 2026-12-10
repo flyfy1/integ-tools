@@ -1,9 +1,9 @@
 // Browser glue: decode a file into a bitmap, build the preview copy, encode exports (worker when
 // possible), detect which formats this browser can write, and make the two sample images.
 import { fitLimits, formatMime, MAX_AREA, previewScale, scanJpegMeta, sourceFormat, type Format, type Recipe } from "./model.ts";
-import { detectFilters, encode, renderOutput, type MakeCanvas } from "./render.ts";
+import { detectFilters, encode, renderOutput } from "./render.ts";
 
-export const makeCanvas: MakeCanvas = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
+export const makeCanvas = (w: number, h: number): HTMLCanvasElement => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
 
 export type Loaded = {
   bitmap: ImageBitmap; // full resolution (or reduced to the canvas limit)

@@ -36,8 +36,8 @@ test('all localized routes mount with the already-loaded comments SDK', async ()
     await act(async () => root.render(createElement(App)));
     for (const locale of locales) {
       await navigate(`/${locale}/`);
-      assert.equal(document.querySelectorAll('.catalog article').length, 65);
-      assert.equal(document.querySelectorAll('.card-category svg[aria-hidden="true"]').length, 65);
+      assert.equal(document.querySelectorAll('.catalog article').length, 66);
+      assert.equal(document.querySelectorAll('.card-category svg[aria-hidden="true"]').length, 66);
       assert.equal(document.querySelectorAll('.trust-column svg[aria-hidden="true"]').length, 3);
       assert.equal(document.querySelector('.hero-art').getAttribute('alt'), '');
       const t = copy[locale];
@@ -65,7 +65,7 @@ test('all localized routes mount with the already-loaded comments SDK', async ()
       await act(async () => { setValue.call(search, 'zzzz-no-matching-tool'); search.dispatchEvent(new window.Event('input', { bubbles: true })); });
       assert.equal(document.querySelectorAll('.catalog article').length, 0);
       await act(async () => { setValue.call(search, ''); search.dispatchEvent(new window.Event('input', { bubbles: true })); });
-      assert.equal(document.querySelectorAll('.catalog article').length, 65);
+      assert.equal(document.querySelectorAll('.catalog article').length, 66);
       for (const tool of tools) {
         await navigate(`/${locale}/${tool.slug}/`);
         assert.equal(document.querySelector('.tool-hero .time-sensitive')?.textContent ?? null, tool.category === 'ai' ? t.timeSensitive : null);
@@ -78,6 +78,12 @@ test('all localized routes mount with the already-loaded comments SDK', async ()
           assert.ok(document.querySelector('video[playsinline]'));
           assert.equal(document.querySelectorAll('.scanner-bands select').length, 4);
           assert.equal(document.querySelector('.scanner-reading strong'), null);
+          continue;
+        }
+        if (tool.kind === 'image-editor') {
+          // No image yet: the drop zone with a file picker and the two samples.
+          assert.ok(document.querySelector('.ie-empty input[type="file"]'), `${locale}/${tool.slug}: missing image picker`);
+          assert.equal(document.querySelectorAll('.ie-samples button').length, 2);
           continue;
         }
         if (tool.kind === 'qrcode') {

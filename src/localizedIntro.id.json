@@ -103,6 +103,10 @@
   "intro": "Buat kode QR yang bisa disesuaikan dari tautan atau teks, lalu unduh sebagai file PNG atau SVG. Cocok untuk poster, kartu nama, menu, atau materi cetak maupun digital yang perlu mengarahkan orang ke suatu alamat. Prosesnya berjalan di browser.",
   "meta": "Ubah tautan atau teks menjadi kode QR yang bisa disesuaikan, lalu unduh dalam format PNG atau SVG. Gratis, tanpa akun, langsung di browser."
  },
+ "image-editor": {
+  "intro": "Edit gambar langsung di browser: potong ke rasio atau ukuran media sosial, putar dan balik, ubah ukuran, tambahkan warna latar, padding, dan sudut membulat, lalu ekspor ke PNG, JPEG, atau WebP sambil membandingkan ukuran file dengan aslinya. Data EXIF dan GPS dihapus, dan gambar tidak pernah diunggah.",
+  "meta": "Editor gambar gratis: potong, putar, ubah ukuran, tambahkan latar dan sudut membulat, lalu ekspor PNG, JPEG, atau WebP tanpa EXIF. Semua di browser Anda."
+ },
  "slug-generator": {
   "intro": "Ubah teks apa pun menjadi slug URL yang bersih, misalnya untuk tautan artikel atau halaman baru. Masukkan Private Browser Tools dan hasilnya private-browser-tools. Prosesnya berjalan di browser Anda, tanpa mengunggah teks.",
   "meta": "Buat slug URL yang bersih dari teks apa pun. Private Browser Tools menjadi private-browser-tools, cocok untuk tautan rapi dan SEO."

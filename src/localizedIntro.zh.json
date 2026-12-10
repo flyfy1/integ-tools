@@ -67,6 +67,10 @@
   "intro": "生成或解析 data: URI，把图片、文本等小型资源直接写进 HTML 或 CSS，省去单独的文件。例如输入 Hello, world! 会得到 data:text/plain;charset=utf-8,Hello%2C%20world!。在浏览器本地处理，不上传。",
   "meta": "在线生成或解析 data: URI，把文本、图片等小型资源转成可直接写进 HTML 和 CSS 的地址，免费使用，在浏览器本地运行。"
  },
+ "image-editor": {
+  "intro": "在浏览器里直接编辑图片：按比例或社交平台尺寸裁剪，旋转翻转，调整尺寸，加背景色、留白和圆角，再导出 PNG、JPEG 或 WebP，并和原图对比文件大小。导出时自动去除 EXIF 和 GPS 定位，图片不会上传。",
+  "meta": "免费在线图片编辑：裁剪、旋转、调整尺寸、加背景和圆角，导出 PNG/JPEG/WebP 并去除 EXIF 定位信息。图片只在浏览器本地处理，不上传。"
+ },
  "slug-generator": {
   "intro": "把任意文字转成简洁的 URL slug，适合用在文章链接、页面路径和对 SEO 友好的网址里。例如输入 Private Browser Tools，得到 private-browser-tools。在浏览器本地处理。",
   "meta": "在线把任意文字转成简洁的 URL slug，例如 Private Browser Tools 变成 private-browser-tools，适合做 SEO 友好的网址。"

@@ -445,6 +445,7 @@ const addedNames: Record<
     hi: "फ्रीलांस प्रति घंटा दर",
     ar: "حاسبة سعر العمل الحر",
   },
+  "image-editor": { zh: "图片编辑", es: "Editor de imágenes", hi: "इमेज एडिटर", ar: "محرر الصور", ja: "画像エディター", id: "Editor Gambar" },
   "codex-plan-cost": { zh: "Codex 订阅成本比较器", es: "Comparador de costes de Codex", hi: "Codex प्लान लागत तुलना", ar: "مقارنة تكلفة خطط Codex", ja: "Codex プラン料金比較", id: "Perbandingan Biaya Paket Codex" },
   "codex-reset-timer": { zh: "Codex 用量重置倒计时", es: "Temporizador de reinicio de Codex", hi: "Codex रीसेट टाइमर", ar: "مؤقت إعادة ضبط Codex", ja: "Codex 使用量リセットタイマー", id: "Timer Reset Penggunaan Codex" },
   "codex-credit-estimator": { zh: "Codex Credits 估算器", es: "Estimador de créditos Codex", hi: "Codex क्रेडिट अनुमानक", ar: "مقدر أرصدة Codex", ja: "Codex クレジット見積もり", id: "Estimator Kredit Codex" },
@@ -724,6 +725,7 @@ export function localizedName(tool: Tool, locale: Locale) {
 // Hand-written zh descriptions for the most searched tools; others use the template below.
 const zhDescriptions: Record<string, string> = {
   "json-formatter": "在线格式化、压缩和校验 JSON，语法有错会直接提示。数据只在浏览器本地处理，接口返回和配置文件不会被上传。",
+  "image-editor": "裁剪、旋转、调整尺寸，加背景色、留白和圆角，再导出 PNG、JPEG 或 WebP，并自动去除 EXIF。图片只在浏览器本地处理，不会上传。",
   "qr-code-generator": "把网址或文字做成二维码，可调纠错级别、尺寸、边距和颜色，下载 PNG 或 SVG。二维码在浏览器本地生成，内容不会上传。",
   "timestamp": "把 Unix 时间戳转换成 ISO 8601 和本地时间，自动识别秒和毫秒。在浏览器本地换算，不需要联网上传。",
   "base64": "Base64 在线编码和解码，中文、emoji 等 UTF-8 字符也不会乱码。全部在浏览器本地完成，文本不会上传。",

@@ -11,6 +11,7 @@ import { getCalculator, initialCalculatorValues } from "./calculators.ts";
 import { getDeveloperEngine } from "./engines/registry.ts";
 import { devExamples, devOptions } from "./toolExamples.ts";
 import { labels as qrLabels } from "./qrLabels.ts";
+import { labels as ieLabels } from "./imageEditor/labels.ts";
 import { localizedIntro } from "./localizedIntro.ts";
 import { liveKeepsModes, liveKinds, liveStep } from "./devkit/kinds.ts";
 import { dataLiveKinds, dataLiveStep } from "./dataTools/liveSteps.ts";
@@ -132,6 +133,26 @@ const scannerPrivacy: Record<Locale, string> = {
   id: "Pemindaian berjalan lokal. Laporan Debug opsional mengunggah gambar terpilih dan diagnostik hanya dengan persetujuan dan pengiriman eksplisit.",
 };
 
+// Image editor: one step per panel, named as on screen. Replaces the generic "how" sentence.
+const ieSteps: Record<Locale, string[]> = {
+  en: ["Drop, paste or choose an image: PNG, JPEG, WebP, GIF, SVG or AVIF.", "“{crop}”: drag the box or pick a ratio or a social media size; rotate and flip.", "“{adjust}”, “{resize}” and “{background}” change colours, size, padding and rounded corners. The preview updates as you go; undo and redo are always there.", "“{export}”: choose PNG, JPEG or WebP and the quality, compare the file size with the original, then download. EXIF and GPS data are removed."],
+  zh: ["拖入、粘贴或选择一张图片：PNG、JPEG、WebP、GIF、SVG 或 AVIF。", "「{crop}」：拖动裁剪框，或选比例、社交平台尺寸；可旋转和翻转。", "「{adjust}」「{resize}」「{background}」调整颜色、尺寸、留白和圆角，预览实时更新，随时可以撤销、重做。", "「{export}」：选 PNG、JPEG 或 WebP 和质量，对比与原图的文件大小后下载。EXIF 和 GPS 信息会被去除。"],
+  es: ["Arrastra, pega o elige una imagen: PNG, JPEG, WebP, GIF, SVG o AVIF.", "«{crop}»: arrastra el recuadro o elige una proporción o un tamaño para redes sociales; gira y voltea.", "«{adjust}», «{resize}» y «{background}» cambian colores, tamaño, márgenes y esquinas redondeadas. La vista previa se actualiza al instante; siempre puedes deshacer y rehacer.", "«{export}»: elige PNG, JPEG o WebP y la calidad, compara el tamaño con el original y descarga. Se eliminan los datos EXIF y GPS."],
+  hi: ["इमेज खींचकर छोड़ें, पेस्ट करें या चुनें: PNG, JPEG, WebP, GIF, SVG या AVIF।", "“{crop}”: बॉक्स खींचें या कोई अनुपात या सोशल मीडिया साइज़ चुनें; घुमाएँ और पलटें।", "“{adjust}”, “{resize}” और “{background}” से रंग, साइज़, पैडिंग और गोल कोने बदलें। प्रीव्यू तुरंत अपडेट होता है; अनडू और रीडू हमेशा उपलब्ध हैं।", "“{export}”: PNG, JPEG या WebP और क्वालिटी चुनें, मूल फ़ाइल से साइज़ की तुलना करें और डाउनलोड करें। EXIF और GPS डेटा हटा दिया जाता है।"],
+  ar: ["اسحب صورة أو الصقها أو اخترها: PNG أو JPEG أو WebP أو GIF أو SVG أو AVIF.", "«{crop}»: اسحب الإطار أو اختر نسبة أو مقاسًا لوسائل التواصل؛ دوّر واقلب.", "«{adjust}» و«{resize}» و«{background}» لتغيير الألوان والحجم والهوامش والزوايا المستديرة. تتحدّث المعاينة فورًا، ويمكنك التراجع والإعادة دائمًا.", "«{export}»: اختر PNG أو JPEG أو WebP والجودة، وقارن حجم الملف بالأصل ثم نزّله. تُزال بيانات EXIF وGPS."],
+  ja: ["画像をドロップ、貼り付け、または選択します（PNG・JPEG・WebP・GIF・SVG・AVIF）。", "「{crop}」：枠をドラッグするか、比率や SNS 向けサイズを選びます。回転・反転もできます。", "「{adjust}」「{resize}」「{background}」で色、サイズ、余白、角丸を調整します。プレビューはすぐ更新され、いつでも元に戻す・やり直しができます。", "「{export}」：PNG・JPEG・WebP と画質を選び、元画像とファイルサイズを比べてからダウンロードします。EXIF と GPS 情報は削除されます。"],
+  id: ["Seret, tempel, atau pilih gambar: PNG, JPEG, WebP, GIF, SVG, atau AVIF.", "“{crop}”: seret kotak atau pilih rasio atau ukuran media sosial; putar dan balik.", "“{adjust}”, “{resize}”, dan “{background}” mengubah warna, ukuran, padding, dan sudut membulat. Pratinjau langsung diperbarui; urungkan dan ulangi selalu tersedia.", "“{export}”: pilih PNG, JPEG, atau WebP dan kualitasnya, bandingkan ukuran file dengan aslinya, lalu unduh. Data EXIF dan GPS dihapus."],
+};
+const iePrivacy: Record<Locale, string> = {
+  en: "No. The image is opened, edited and encoded only in this browser; nothing is uploaded. Exported files contain no EXIF metadata or GPS location.",
+  zh: "不会。图片的打开、编辑和导出都只在这个浏览器里完成，不会上传。导出的文件不含 EXIF 元数据和 GPS 定位。",
+  es: "No. La imagen se abre, edita y codifica solo en este navegador; no se sube nada. Los archivos exportados no contienen metadatos EXIF ni ubicación GPS.",
+  hi: "नहीं। इमेज केवल इसी ब्राउज़र में खुलती, एडिट और एक्सपोर्ट होती है; कुछ भी अपलोड नहीं होता। एक्सपोर्ट की गई फ़ाइल में EXIF मेटाडेटा या GPS लोकेशन नहीं होती।",
+  ar: "لا. تُفتح الصورة وتُحرَّر وتُصدَّر داخل هذا المتصفح فقط، ولا يُرفع أي شيء. لا تحتوي الملفات المصدَّرة على بيانات EXIF أو موقع GPS.",
+  ja: "いいえ。画像の読み込み・編集・書き出しはすべてこのブラウザ内で行われ、アップロードされません。書き出したファイルには EXIF メタデータや GPS 位置情報は含まれません。",
+  id: "Tidak. Gambar dibuka, diedit, dan dienkode hanya di browser ini; tidak ada yang diunggah. File hasil ekspor tidak berisi metadata EXIF atau lokasi GPS.",
+};
+
 // stepsFromHow: the steps are the existing "how" text split into sentences, so pages show them instead of that paragraph.
 // about: extra "about" copy beyond the description shown in the hero (undefined when there is none).
 // summary: the one-sentence description built from the tool's fields / modes.
@@ -160,6 +181,8 @@ export function toolContent(tool: Tool, locale: Locale): ToolContent {
   } else if (tool.kind === "qrcode") {
     const s = qrSteps[locale], l = qrLabels[locale];
     steps = [fill(s.content, { content: l.content }), fill(s.options, { options: [l.correction, l.size, l.margin, l.foreground, l.background].join(join) }), fill(s.download, { png: l.downloadPng, svg: l.downloadSvg })];
+  } else if (tool.kind === "image-editor") {
+    steps = ieSteps[locale].map(step => fill(step, ieLabels[locale].tabs));
   } else if (tool.kind.startsWith("codex-")) {
     // Custom calculators with their own UI: the existing "how" paragraph is the guidance.
     steps = [];
@@ -186,11 +209,11 @@ export function toolContent(tool: Tool, locale: Locale): ToolContent {
   const whatAnswer = about || (calculator ? summary : summary && `${description} ${summary}`);
   const faq = [
     ...(whatAnswer ? [{ q: fill(q.what, { name }), a: whatAnswer }] : []),
-    { q: q.upload, a: tool.kind === "component-scanner" ? scannerPrivacy[locale] : t.privacyBody },
+    { q: q.upload, a: tool.kind === "component-scanner" ? scannerPrivacy[locale] : tool.kind === "image-editor" ? iePrivacy[locale] : t.privacyBody },
     ...(tool.category === "finance" ? [{ q: q.advice, a: t.note }] : []),
     ...(tool.category === "ai" ? [{ q: q.prices, a: t.timeSensitive }] : []),
   ];
-  return { steps, stepsFromHow: tool.kind === "component-scanner", about, summary, example, exampleOutput, startingRows, faq, related: relatedTools(tool) };
+  return { steps, stepsFromHow: tool.kind === "component-scanner" || tool.kind === "image-editor", about, summary, example, exampleOutput, startingRows, faq, related: relatedTools(tool) };
 }
 
 // Hero paragraph under the H1: the localized intro when there is one, else the description.

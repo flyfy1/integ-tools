@@ -103,6 +103,10 @@
   "intro": "Crea códigos QR personalizables a partir de un enlace o de un texto y descárgalos como PNG o SVG. Es útil para carteles, tarjetas, menús o cualquier material impreso o digital que deba llevar a una web o mostrar un texto. Todo se genera en tu navegador.",
   "meta": "Convierte un enlace o un texto en un código QR personalizable y descárgalo en PNG o SVG. Gratis, sin registro y generado en tu navegador."
  },
+ "image-editor": {
+  "intro": "Edita imágenes directamente en el navegador: recorta a una proporción o a un tamaño para redes sociales, gira y voltea, cambia el tamaño, añade color de fondo, márgenes y esquinas redondeadas, y exporta a PNG, JPEG o WebP comparando el peso con el original. Los datos EXIF y GPS se eliminan y la imagen nunca se sube.",
+  "meta": "Editor de imágenes gratuito: recorta, gira, redimensiona, añade fondo y esquinas redondeadas, y exporta PNG, JPEG o WebP sin EXIF. Todo ocurre en tu navegador."
+ },
  "slug-generator": {
   "intro": "Convierte cualquier texto en un slug limpio para usar en una URL, por ejemplo al publicar un artículo o crear una página nueva. Con la entrada Private Browser Tools obtienes private-browser-tools. Todo se procesa en tu navegador, sin subir el texto.",
   "meta": "Genera slugs limpios para URL a partir de cualquier texto: Private Browser Tools pasa a private-browser-tools. Útil para SEO y enlaces legibles."

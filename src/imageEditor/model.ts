@@ -49,7 +49,10 @@ export const aspectPresets: AspectPreset[] = [
   { id: "original", ratio: null, label: "Original" },
   { id: "1:1", ratio: 1, label: "1:1" },
   { id: "4:5", ratio: 4 / 5, label: "4:5" },
+  { id: "5:4", ratio: 5 / 4, label: "5:4" },
+  { id: "3:4", ratio: 3 / 4, label: "3:4" },
   { id: "4:3", ratio: 4 / 3, label: "4:3" },
+  { id: "2:3", ratio: 2 / 3, label: "2:3" },
   { id: "3:2", ratio: 3 / 2, label: "3:2" },
   { id: "16:9", ratio: 16 / 9, label: "16:9" },
   { id: "9:16", ratio: 9 / 16, label: "9:16" },
@@ -151,14 +154,62 @@ export function rotateRectCCW(r: Rect, W: number, H: number): Rect {
 export function flipRectH(r: Rect, W: number): Rect { return { ...r, x: W - r.x - r.w }; }
 export function flipRectV(r: Rect, H: number): Rect { return { ...r, y: H - r.y - r.h }; }
 
-/** Turn the picture a quarter (dir 1 = clockwise); the crop box turns with it and the resize swaps sides. */
+/**
+ * Turn the picture a quarter (dir 1 = clockwise); the crop box turns with it and the resize swaps sides.
+ * A social size stays the target (the box is re-fitted to it), since the post size doesn't turn with the photo.
+ */
 export function rotateRecipe(r: Recipe, dir: 1 | -1, srcW: number, srcH: number): Recipe {
   const o = orientedSize(srcW, srcH, r.turns);
   const crop = r.crop && (dir > 0 ? rotateRectCW(r.crop, o.w, o.h) : rotateRectCCW(r.crop, o.w, o.h));
   const turns = ((r.turns + dir + 4) % 4) as Turns;
+  const social = aspectPresets.find(p => p.id === r.aspect && p.size);
+  if (social?.size) {
+    const n = orientedSize(srcW, srcH, turns);
+    return { ...r, turns, crop: fitCropToRatio(crop ?? { x: 0, y: 0, w: n.w, h: n.h }, n.w, n.h, social.ratio), resize: { ...social.size } };
+  }
   const flipAspect = (id: string) => { const m = /^(\d+):(\d+)$/.exec(id); return m ? `${m[2]}:${m[1]}` : id; };
   const aspect = flipAspect(r.aspect);
   return { ...r, turns, crop, aspect: aspectPresets.some(p => p.id === aspect) ? aspect : "free", resize: r.resize && { w: r.resize.h, h: r.resize.w } };
+}
+
+/**
+ * Set a new crop box. A resize the user chose keeps its scale (50% stays 50% of the new box) so the
+ * output never stretches; a social preset keeps its exact size.
+ */
+export function withCrop(r: Recipe, crop: Rect | null, srcW: number, srcH: number): Recipe {
+  if (!r.resize || aspectPresets.some(p => p.id === r.aspect && p.size)) return { ...r, crop };
+  const o = orientedSize(srcW, srcH, r.turns);
+  const old = r.crop ?? { x: 0, y: 0, w: o.w, h: o.h }, next = crop ?? { x: 0, y: 0, w: o.w, h: o.h };
+  const k = r.resize.w / old.w;
+  const resize = { w: clamp(round(next.w * k) || 1, 1, MAX_SIDE), h: clamp(round(next.h * k) || 1, 1, MAX_SIDE) };
+  return { ...r, crop, resize: resize.w === next.w && resize.h === next.h ? null : resize };
+}
+
+/** Choose an aspect preset: the box is re-fitted around its centre; social presets also set the exact output size. */
+export function setAspect(r: Recipe, id: string, srcW: number, srcH: number): Recipe {
+  const o = orientedSize(srcW, srcH, r.turns);
+  const preset = aspectPresets.find(p => p.id === id);
+  const wasSocial = aspectPresets.some(p => p.id === r.aspect && p.size);
+  const current = r.crop ?? { x: 0, y: 0, w: o.w, h: o.h };
+  const crop = id === "free" || (id === "original" && !r.crop) ? r.crop : fitCropToRatio(current, o.w, o.h, presetRatio(id, o.w, o.h));
+  if (preset?.size) return { ...r, aspect: id, crop, resize: { ...preset.size } };
+  return withCrop({ ...r, aspect: id, resize: wasSocial ? null : r.resize }, crop, srcW, srcH);
+}
+
+/** A new box drawn from point a to point b (image px), grown to the ratio if one is locked. */
+export function drawRect(ax: number, ay: number, bx: number, by: number, W: number, H: number, ratio: number | null, min = MIN_CROP): Rect {
+  ax = clamp(ax, 0, W); ay = clamp(ay, 0, H);
+  const sx = bx >= ax ? 1 : -1, sy = by >= ay ? 1 : -1;
+  let w = Math.abs(bx - ax), h = Math.abs(by - ay);
+  const maxW = sx > 0 ? W - ax : ax, maxH = sy > 0 ? H - ay : ay;
+  if (ratio) {
+    if (w / ratio > h) h = w / ratio; else w = h * ratio;
+    if (w > maxW) { w = maxW; h = w / ratio; }
+    if (h > maxH) { h = maxH; w = h * ratio; }
+  } else { w = Math.min(w, maxW); h = Math.min(h, maxH); }
+  w = Math.max(w, Math.min(min, W)); h = Math.max(h, Math.min(min, H));
+  const x = clamp(sx > 0 ? ax : ax - w, 0, W - w), y = clamp(sy > 0 ? ay : ay - h, 0, H - h);
+  return { x: round(x), y: round(y), w: round(w), h: round(h) };
 }
 
 /**
@@ -229,6 +280,13 @@ export function outputGeometry(srcW: number, srcH: number, r: Recipe) {
   return { oriented: o, crop, size, pad };
 }
 
+/** Export plan: the output size the recipe asks for, reduced (with outScale < 1) when it exceeds the canvas limits. */
+export function exportPlan(srcW: number, srcH: number, r: Recipe) {
+  const { pad } = outputGeometry(srcW, srcH, r);
+  const fit = fitLimits(pad.W, pad.H);
+  return { w: fit.w, h: fit.h, outScale: fit.scaled ? Math.min(fit.w / pad.W, fit.h / pad.H) : 1, reduced: fit.scaled };
+}
+
 export function hexToRgb(hex: string) {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
   if (!m) return null;
@@ -272,6 +330,15 @@ export function applyAdjustPixels(data: Uint8ClampedArray, a: Adjust) {
 
 export const formatMime: Record<Format, string> = { png: "image/png", jpeg: "image/jpeg", webp: "image/webp", avif: "image/avif" };
 export const formatExt: Record<Format, string> = { png: "png", jpeg: "jpg", webp: "webp", avif: "avif" };
+/** The format a blob really is (canvas silently falls back to PNG for types it can't write). */
+export const formatOfMime = (mime: string): Format => (Object.keys(formatMime) as Format[]).find(f => formatMime[f] === mime) ?? "png";
+/** A sensible export format for the opened file: keep JPEG/WebP/PNG; transparent images stay PNG, the rest JPEG. */
+export function defaultFormat(source: string, alpha: boolean, canWebp: boolean): Format {
+  if (source === "JPEG") return "jpeg";
+  if (source === "WebP" && canWebp) return "webp";
+  if (source === "PNG" || alpha) return "png";
+  return "jpeg";
+}
 export const lossy = (f: Format) => f !== "png";
 export const keepsAlpha = (f: Format) => f !== "jpeg";
 

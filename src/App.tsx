@@ -9,6 +9,7 @@ import { Calculator } from "./calculatorForm";
 import { getDeveloperEngine } from "./engines/registry";
 import { CodexTool } from "./codexTools";
 import { QrCodeTool } from "./qrCodeTool";
+import { ImageEditor } from "./imageEditor/ImageEditor";
 import { iconPaths, type IconName } from "./icons";
 import { ComponentScanner } from "./componentScanner";
 import { dataTool } from "./dataTools";
@@ -64,7 +65,7 @@ function ToolComments({slug,locale}:{slug:string,locale:Locale}) {
 function ToolBox({tool,locale}:{tool:Tool,locale:Locale}){
  const data=dataTool(tool.kind,locale); if(data)return data;
  const Polished=polishedTools[tool.kind]; if(Polished)return <Polished key={tool.kind} locale={locale}/>;
- if(tool.kind==="component-scanner")return <ComponentScanner locale={locale}/>; if(tool.kind==="qrcode")return <QrCodeTool locale={locale}/>; if(tool.kind.startsWith("codex-"))return <CodexTool key={tool.kind} kind={tool.kind} locale={locale}/>; if(tool.category==="finance")return <Calculator key={tool.kind} kind={tool.kind} locale={locale}/>; return <DeveloperTool key={tool.kind} kind={tool.kind} locale={locale}/> }
+ if(tool.kind==="component-scanner")return <ComponentScanner locale={locale}/>; if(tool.kind==="qrcode")return <QrCodeTool locale={locale}/>; if(tool.kind==="image-editor")return <ImageEditor locale={locale}/>; if(tool.kind.startsWith("codex-"))return <CodexTool key={tool.kind} kind={tool.kind} locale={locale}/>; if(tool.category==="finance")return <Calculator key={tool.kind} kind={tool.kind} locale={locale}/>; return <DeveloperTool key={tool.kind} kind={tool.kind} locale={locale}/> }
 function Actions({run,reset,locale}:{run:()=>void,reset:()=>void,locale:Locale}){const t=copy[locale];return <div className="actions"><button className="primary" onClick={()=>{toolUse();run()}}>{t.run}</button><button onClick={reset}>{t.reset}</button></div>}
 
 function DeveloperTool({kind,locale}:{kind:string,locale:Locale}){
