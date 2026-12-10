@@ -257,3 +257,82 @@ test("headers, status codes, MIME and User-Agent lookups", () => {
   assert.equal(web.parseUaDetails("Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)").device, "bot");
   assert.equal(web.parseUaDetails("Mozilla/5.0 (Linux; Android 13; V2148A Build/TP1A; wv) Chrome/116.0 Mobile Safari/537.36 MicroMessenger/8.0.47").browser, "WeChat");
 });
+
+import * as num from "../src/devkit/numeric.ts";
+
+test("number bases: prefixes, BigInt, grouping and two's complement", () => {
+  assert.deepEqual(num.parseInteger("0xFF", 10), { value: 255n, base: 16 });
+  assert.deepEqual(num.parseInteger("0b1010_1010", 10), { value: 170n, base: 2 });
+  assert.equal(num.parseInteger("1,000,000", 10).value, 1000000n);
+  assert.equal(num.parseInteger("18446744073709551616", 10).value, 2n ** 64n);
+  assert.equal(num.parseInteger("-ff", 16).value, -255n);
+  assert.throws(() => num.parseInteger("19", 8), /base-8 digit/);
+  assert.equal(num.groupDigits("11111111", 4), "1111 1111");
+  assert.equal(num.groupDigits("1234567", 3, ","), "1,234,567");
+  assert.deepEqual(num.twosComplement(-1n), { bits: 8, hex: "FF", binary: "11111111" });
+  assert.equal(num.twosComplement(-129n).bits, 16);
+  assert.equal(num.twosComplement(5n), null);
+});
+
+test("subnets: masks, /31 and /32, types and splitting", () => {
+  const s = num.subnet("192.168.1.10/24");
+  assert.deepEqual([s.network, s.broadcast, s.firstHost, s.lastHost, s.mask, s.wildcard, s.usable, s.type], ["192.168.1.0", "192.168.1.255", "192.168.1.1", "192.168.1.254", "255.255.255.0", "0.0.0.255", 254, "private"]);
+  assert.equal(num.subnet("10.0.0.5 255.255.255.252").prefix, 30);
+  assert.equal(num.subnet("10.0.0.5/255.255.0.0").network, "10.0.0.0");
+  const p2p = num.subnet("203.0.113.4/31");
+  assert.deepEqual([p2p.usable, p2p.firstHost, p2p.lastHost, p2p.type], [2, "203.0.113.4", "203.0.113.5", "documentation"]);
+  const host = num.subnet("8.8.8.8");
+  assert.deepEqual([host.prefix, host.usable, host.type], [32, 1, "public"]);
+  assert.equal(num.subnet("0.0.0.0/0").total, 2 ** 32);
+  assert.equal(num.subnet("100.64.1.1/10").type, "cgnat");
+  assert.throws(() => num.subnet("10.0.0.256/8"), /IPv4/);
+  assert.throws(() => num.subnet("10.0.0.1/33"), /between/);
+  assert.throws(() => num.subnet("10.0.0.1 255.0.255.0"), /contiguous/);
+  assert.equal(num.ipBinary(num.ipToInt("192.168.1.10")), "11000000.10101000.00000001.00001010");
+  const parts = num.splitSubnet(num.ipToInt("10.0.0.0"), 24, 26);
+  assert.deepEqual(parts.map(p => p.network), ["10.0.0.0/26", "10.0.0.64/26", "10.0.0.128/26", "10.0.0.192/26"]);
+  assert.equal(parts[1].range, "10.0.0.65 – 10.0.0.126");
+});
+
+test("chmod: octal and symbolic both ways, special bits", () => {
+  assert.equal(num.parseMode("755"), 0o755);
+  assert.equal(num.parseMode("rwxr-xr-x"), 0o755);
+  assert.equal(num.parseMode("-rw-r--r--"), 0o644);
+  assert.equal(num.parseMode("rwsr-xr-x"), 0o4755);
+  assert.equal(num.parseMode("rwxrwxrwT"), 0o1776);
+  assert.equal(num.modeToSymbolic(0o4755), "rwsr-xr-x");
+  assert.equal(num.modeToSymbolic(0o1777), "rwxrwxrwt");
+  assert.equal(num.modeToSymbolic(0o2640), "rw-r-S---");
+  assert.equal(num.modeToOctal(0o644), "644"); assert.equal(num.modeToOctal(0o4755), "4755");
+  assert.equal(num.modeToClauses(0o750), "u=rwx,g=rx,o=");
+  assert.throws(() => num.parseMode("999"), /octal/);
+});
+
+test("colour: parsing, WCAG contrast and passing suggestions", () => {
+  assert.deepEqual(num.parseColor("#abc"), [170, 187, 204]);
+  assert.deepEqual(num.parseColor("rgb(17 24 39)"), [17, 24, 39]);
+  assert.deepEqual(num.parseColor("rgba(255, 0, 0, .5)"), [255, 0, 0]);
+  assert.deepEqual(num.parseColor("hsl(0 100% 50%)"), [255, 0, 0]);
+  assert.deepEqual(num.parseColor("RebeccaPurple"), [102, 51, 153]);
+  assert.throws(() => num.parseColor("notacolor"), /not a colour/);
+  assert.equal(num.contrastRatio([0, 0, 0], [255, 255, 255]), 21);
+  assert.equal(num.contrastRatio([255, 255, 255], [255, 255, 255]), 1);
+  assert.equal(Math.floor(num.contrastRatio(num.parseColor("#777"), [255, 255, 255]) * 100) / 100, 4.47);
+  const fix = num.suggestColor(num.parseColor("#777777"), [255, 255, 255], 4.5);
+  assert.ok(num.contrastRatio(fix, [255, 255, 255]) >= 4.5);
+  assert.ok(num.rgbToHsl(fix)[2] < num.rgbToHsl(num.parseColor("#777777"))[2], "darkens on white");
+  const light = num.suggestColor(num.parseColor("#555"), [0, 0, 0], 7);
+  assert.ok(num.rgbToHsl(light)[2] > 33, "lightens on black");
+  assert.equal(num.rgbToHex(num.hslToRgb(...num.rgbToHsl([18, 52, 86]))), "#123456");
+});
+
+test("download time: units, efficiency and formatting", () => {
+  assert.equal(num.transferSeconds(1000, "MB", 100, "Mbps"), 80);
+  assert.equal(num.transferSeconds(1, "GiB", 1, "Gbps"), 1024 ** 3 * 8 / 1e9);
+  assert.equal(num.transferSeconds(100, "MB", 10, "MB/s", 0.5), 20);
+  assert.throws(() => num.transferSeconds(1, "MB", 0, "Mbps"), /speed/);
+  assert.equal(num.humanDuration(80), "1 min 20 s");
+  assert.equal(num.humanDuration(3600 * 26 + 5), "1 d 2 h");
+  assert.equal(num.humanDuration(0.25), "250 ms");
+  assert.equal(num.humanDuration(90, true), "1 分 30 秒");
+});
