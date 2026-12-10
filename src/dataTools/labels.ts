@@ -18,6 +18,17 @@ const en = {
     "bad-number": "Invalid number (no leading zeros, NaN or Infinity).", extra: "Extra content after the end of the JSON value.", "too-deep": "The JSON is nested too deeply.",
   } as Record<string, string>,
   valueWord: "a value",
+  // text diff
+  original: "Original text", changed: "Changed text", split: "Side by side", unified: "Unified", ignoreWs: "Ignore whitespace", ignoreCase: "Ignore case",
+  onlyChanges: "Hide unchanged lines", swap: "⇄ Swap", identical: "No differences — the two texts match.", added: "{n} added", removed: "{n} removed",
+  unfold: "Show {n} unchanged lines", approx: "The texts differ too much for a minimal diff; part of it is shown as a block replacement.", moreRows: "Showing the first {n} rows.",
+  // regex
+  pattern: "Pattern", flags: "Flags", testText: "Test string", replaceWith: "Replace with", replaceResult: "Replacement result", matchCount: "{n} matches", noMatch: "No match",
+  timeout: "Stopped after 1 second: the pattern may backtrack catastrophically.", match: "Match", group: "Group", index: "Index", showAll: "Show all",
+  flagNames: { g: "global — find all matches", i: "ignore case", m: "multiline — ^ and $ match at line breaks", s: "dotAll — . matches newlines", u: "unicode", y: "sticky" } as Record<string, string>,
+  copyLiteral: "Copy as /regex/", emptyMatch: "(empty)",
+  // markdown
+  preview: "Preview", html: "HTML", edit: "Edit", downloadHtml: "↓ .html", downloadMd: "↓ .md", draftSaved: "Draft is kept in this browser only.",
 };
 type Labels = typeof en;
 
@@ -37,6 +48,14 @@ const zh: Labels = {
     "bad-number": "数字格式无效（不能有前导零、NaN 或 Infinity）。", extra: "JSON 结束后还有多余内容。", "too-deep": "JSON 嵌套层级过深。",
   },
   valueWord: "一个值",
+  original: "原文本", changed: "修改后", split: "并排", unified: "合并", ignoreWs: "忽略空白", ignoreCase: "忽略大小写",
+  onlyChanges: "隐藏未改动的行", swap: "⇄ 交换", identical: "没有差异：两段文本相同。", added: "新增 {n} 行", removed: "删除 {n} 行",
+  unfold: "展开 {n} 行未改动内容", approx: "两段文本差异过大，部分内容按整块替换显示。", moreRows: "只显示前 {n} 行。",
+  pattern: "正则表达式", flags: "修饰符", testText: "测试文本", replaceWith: "替换为", replaceResult: "替换结果", matchCount: "{n} 处匹配", noMatch: "没有匹配",
+  timeout: "运行超过 1 秒已停止：这个表达式可能发生灾难性回溯。", match: "匹配", group: "分组", index: "位置", showAll: "显示全部",
+  flagNames: { g: "全局：找出所有匹配", i: "忽略大小写", m: "多行：^ 和 $ 匹配每一行", s: "dotAll：. 也匹配换行", u: "Unicode 模式", y: "粘连匹配" },
+  copyLiteral: "复制为 /正则/", emptyMatch: "（空）",
+  preview: "预览", html: "HTML", edit: "编辑", downloadHtml: "↓ .html", downloadMd: "↓ .md", draftSaved: "草稿只保存在这个浏览器里。",
 };
 
 export type DataLabels = Labels;

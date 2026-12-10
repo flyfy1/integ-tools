@@ -15,7 +15,7 @@ export const developerEngines: Record<string, EngineDefinition> = {
   binarytext: { example: "Hello, 世界", options: ["encode", "decode"], run: ({ input, option }) => option === "decode" ? binaryToText(input) : textToBinary(input) },
   base32: { example: "Hello, 世界", options: ["encode", "decode"], run: ({ input, option }) => option === "decode" ? base32Decode(input) : base32Encode(input) },
   lorem: { example: "3", secondaryExample: "48", secondaryLabel: "Words per paragraph", run: ({ input, secondary }) => loremIpsum(Number(input || 3), Number(secondary || 48)) },
-  markdown: { example: "# Private tools\n\nUse **Markdown** with a [safe link](https://tools.integ.life).", run: ({ input }) => markdownToHtml(input) },
+  markdown: { example: "# Release notes\n\nShip **private** tools with a [safe link](https://tools.integ.life).\n\n- [x] Live preview\n- [ ] Tables and `code`\n\n| Tool | Status |\n|------|:------:|\n| Diff | Ready |\n\n> Everything runs in your browser.", run: ({ input }) => markdownToHtml(input) },
   useragent: { example: typeof navigator === "undefined" ? "Mozilla/5.0 Chrome/120.0 Safari/537.36" : navigator.userAgent, run: ({ input }) => json(parseUserAgent(input)) },
   httpstatus: { example: "429", run: ({ input }) => json(lookupHttpStatus(Number(input))) },
   mime: { example: "report.json", run: ({ input }) => lookupMimeType(input) },

@@ -169,14 +169,85 @@ export function loremIpsum(paragraphs = 1, wordsPerParagraph = 48): string {
   return Array.from({ length: paragraphs }, (_, p) => Array.from({ length: wordsPerParagraph }, (_, i) => words[(p * wordsPerParagraph + i) % words.length]).join(" ").replace(/^./, x => x.toUpperCase()) + ".").join("\n\n");
 }
 
-/** Converts a safe Markdown subset (headings, emphasis, links, lists, code) to escaped HTML. */
+/**
+ * Converts common Markdown (GitHub-flavoured subset: headings, emphasis, strikethrough,
+ * links, https images, inline and fenced code, ordered/unordered/task lists, quotes,
+ * tables, rules) to HTML. All text is escaped; only http(s)/mailto/# links are kept.
+ */
 export function markdownToHtml(markdown: string): string {
   ensureText(markdown, "Markdown");
-  const inline = (line: string) => escapeForHtml(line).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\*([^*]+)\*/g, "<em>$1</em>").replace(/\[([^\]]+)]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" rel="noopener noreferrer">$1</a>');
-  const lines = markdown.replace(/\r\n?/g, "\n").split("\n"); const out: string[] = []; let list: string[] = [];
-  const flush = () => { if (list.length) { out.push("<ul>" + list.map(x => `<li>${inline(x)}</li>`).join("") + "</ul>"); list = []; } };
-  for (const line of lines) { const item = line.match(/^\s*[-*+]\s+(.+)$/); if (item) { list.push(item[1]); continue; } flush(); const heading = line.match(/^(#{1,6})\s+(.+)$/); if (heading) out.push(`<h${heading[1].length}>${inline(heading[2])}</h${heading[1].length}>`); else if (line.trim()) out.push(`<p>${inline(line)}</p>`); }
-  flush(); return out.join("\n");
+  const inline = (text: string) => {
+    const codes: string[] = [];
+    const protectedText = text.replace(/`([^`]+)`/g, (_, code: string) => `\u0000${codes.push(escapeForHtml(code)) - 1}\u0000`);
+    return escapeForHtml(protectedText)
+      .replace(/!\[([^\]]*)]\((https:\/\/[^\s)]+)\)/g, '<img src="$2" alt="$1" loading="lazy">')
+      .replace(/\[([^\]]+)]\(((?:https?:\/\/|mailto:|#)[^\s)]+)\)/g, '<a href="$2" rel="noopener noreferrer">$1</a>')
+      .replace(/\*\*([^*]+)\*\*|__([^_]+)__/g, (_, a?: string, b?: string) => `<strong>${a ?? b}</strong>`)
+      .replace(/(^|[^*\w])\*([^*\s](?:[^*]*[^*\s])?)\*(?!\*)/g, "$1<em>$2</em>")
+      .replace(/(^|[^\w])_([^_\s](?:[^_]*[^_\s])?)_(?!\w)/g, "$1<em>$2</em>")
+      .replace(/~~([^~]+)~~/g, "<del>$1</del>")
+      .replace(/ {2,}\n|\\\n/g, "<br>\n")
+      .replace(/\u0000(\d+)\u0000/g, (_, i: string) => `<code>${codes[Number(i)]}</code>`);
+  };
+  const lines = markdown.replace(/\r\n?/g, "\n").split("\n");
+  const out: string[] = [];
+  const fence = /^\s{0,3}(`{3,}|~{3,})\s*([\w+#.-]*)/;
+  const heading = /^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/;
+  const rule = /^\s{0,3}([-*_])(?:\s*\1){2,}\s*$/;
+  const quote = /^\s{0,3}>\s?/;
+  const bullet = /^\s*[-*+]\s+(.*)$/;
+  const ordered = /^\s*(\d{1,9})[.)]\s+(.*)$/;
+  const tableSep = /^\s*\|?\s*:?-{1,}:?\s*(?:\|\s*:?-{1,}:?\s*)*\|?\s*$/;
+  const cells = (row: string) => row.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map(c => c.trim().replace(/\\\|/g, "|"));
+  const startsBlock = (line: string, next?: string) => fence.test(line) || heading.test(line) || rule.test(line) || quote.test(line) || bullet.test(line) || ordered.test(line) || (line.includes("|") && next !== undefined && tableSep.test(next) && next.includes("-"));
+  for (let i = 0; i < lines.length;) {
+    const line = lines[i];
+    if (!line.trim()) { i++; continue; }
+    const f = line.match(fence);
+    if (f) {
+      const body: string[] = []; i++;
+      while (i < lines.length && !lines[i].trim().startsWith(f[1])) body.push(lines[i++]);
+      i++;
+      out.push(`<pre><code${f[2] ? ` class="language-${escapeForHtml(f[2])}"` : ""}>${escapeForHtml(body.join("\n"))}</code></pre>`);
+      continue;
+    }
+    const h = line.match(heading);
+    if (h) { out.push(`<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`); i++; continue; }
+    if (rule.test(line)) { out.push("<hr>"); i++; continue; }
+    if (quote.test(line)) {
+      const body: string[] = [];
+      while (i < lines.length && lines[i].trim() && quote.test(lines[i])) body.push(lines[i++].replace(quote, ""));
+      out.push(`<blockquote>\n${markdownToHtml(body.join("\n"))}\n</blockquote>`);
+      continue;
+    }
+    if (line.includes("|") && i + 1 < lines.length && tableSep.test(lines[i + 1]) && lines[i + 1].includes("-")) {
+      const head = cells(line), align = cells(lines[i + 1]).map(c => c.startsWith(":") && c.endsWith(":") ? "center" : c.endsWith(":") ? "right" : c.startsWith(":") ? "left" : "");
+      const attr = (k: number) => align[k] ? ` style="text-align:${align[k]}"` : "";
+      i += 2;
+      const body: string[][] = [];
+      while (i < lines.length && lines[i].trim() && lines[i].includes("|")) body.push(cells(lines[i++]));
+      out.push(`<table>\n<thead><tr>${head.map((c, k) => `<th${attr(k)}>${inline(c)}</th>`).join("")}</tr></thead>\n<tbody>${body.map(r => `<tr>${head.map((_, k) => `<td${attr(k)}>${inline(r[k] ?? "")}</td>`).join("")}</tr>`).join("\n")}</tbody>\n</table>`);
+      continue;
+    }
+    const isBullet = bullet.test(line), firstNumber = line.match(ordered);
+    if (isBullet || firstNumber) {
+      const items: string[] = [];
+      const pattern = isBullet ? bullet : ordered;
+      while (i < lines.length && pattern.test(lines[i])) {
+        let text = isBullet ? lines[i].match(bullet)![1] : lines[i].match(ordered)![2]; i++;
+        while (i < lines.length && lines[i].trim() && /^\s{2,}\S/.test(lines[i]) && !bullet.test(lines[i]) && !ordered.test(lines[i])) text += "\n" + lines[i++].trim();
+        const task = text.match(/^\[([ xX])]\s+(.*)$/s);
+        items.push(task ? `<li class="task"><input type="checkbox" disabled${task[1] === " " ? "" : " checked"}> ${inline(task[2])}</li>` : `<li>${inline(text)}</li>`);
+      }
+      const start = firstNumber && firstNumber[1] !== "1" ? ` start="${Number(firstNumber[1])}"` : "";
+      out.push(isBullet ? `<ul>\n${items.join("\n")}\n</ul>` : `<ol${start}>\n${items.join("\n")}\n</ol>`);
+      continue;
+    }
+    const para: string[] = [line]; i++;
+    while (i < lines.length && lines[i].trim() && !startsBlock(lines[i], lines[i + 1])) para.push(lines[i++]);
+    out.push(`<p>${inline(para.join("\n"))}</p>`);
+  }
+  return out.join("\n");
 }
 function escapeForHtml(value: string) { return value.replace(/[&<>\"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;", "'":"&#39;" }[char] || char)); }
 

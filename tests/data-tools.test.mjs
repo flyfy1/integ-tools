@@ -82,3 +82,63 @@ test("a 5 MB document parses, expands and searches quickly", () => {
   assert.equal(searchDoc(doc, "user 59999").matches.length, 1);
   assert.ok(performance.now() - started < 3000, `took ${performance.now() - started} ms`);
 });
+
+import { diffText, diffKeys, foldRows, unifiedDiff, wordSegments } from "../src/dataTools/diffModel.ts";
+import { runRegex, highlightPieces, regexLiteral } from "../src/dataTools/regexModel.ts";
+import { markdownToHtml } from "../src/engines/developer.ts";
+
+test("line diff is a minimal edit script that reconstructs both sides", () => {
+  for (let round = 0; round < 300; round++) {
+    const make = () => Array.from({ length: Math.floor(Math.random() * 25) }, () => "abcd"[Math.floor(Math.random() * 4)]);
+    const a = make(), b = make(), { ops } = diffKeys(a, b);
+    assert.equal(ops.filter(o => o.t !== "+").map(o => a[o.a]).join(""), a.join(""));
+    assert.equal(ops.filter(o => o.t !== "-").map(o => b[o.b]).join(""), b.join(""));
+    for (const o of ops) if (o.t === "=") assert.equal(a[o.a], b[o.b]);
+  }
+  // Duplicates and reordering are real changes (a set difference would miss them).
+  const moved = diffText("a\nb\na", "a\na\nb");
+  assert.equal(moved.added + moved.removed, 2);
+  assert.equal(diffText("x\nx", "x").removed, 1);
+});
+
+test("diff options, word segments, folding and unified patch", () => {
+  assert.equal(diffText("a  b\nX", "a b\nx", { ignoreWhitespace: true, ignoreCase: true }).identical, true);
+  assert.equal(diffText("a  b", "a b").identical, false);
+  assert.deepEqual(wordSegments("version: 1.4.0", "version: 1.4.1")[1].filter(s => s.changed).map(s => s.text), ["1"]);
+  assert.deepEqual(wordSegments("我喜欢苹果", "我喜欢香蕉")[0], [{ text: "我喜欢", changed: false }, { text: "苹果", changed: true }]);
+  const a = Array.from({ length: 40 }, (_, i) => `line ${i}`), b = [...a]; b[20] = "changed";
+  const result = diffText(a.join("\n"), b.join("\n"));
+  const folded = foldRows(result.rows);
+  assert.deepEqual(folded.filter(r => r.kind === "fold").map(r => r.count), [17, 16]);
+  assert.equal(unifiedDiff(result), ["--- a", "+++ b", "@@ -18,7 +18,7 @@", " line 17", " line 18", " line 19", "-line 20", "+changed", " line 21", " line 22", " line 23"].join("\n"));
+  assert.match(unifiedDiff(diffText("", "new")), /@@ -0,0 \+1,1 @@\n\+new/);
+});
+
+test("regex runner reports matches, groups, replacements and errors", () => {
+  const run = runRegex({ pattern: "(?<y>\\d{4})-(\\d{2})", flags: "g", text: "2026-12 and 2027-01", replace: "$2/$<y>" });
+  assert.equal(run.ok, true);
+  assert.deepEqual(run.matches.map(m => [m.index, m.text, m.groups, m.named]), [[0, "2026-12", ["2026", "12"], { y: "2026" }], [12, "2027-01", ["2027", "01"], { y: "2027" }]]);
+  assert.equal(run.replaced, "12/2026 and 01/2027");
+  assert.equal(runRegex({ pattern: "x*", flags: "g", text: "ab", replace: null }).matches.length, 3);
+  assert.equal(runRegex({ pattern: "", flags: "gu", text: "😀a", replace: null }).matches.length, 3);
+  assert.equal(runRegex({ pattern: "a", flags: "", text: "aaa", replace: null }).matches.length, 1);
+  assert.equal(runRegex({ pattern: "(", flags: "g", text: "", replace: null }).ok, false);
+  assert.deepEqual(highlightPieces("a1b22", runRegex({ pattern: "\\d+", flags: "g", text: "a1b22", replace: null }).matches), [{ text: "a", match: -1 }, { text: "1", match: 0 }, { text: "b", match: -1 }, { text: "22", match: 1 }]);
+  assert.equal(regexLiteral("a/b\\/c", "gi"), "/a\\/b\\/c/gi");
+  // The worker receives the stringified function; it must not depend on module scope.
+  assert.equal(new Function(`return ${runRegex.toString()}`)()({ pattern: "b", flags: "g", text: "abc", replace: null }).matches[0].index, 1);
+});
+
+test("markdown renders GitHub-style blocks and stays escaped", () => {
+  const html = markdownToHtml("# T\n\n- [x] done\n- [ ] todo\n\n3. c\n4. d\n\n> q\n\n| A | B |\n|:--|--:|\n| 1 | 2 |\n\n```js\nconst a = \"<x>\";\n```\n---\n<script>x</script> [bad](javascript:alert(1)) ~~old~~ snake_case_name");
+  assert.match(html, /<h1>T<\/h1>/);
+  assert.match(html, /<li class="task"><input type="checkbox" disabled checked> done<\/li>/);
+  assert.match(html, /<ol start="3">/);
+  assert.match(html, /<blockquote>\n<p>q<\/p>\n<\/blockquote>/);
+  assert.match(html, /<th style="text-align:left">A<\/th><th style="text-align:right">B<\/th>/);
+  assert.match(html, /<pre><code class="language-js">const a = &quot;&lt;x&gt;&quot;;<\/code><\/pre>/);
+  assert.match(html, /<hr>/);
+  assert.match(html, /&lt;script&gt;/);
+  assert.doesNotMatch(html, /href="javascript/);
+  assert.match(html, /<del>old<\/del> snake_case_name/);
+});
