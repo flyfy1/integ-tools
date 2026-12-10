@@ -54,7 +54,7 @@ export const tools: Tool[] = [
   dev("pii-redactor", "PII & Secret Redactor", "Mask emails, phone numbers, IP addresses, API keys and JWTs before sharing text.", "redactor", ["privacy", "remove sensitive data", "prompt security"]),
   ai("codex-plan-cost", "Codex Plan Cost Comparator", "Compare Codex-enabled ChatGPT plans across countries, currencies, taxes and team sizes.", "codex-plan-cost", ["codex pricing", "chatgpt plan", "regional price", "subscription"]),
   ai("codex-reset-timer", "Codex Usage Reset Timer", "Save the reset time shown by Codex and track the countdown locally.", "codex-reset", ["codex limit", "5 hour limit", "weekly reset", "usage tracker"]),
-  ai("codex-credit-estimator", "Codex Credit Estimator", "Estimate Codex credits from input, cached input and output tokens using the current rate card.", "codex-credits", ["codex credits", "token cost", "usage estimate", "gpt-5.5"]),
+  ai("codex-credit-estimator", "Codex Credit Estimator", "Estimate Codex credits from input, cached input and output tokens using the current rate card.", "codex-credits", ["codex credits", "token cost", "usage estimate", "gpt-6.2"]),
   fin("mortgage-payment", "Mortgage Payment & Amortization", "Calculate fixed-rate monthly payments, total interest and amortization.", "mortgage", ["loan", "amortization"]),
   fin("mortgage-leverage", "Mortgage Leverage & Downside", "Model property equity, leverage and price-drop downside scenarios.", "leverage", ["property", "loan"]),
   fin("mortgage-prepayment", "Mortgage Prepayment Calculator", "Estimate the interest and time saved by paying extra.", "prepayment", ["loan", "interest"]),
