@@ -85,8 +85,10 @@ export function TextDiff({ locale, exampleA, exampleB }: { locale: Locale; examp
     </div>
     {!result.identical && <div className={`dt-out dt-diff-out is-${view}`} dir="ltr" data-output>{shown}{count > MAX_ROWS && <p className="dt-hint">{fmt(L.moreRows, { n: MAX_ROWS })}</p>}</div>}
     {result.identical && <div hidden data-output>{L.identical}</div>}
-    <div className="actions"><button className="primary" onClick={run}>{t.run}</button><button onClick={() => { setA(exampleA); setB(exampleB); setOpen(new Set()); }}>{t.reset}</button>
-      <DownloadButton locale={locale} getText={patch} filename="changes.diff" mime="text/x-diff" disabled={result.identical} /></div>
-    <CopyButton locale={locale} label={t.copy} getText={patch} disabled={result.identical} />
+    <div className="dt-actions-row">
+      <CopyButton locale={locale} label={t.copy} getText={patch} disabled={result.identical} />
+      <div className="actions"><DownloadButton locale={locale} getText={patch} filename="changes.diff" mime="text/x-diff" disabled={result.identical} />
+        <button type="button" onClick={() => { setA(exampleA); setB(exampleB); setOpen(new Set()); }}>{t.reset}</button></div>
+    </div>
   </section>;
 }

@@ -23,7 +23,7 @@ export function Shell({ locale, className, run, toolbar, children, actions }: { 
     <div className="work-head"><b>{t.local}</b><span>● {t.noUpload}</span></div>
     {toolbar && <div className="dt-toolbar">{toolbar}</div>}
     {children}
-    {actions}
+    <div className="dt-actions-row">{actions}</div>
   </section>;
 }
 
@@ -43,9 +43,10 @@ function OutputPane({ locale, title, error, text, area, value, wrapOff }: { loca
   </div>;
 }
 
-export const Actions = ({ locale, run, reset, extra }: { locale: Locale; run: () => void; reset: () => void; extra?: ReactNode }) => {
+/** Results update live (no Run button, like the devkit tools); Reset restores the example. `run` stays for Ctrl/⌘+Enter. */
+export const Actions = ({ locale, reset, extra }: { locale: Locale; run?: () => void; reset: () => void; extra?: ReactNode }) => {
   const t = copy[locale];
-  return <div className="actions"><button className="primary" onClick={run}>{t.run}</button><button onClick={reset}>{t.reset}</button>{extra}</div>;
+  return <div className="actions">{extra}<button type="button" onClick={reset}>{t.reset}</button></div>;
 };
 
 /* ---------- JSON → CSV ---------- */

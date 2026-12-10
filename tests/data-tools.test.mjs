@@ -188,6 +188,20 @@ test("JSONPath supports descendants, filters, slices, unions and returns normali
   assert.throws(() => queryJsonPath(store, "store.book"), /must start with \$/);
 });
 
+test("live data tools: registry matches dataLiveKinds and How-to steps say live, not Run", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { dataLiveKinds } = await import("../src/dataTools/liveSteps.ts");
+  const { toolContent } = await import("../src/toolContent.ts");
+  const { tools } = await import("../src/tools.ts");
+  const source = readFileSync(new URL("../src/dataTools/index.tsx", import.meta.url), "utf8");
+  const registered = [...source.matchAll(/^\s+"?([a-z-]+)"?: locale => </gm)].map(m => m[1]);
+  assert.deepEqual(registered.sort(), [...dataLiveKinds].sort());
+  for (const locale of ["en", "zh", "es", "hi", "ar", "ja", "id"]) for (const tool of tools.filter(t => dataLiveKinds.has(t.kind))) {
+    const steps = toolContent(tool, locale).steps.join(" ");
+    assert.doesNotMatch(steps, /Run|运行|Ejecutar/, `${locale}/${tool.slug}`);
+  }
+});
+
 test("text tools: lines, case, stats, slug, lorem", () => {
   const r = T.processLines("pear\napple\n\nbanana\napple", { sort: "asc", dedupe: true, trim: true, removeEmpty: true });
   assert.deepEqual(r.lines, ["apple", "banana", "pear"]);

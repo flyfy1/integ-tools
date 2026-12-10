@@ -88,8 +88,10 @@ export function RegexTester({ locale, examplePattern, exampleText }: { locale: L
       <label className="dt-field">{L.replaceWith}<input value={replace} dir="ltr" placeholder="$<year>/$<month>/$<day>  ·  $1" spellCheck={false} onChange={e => setReplace(e.target.value)} /></label>
       {ok?.replaced != null && <label>{L.replaceResult}<textarea readOnly value={ok.replaced} dir="auto" /></label>}
     </div>
-    <div className="actions"><button className="primary" onClick={run}>{t.run}</button><button onClick={() => { setPattern(examplePattern); setFlags("g"); setText(exampleText); setReplace(""); }}>{t.reset}</button>
-      <CopyButton locale={locale} className="dt-btn" label={L.copyLiteral} getText={() => regexLiteral(pattern, flags)} /></div>
-    <CopyButton locale={locale} label={t.copy} getText={() => ok?.replaced ?? matches.map(m => m.text).join("\n")} disabled={!matches.length} />
+    <div className="dt-actions-row">
+      <CopyButton locale={locale} label={t.copy} getText={() => ok?.replaced ?? matches.map(m => m.text).join("\n")} disabled={!matches.length} />
+      <div className="actions"><CopyButton locale={locale} className="dt-btn" label={L.copyLiteral} getText={() => regexLiteral(pattern, flags)} />
+        <button type="button" onClick={() => { setPattern(examplePattern); setFlags("g"); setText(exampleText); setReplace(""); }}>{t.reset}</button></div>
+    </div>
   </section>;
 }

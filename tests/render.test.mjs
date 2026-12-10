@@ -97,6 +97,13 @@ test('all localized routes mount with the already-loaded comments SDK', async ()
             }
             const output = outputText();
             if (!output || /Error:|NaN|undefined/.test(output)) failures.push(`${tool.slug}: ${output}`);
+          } else if (document.querySelector('.workbench.dt')) {
+            // Data & text tools update live: the example's output is already on screen.
+            for (let attempt = 0; !outputText() && attempt < 40; attempt++) {
+              await act(async () => { await new Promise(resolve => setTimeout(resolve, 25)); });
+            }
+            const output = outputText();
+            if (!output || /Error:|NaN|undefined/.test(output)) failures.push(`${tool.slug}: ${output}`);
           } else {
             assert.ok(document.querySelector('.result strong'));
             assert.doesNotMatch(document.querySelector('.result').textContent, /NaN|undefined/);
@@ -105,7 +112,9 @@ test('all localized routes mount with the already-loaded comments SDK', async ()
       }
     }
     await navigate('/en/pii-redactor/');
-    await act(async () => document.querySelector('.actions .primary').click());
+    for (let attempt = 0; !outputText() && attempt < 40; attempt++) {
+      await act(async () => { await new Promise(resolve => setTimeout(resolve, 25)); });
+    }
     const output = outputText();
     assert.ok(output.length > 0);
     assert.doesNotMatch(output, /ada@example\.com|192\.168\.1\.10|Error:/);

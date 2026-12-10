@@ -170,6 +170,10 @@
 .dt-jsonpath .dt-table-wrap { margin-top: 8px; max-height: 300px; }
 
 .dt .actions { flex-wrap: wrap; }
+/* Live tools (no Run button, like the devkit group): Copy first, then Download/extras, Reset last. */
+.dt-actions-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+.dt-actions-row > .actions { margin-top: 0; display: contents; }
+.dt-actions-row .copy { float: none; margin: 0; order: -1; }
 
 /* Text tools */
 .dt-summary { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 12px; font-size: 14px; color: var(--il-muted); }

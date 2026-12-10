@@ -45,7 +45,9 @@ export function MarkdownPreview({ locale, example }: { locale: Locale; example: 
           : <div className="dt-out dt-md-preview" data-output dangerouslySetInnerHTML={{ __html: html }} />}
       </div>
     </div>
-    <div className="actions"><button className="primary" onClick={run}>{t.run}</button><button onClick={() => setText(example)}>{t.reset}</button></div>
-    <CopyButton locale={locale} label={`${t.copy} HTML`} getText={() => html} disabled={!html} />
+    <div className="dt-actions-row">
+      <CopyButton locale={locale} label={`${t.copy} HTML`} getText={() => html} disabled={!html} />
+      <div className="actions"><button type="button" onClick={() => setText(example)}>{t.reset}</button></div>
+    </div>
   </section>;
 }

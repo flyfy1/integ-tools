@@ -2,7 +2,7 @@
 // phones). Live validation with the exact error location, file open/drop, download,
 // JSONPath copy and search. Numbers and strings are kept verbatim from the source.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { copy, optionLabel, type Locale } from "../i18n";
+import { copy, type Locale } from "../i18n";
 import { toolUse } from "../analytics";
 import { describeSize, formatJsonDoc, jsonPath, lineColumn, openToDepth, parseJsonDoc, searchDoc, setOpenAll, JsonSyntaxError, type JsonDoc, type JsonNode } from "./jsonModel";
 import { JsonTree } from "./JsonTree";
@@ -26,7 +26,6 @@ export function JsonFormatter({ locale, example }: { locale: Locale; example: st
   const t = copy[locale], L = dataLabels(locale);
   const [text, setText] = useState(example);
   const [parsed, setParsed] = useState<Parsed>(() => parse(example));
-  const [mode, setMode] = useState<"format" | "minify">("format");
   const [indent, setIndent] = useState("2");
   const [view, setView] = useState<"text" | "tree">("text");
   const [query, setQuery] = useState("");
@@ -48,13 +47,16 @@ export function JsonFormatter({ locale, example }: { locale: Locale; example: st
 
   const filter = useMemo(() => doc && query.trim() ? searchDoc(doc, query.trim()) : null, [doc, query]);
 
-  const run = () => {
+  // The tree and status follow the text live; these buttons rewrite the text itself.
+  const reformat = (how: "format" | "minify") => {
     toolUse();
     const p = text === parsed.source ? parsed : parse(text, doc);
     if (!p.doc) { setParsed(p); return; }
-    const out = formatJsonDoc(p.doc, mode === "minify" ? 0 : indent === "tab" ? "\t" : Number(indent));
-    setText(out); setParsed(parse(out, p.doc)); setView("tree");
+    const out = formatJsonDoc(p.doc, how === "minify" ? 0 : indent === "tab" ? "\t" : Number(indent));
+    setText(out); setParsed(parse(out, p.doc));
   };
+  // Ctrl/⌘+Enter (and the button shown for very large input) parses now.
+  const parseNow = () => { toolUse(); if (text !== parsed.source) { setParsed(parse(text, doc)); setView("tree"); } };
   const loadText = (value: string) => { setText(value); setQuery(""); if (value.length > LIVE_LIMIT) setParsed(parse(value)); };
   const pick = async (node: JsonNode) => { const path = jsonPath(node); setFlash(await copyText(path) ? fmt(L.pathCopied, { path }) : L.copyFailed); };
   const toggle = (node: JsonNode, open = !node.open) => { node.open = open; setVersion(v => v + 1); };
@@ -64,15 +66,14 @@ export function JsonFormatter({ locale, example }: { locale: Locale; example: st
   const status = error ? <span className="dt-status is-bad">✕ {L.invalid} · {fmt(L.errLine, { line: error.line, column: error.column })}</span>
     : doc ? <span className="dt-status is-ok">✓ {L.valid} · {describeSize(bytes)} · {fmt(L.nodes, { n: doc.nodes.length.toLocaleString() })} · {fmt(L.depth, { n: doc.maxDepth + 1 })}</span> : null;
 
-  return <section className="workbench dt dt-json" onKeyDown={runShortcut(run)}>
+  return <section className="workbench dt dt-json" onKeyDown={runShortcut(parseNow)}>
     <div className="work-head"><b>{t.local}</b><span>● {t.noUpload}</span></div>
     <div className="dt-toolbar">
-      <select aria-label={optionLabel[locale]} value={mode} onChange={e => setMode(e.target.value as "format" | "minify")}>
-        <option value="format">{L.format}</option><option value="minify">{L.minify}</option>
-      </select>
-      {mode === "format" && <select aria-label={L.indent} value={indent} onChange={e => setIndent(e.target.value)}>
+      <button type="button" className="dt-btn" disabled={!doc && !large} onClick={() => reformat("format")}>{L.format}</button>
+      <select aria-label={L.indent} value={indent} onChange={e => setIndent(e.target.value)}>
         <option value="2">{L.spaces2}</option><option value="4">{L.spaces4}</option><option value="tab">{L.tab}</option>
-      </select>}
+      </select>
+      <button type="button" className="dt-btn" disabled={!doc && !large} onClick={() => reformat("minify")}>{L.minify}</button>
       <OpenFileButton locale={locale} accept=".json,application/json,.txt,.geojson,.map" onText={loadText} />
       <DownloadButton locale={locale} getText={() => text} filename="data.json" mime="application/json" disabled={!text} />
       {status}
@@ -95,7 +96,7 @@ export function JsonFormatter({ locale, example }: { locale: Locale; example: st
         </div>
         {filter && <p className="dt-hint">{filter.matches.length ? fmt(filter.truncated ? L.truncatedMatches : L.matches, { n: filter.matches.length.toLocaleString() }) : L.noMatches}</p>}
         <div className="dt-tree-wrap" data-output>
-          {large && text !== parsed.source ? <p className="dt-hint">{L.large}</p> : null}
+          {large && text !== parsed.source ? <p className="dt-hint dt-large">{L.large} <button type="button" className="dt-btn" onClick={parseNow}>{L.parseNow}</button></p> : null}
           {error ? <ErrorPanel error={error} text={parsed.source} locale={locale} onJump={() => { setView("text"); revealInTextarea(area.current, error.offset); }} />
             : doc ? <JsonTree doc={doc} version={version} filter={filter} query={query.trim()} locale={locale} active={active} setActive={setActive} onToggle={toggle} onPick={pick} />
             : <p className="dt-hint">{L.emptyTree}</p>}
@@ -105,8 +106,10 @@ export function JsonFormatter({ locale, example }: { locale: Locale; example: st
         </div>
       </div>
     </div>
-    <div className="actions"><button className="primary" onClick={run} title={L.shortcut}>{t.run}</button><button onClick={() => { loadText(example); setParsed(parse(example)); }}>{t.reset}</button></div>
-    <CopyButton locale={locale} label={t.copy} getText={() => text} disabled={!text} />
+    <div className="dt-actions-row">
+      <CopyButton locale={locale} label={t.copy} getText={() => text} disabled={!text} />
+      <div className="actions"><button type="button" onClick={() => { loadText(example); setParsed(parse(example)); }}>{t.reset}</button></div>
+    </div>
   </section>;
 }
 
