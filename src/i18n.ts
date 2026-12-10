@@ -50,7 +50,7 @@ export const optionLabel: Record<Locale, string> = { en: "Mode", zh: "模式", e
 export const sisterTitle: Record<Locale, string> = { en: "More from Integ Life", zh: "Integ Life 的其他作品", es: "Más de Integ Life", hi: "Integ Life से और", ar: "المزيد من Integ Life", ja: "Integ Life のほかの作品", id: "Lainnya dari Integ Life" };
 export const sisters: { url: string; en: string; zh: string }[] = [
   { url: "https://lab.integ.life/?from=tools", en: "Lab: new experiments", zh: "实验室：新玩意儿" },
-  { url: "https://visual.integ.life/", en: "Visual essays", zh: "知识图解" },
+  { url: "https://knowledge.integ.life/", en: "Visual essays", zh: "知识图解" },
   { url: "https://elements.integ.life/", en: "Say the Elements", zh: "元素怎么读" },
   { url: "https://games.integ.life/", en: "Games", zh: "小游戏" },
 ];
