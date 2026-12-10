@@ -121,7 +121,7 @@ test('all localized routes mount with the already-loaded comments SDK', async ()
     assert.equal(localStorage.getItem('integ-ui.appearance'), 'dark');
     assert.equal(outputText(), beforeAppearance);
     // The exported uiVersion follows the package version (since 0.6.5).
-    assert.equal(document.querySelector('[data-ui-version]').dataset.uiVersion, '0.8.1');
+    assert.equal(document.querySelector('[data-ui-version]').dataset.uiVersion, '0.8.2');
     // 0.8.0 shell: no account, so the bar's right side is language + appearance only (no Sign in, no avatar).
     const bar = document.querySelector('.il-family-bar');
     assert.equal(bar.hasAttribute('data-il-signed-in'), false);
