@@ -1,6 +1,6 @@
-// UI strings for the data & text tools. Chinese and English are written out; the other
-// locales fall back to English (their page chrome stays localized by i18n.ts).
+// UI strings for the data & text tools: en and zh here, es/hi/ar/ja/id in labelsIntl.ts.
 import type { Locale } from "../i18n.ts";
+import * as intl from "./labelsIntl.ts";
 
 const en = {
   text: "Text", tree: "Tree", openFile: "Open file", download: "Download", copied: "Copied", copyFailed: "Copy failed",
@@ -9,7 +9,7 @@ const en = {
   truncatedMatches: "first {n} matches", clickToCopy: "Click a row to copy its JSONPath · ↑↓←→ to navigate · Enter copies",
   pathCopied: "Copied {path}", copyValue: "Copy value", copyPath: "Copy path", keys: "{n} keys", items: "{n} items",
   nodes: "{n} nodes", depth: "depth {n}", valid: "Valid JSON", invalid: "Invalid JSON", jump: "Show in editor",
-  large: "Large input: live parsing is paused. Press Run (Ctrl/⌘ + Enter).", shortcut: "Ctrl/⌘ + Enter",
+  large: "Large input: live parsing is paused. Press Ctrl/⌘ + Enter or click Parse.", parseNow: "Parse", shortcut: "Ctrl/⌘ + Enter",
   errLine: "Line {line}, column {column}", emptyTree: "Paste JSON on the left to see the tree.",
   err: {
     empty: "The input is empty.", end: "The JSON ends too early. Expected {expected}.", unexpected: "Unexpected “{found}”. Expected {expected}.",
@@ -60,7 +60,7 @@ const zh: Labels = {
   truncatedMatches: "前 {n} 处匹配", clickToCopy: "点击一行复制它的 JSONPath · ↑↓←→ 移动 · Enter 复制",
   pathCopied: "已复制 {path}", copyValue: "复制值", copyPath: "复制路径", keys: "{n} 个键", items: "{n} 项",
   nodes: "{n} 个节点", depth: "{n} 层", valid: "JSON 有效", invalid: "JSON 无效", jump: "在编辑器中定位",
-  large: "输入较大，已暂停实时解析。请点「运行」（Ctrl/⌘ + Enter）。", shortcut: "Ctrl/⌘ + Enter",
+  large: "输入较大，已暂停实时解析。按 Ctrl/⌘ + Enter 或点「解析」。", parseNow: "解析", shortcut: "Ctrl/⌘ + Enter",
   errLine: "第 {line} 行，第 {column} 列", emptyTree: "在左侧粘贴 JSON，这里显示树状结构。",
   err: {
     empty: "输入为空。", end: "JSON 提前结束了，这里应该是 {expected}。", unexpected: "这里不应出现“{found}”，应该是 {expected}。",
@@ -104,5 +104,6 @@ export function jsonErrorText(L: Labels, error: { code: string; found: string; e
   const expected = error.expected === "value" ? L.valueWord : error.expected.split(" ").map(x => `“${x}”`).join(" / ");
   return (L.err[error.code] || error.code).replace(/\{(\w+)\}/g, (_, k: string) => k === "found" ? error.found : k === "expected" ? expected : "");
 }
-export const dataLabels = (locale: Locale): Labels => locale === "zh" ? zh : en;
+const byLocale: Partial<Record<Locale, Labels>> = { en, zh, ...intl };
+export const dataLabels = (locale: Locale): Labels => byLocale[locale] ?? en;
 export const fmt = (template: string, values: Record<string, string | number>) => template.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? ""));
