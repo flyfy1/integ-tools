@@ -29,6 +29,13 @@ const en = {
   copyLiteral: "Copy as /regex/", emptyMatch: "(empty)",
   // markdown
   preview: "Preview", html: "HTML", edit: "Edit", downloadHtml: "↓ .html", downloadMd: "↓ .md", draftSaved: "Draft is kept in this browser only.",
+  // JSON family
+  quoteAll: "Quote every field", delimiter: "Delimiter", comma: "Comma ,", semicolon: "Semicolon ;", tabChar: "Tab", flatten: "Flatten nested objects (a.b columns)", bom: "Excel-friendly (UTF-8 BOM)",
+  tableInfo: "{rows} rows × {cols} columns · from {source}", previewRows: "Preview of the first {n} rows",
+  rootName: "Root type name", declStyle: "Declare as", badName: "The root type name must be a valid TypeScript identifier (letters, digits, _ or $).", lineCol: "Line {line}, column {column}",
+  validLines: "{n} valid", invalidLines: "{n} invalid", blankLines: "{n} blank", keyFreq: "Keys per line", downloadValid: "↓ Valid lines only", copyArray: "Copy as JSON array",
+  allValid: "Every line is valid JSON.", inconsistent: "{n} lines are missing keys that other lines have.",
+  path: "JSONPath", results: "{n} results", tryLabel: "Try:", treeHint: "Click a node in the tree to use its path.", noResults: "No results for this path.",
 };
 type Labels = typeof en;
 
@@ -56,8 +63,19 @@ const zh: Labels = {
   flagNames: { g: "全局：找出所有匹配", i: "忽略大小写", m: "多行：^ 和 $ 匹配每一行", s: "dotAll：. 也匹配换行", u: "Unicode 模式", y: "粘连匹配" },
   copyLiteral: "复制为 /正则/", emptyMatch: "（空）",
   preview: "预览", html: "HTML", edit: "编辑", downloadHtml: "↓ .html", downloadMd: "↓ .md", draftSaved: "草稿只保存在这个浏览器里。",
+  quoteAll: "每个值都加引号", delimiter: "分隔符", comma: "逗号 ,", semicolon: "分号 ;", tabChar: "制表符 Tab", flatten: "展开嵌套对象（生成 a.b 列）", bom: "Excel 兼容（UTF-8 BOM）",
+  tableInfo: "{rows} 行 × {cols} 列 · 数据取自 {source}", previewRows: "预览前 {n} 行",
+  rootName: "根类型名", declStyle: "声明方式", badName: "根类型名必须是合法的 TypeScript 标识符（字母、数字、_ 或 $）。", lineCol: "第 {line} 行，第 {column} 列",
+  validLines: "{n} 行有效", invalidLines: "{n} 行无效", blankLines: "{n} 个空行", keyFreq: "各字段出现的行数", downloadValid: "↓ 只下载有效行", copyArray: "复制为 JSON 数组",
+  allValid: "每一行都是有效的 JSON。", inconsistent: "有 {n} 行缺少其他行里有的字段。",
+  path: "JSONPath 表达式", results: "{n} 个结果", tryLabel: "试试：", treeHint: "点击树中的节点，自动填入它的路径。", noResults: "这个路径没有匹配结果。",
 };
 
 export type DataLabels = Labels;
+/** Localised explanation of a JSON syntax error (codes from jsonModel). */
+export function jsonErrorText(L: Labels, error: { code: string; found: string; expected: string }) {
+  const expected = error.expected === "value" ? L.valueWord : error.expected.split(" ").map(x => `“${x}”`).join(" / ");
+  return (L.err[error.code] || error.code).replace(/\{(\w+)\}/g, (_, k: string) => k === "found" ? error.found : k === "expected" ? expected : "");
+}
 export const dataLabels = (locale: Locale): Labels => locale === "zh" ? zh : en;
 export const fmt = (template: string, values: Record<string, string | number>) => template.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? ""));

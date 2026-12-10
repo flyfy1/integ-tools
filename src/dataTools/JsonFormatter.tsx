@@ -110,7 +110,7 @@ export function JsonFormatter({ locale, example }: { locale: Locale; example: st
   </section>;
 }
 
-function ErrorPanel({ error, text, locale, onJump }: { error: JsonSyntaxError; text: string; locale: Locale; onJump: () => void }) {
+export function ErrorPanel({ error, text, locale, onJump }: { error: JsonSyntaxError; text: string; locale: Locale; onJump: () => void }) {
   const L = dataLabels(locale);
   const { line } = lineColumn(text, error.offset);
   const lineStart = text.lastIndexOf("\n", error.offset - 1) + 1, lineEnd = text.indexOf("\n", error.offset);

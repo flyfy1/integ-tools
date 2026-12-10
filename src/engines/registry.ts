@@ -1,13 +1,14 @@
-import { base32Decode, base32Encode, binaryToText, calculateSubnet, convertNumberBase, estimateDownloadTime, estimateTokens, formatSql, formatXml, getJsonPath, jsonToTypeScript, loremIpsum, lookupHttpStatus, lookupMimeType, markdownToHtml, parseQueryString, parseUserAgent, redactPii, textToBinary, validateJsonLines } from "./developer.ts";
+import { base32Decode, base32Encode, binaryToText, calculateSubnet, convertNumberBase, estimateDownloadTime, estimateTokens, formatSql, formatXml, loremIpsum, lookupHttpStatus, lookupMimeType, markdownToHtml, parseQueryString, parseUserAgent, redactPii, textToBinary, validateJsonLines } from "./developer.ts";
+import { inferTypeScript, inspectJsonLines, parsePlain, queryJsonPath } from "../dataTools/jsonConvert.ts";
 
 export type EngineInput = { input: string; secondary: string; option: string };
 export type EngineDefinition = { example: string; secondaryExample?: string; options?: string[]; secondaryLabel?: string; run: (input: EngineInput) => string | Promise<string> };
 const json = (value: unknown) => JSON.stringify(value, null, 2);
 
 export const developerEngines: Record<string, EngineDefinition> = {
-  "json-typescript": { example: '{"id":1,"name":"Ada","roles":["admin"]}', secondaryExample: "ApiResponse", secondaryLabel: "Root type name", run: ({ input, secondary }) => jsonToTypeScript(input, secondary || "Root") },
-  jsonpath: { example: '{"users":[{"name":"Ada"},{"name":"Lin"}]}', secondaryExample: "$.users[*].name", secondaryLabel: "JSONPath", run: ({ input, secondary }) => json(getJsonPath(JSON.parse(input), secondary || "$")) },
-  jsonl: { example: '{"role":"user","content":"Hello"}\n{"role":"assistant","content":"Hi"}', run: ({ input }) => `${validateJsonLines(input).length} valid JSON lines` },
+  "json-typescript": { example: '{"id":1,"name":"Ada","roles":["admin"],"projects":[{"id":7,"title":"Engine","due":"2026-12-31"},{"id":9,"title":"Notes","due":null,"archived":true}]}', secondaryExample: "ApiResponse", secondaryLabel: "Root type name", run: ({ input, secondary }) => { if (!/^[A-Za-z_$][\w$]*$/.test(secondary || "Root")) throw new Error("Root type name must be a valid TypeScript identifier."); return inferTypeScript(parsePlain(input), secondary || "Root"); } },
+  jsonpath: { example: '{"users":[{"name":"Ada","age":36,"email":"ada@example.com","tags":["math","engines"]},{"name":"Lin","age":28,"email":"lin@example.com","tags":["design"]}],"total":2}', secondaryExample: "$.users[*].name", secondaryLabel: "JSONPath", run: ({ input, secondary }) => json(queryJsonPath(JSON.parse(input), secondary || "$").map(hit => hit.value)) },
+  jsonl: { example: '{"messages":[{"role":"user","content":"Hello"},{"role":"assistant","content":"Hi! How can I help?"}]}\n{"messages":[{"role":"user","content":"2+2?"},{"role":"assistant","content":"4"}]}', run: ({ input }) => { const report = inspectJsonLines(input); validateJsonLines(input); return `${report.valid} valid JSON lines`; } },
   sql: { example: "select id,name from users where active=true order by name", run: ({ input }) => formatSql(input) },
   xml: { example: "<catalog><book id=\"1\"><title>Integ</title></book></catalog>", options: ["format", "minify"], run: ({ input, option }) => option === "minify" ? formatXml(input).replace(/>\s+</g, "><") : formatXml(input) },
   querystring: { example: "https://example.com/?utm_source=newsletter&tag=tools&tag=privacy", run: ({ input }) => json(parseQueryString(input)) },

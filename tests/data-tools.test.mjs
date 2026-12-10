@@ -142,3 +142,47 @@ test("markdown renders GitHub-style blocks and stays escaped", () => {
   assert.doesNotMatch(html, /href="javascript/);
   assert.match(html, /<del>old<\/del> snake_case_name/);
 });
+
+import { parsePlain, toYaml, toCsvTable, csvText, inferTypeScript, inspectJsonLines, queryJsonPath } from "../src/dataTools/jsonConvert.ts";
+
+test("YAML output is idiomatic, quotes ambiguous scalars and keeps big numbers", () => {
+  const yamlText = toYaml(parsePlain('{"id":12345678901234567890,"on":"yes","port":"8080","empty":{},"list":[],"note":"a\\nb","items":[{"sku":"A","tags":["x"]}],"m":[[1,2]],"k:ey":"v #1"}'));
+  assert.equal(yamlText, ['id: 12345678901234567890', '"on": "yes"', 'port: "8080"', "empty: {}", "list: []", "note: |-", "  a", "  b", "items:", "- sku: A", "  tags:", "  - x", "m:", "- - 1", "  - 2", '"k:ey": "v #1"'].join("\n"));
+});
+
+test("CSV flattens nested objects, unions keys, finds wrapped arrays and quotes minimally", () => {
+  const table = toCsvTable(parsePlain('{"data":[{"id":1,"user":{"name":"Ada, L"},"tags":["a"]},{"id":2,"note":"say \\"hi\\""}]}'));
+  assert.equal(table.source, "$.data");
+  assert.deepEqual(table.headers, ["id", "user.name", "tags", "note"]);
+  assert.equal(csvText(table), 'id,user.name,tags,note\r\n1,"Ada, L","[""a""]",\r\n2,,,"say ""hi"""');
+  assert.equal(csvText(table, ";").split("\r\n")[1], '1;Ada, L;"[""a""]";');
+  assert.deepEqual(toCsvTable(parsePlain('[{"a":{"b":1}}]'), { flatten: false }).rows, [['{"b":1}']]);
+});
+
+test("TypeScript inference names nested types and marks keys missing from some items optional", () => {
+  const ts = inferTypeScript(parsePlain('{"id":1,"projects":[{"id":7,"due":"x"},{"id":9,"due":null,"archived":true}],"tags":[],"meta":{}}'), "Api", { style: "interface" });
+  assert.match(ts, /export interface Api \{\n {2}id: number;\n {2}projects: Project\[\];\n {2}tags: unknown\[\];\n {2}meta: Record<string, unknown>;\n\}/);
+  assert.match(ts, /export interface Project \{\n {2}id: number;\n {2}due: string \| null;\n {2}archived\?: boolean;\n\}/);
+  assert.equal(inferTypeScript(parsePlain('[1,"a"]'), "Rows"), "export type Rows = (string | number)[];\n");
+  assert.match(inferTypeScript(parsePlain('{"id":1}'), "User"), /^export type User = \{\n {2}id: number;\n\};/);
+});
+
+test("JSONL inspection reports every bad line with a column and key coverage", () => {
+  const report = inspectJsonLines('{"a":1}\n\n{"a":2,"b":3}\n{bad}\n[1');
+  assert.deepEqual([report.valid, report.invalid, report.blank], [2, 2, 1]);
+  assert.deepEqual(report.lines.filter(l => l.status === "error").map(l => [l.line, l.error.code, l.error.column]), [[4, "unquoted-key", 2], [5, "end", 3]]);
+  assert.deepEqual(report.keyCounts, [["a", 2], ["b", 1]]);
+});
+
+test("JSONPath supports descendants, filters, slices, unions and returns normalized paths", () => {
+  const store = JSON.parse('{"store":{"book":[{"title":"A","price":8},{"title":"B","price":12},{"title":"C","price":5,"isbn":"1"}],"bike":{"price":19}}}');
+  const q = path => queryJsonPath(store, path).map(h => [h.path, h.value]);
+  assert.deepEqual(q("$..price").map(x => x[1]), [8, 12, 5, 19]);
+  assert.deepEqual(q("$.store.book[?(@.price < 10)].title"), [["$.store.book[0].title", "A"], ["$.store.book[2].title", "C"]]);
+  assert.deepEqual(q("$.store.book[?(@.title == 'B' || @.isbn)].price").map(x => x[1]), [12, 5]);
+  assert.deepEqual(q("$.store.book[-1:].title"), [["$.store.book[2].title", "C"]]);
+  assert.deepEqual(q("$.store.book[0,2].title").map(x => x[1]), ["A", "C"]);
+  assert.deepEqual(q("$['store']['bike'].price"), [["$.store.bike.price", 19]]);
+  assert.deepEqual(q("$.store.book[::-1].title").map(x => x[1]), ["C", "B", "A"]);
+  assert.throws(() => queryJsonPath(store, "store.book"), /must start with \$/);
+});

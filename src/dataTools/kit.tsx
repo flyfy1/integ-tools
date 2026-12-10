@@ -71,6 +71,20 @@ export function useDebounced<T>(value: T, ms: number): T {
   return out;
 }
 
+/**
+ * Recomputes `compute(input)` shortly after the input stops changing; `flush` computes now
+ * (the Run button). `compute` must be stable (module-level or memoised).
+ */
+export function useLive<T>(input: string, compute: (input: string) => T, delay = 150): [T, () => void] {
+  const [state, setState] = useState(() => ({ input, value: compute(input) }));
+  useEffect(() => {
+    const id = setTimeout(() => setState(s => s.input === input ? s : { input, value: compute(input) }), input.length > 200_000 ? delay * 4 : delay);
+    return () => clearTimeout(id);
+  }, [input, compute, delay]);
+  const flush = useCallback(() => setState({ input, value: compute(input) }), [input, compute]);
+  return [state.value, flush];
+}
+
 /** Ctrl/⌘ + Enter runs the tool. */
 export const runShortcut = (run: () => void) => (e: KeyboardEvent) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); run(); } };
 

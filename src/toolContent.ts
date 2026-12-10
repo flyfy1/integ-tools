@@ -5,7 +5,8 @@
 import { copy, type Locale } from "./i18n.ts";
 import { tools, type Tool } from "./tools.ts";
 import { localizedAbout, localizedDescription, localizedHow, localizedName, translateField, translateResultValue } from "./toolLocales.ts";
-import { csv, escapeHtml, fromBase64, toBase64, yaml } from "./algorithms.ts";
+import { escapeHtml, fromBase64, toBase64 } from "./algorithms.ts";
+import { csvText, parsePlain, toCsvTable, toYaml } from "./dataTools/jsonConvert.ts";
 import { getCalculator, initialCalculatorValues } from "./calculators.ts";
 import { getDeveloperEngine } from "./engines/registry.ts";
 import { devExamples, devOptions } from "./toolExamples.ts";
@@ -41,8 +42,8 @@ const summaries: Record<Locale, { calc: string; modes: string; sample: string }>
 const cap = (x: string) => x ? x[0].toUpperCase() + x.slice(1).toLowerCase() : "";
 const builtinSamples: Record<string, (a: string) => string> = {
   json: a => JSON.stringify(JSON.parse(a), null, 2),
-  yaml: a => yaml(JSON.parse(a)),
-  csv: a => csv(JSON.parse(a)),
+  yaml: a => toYaml(parsePlain(a)),
+  csv: a => csvText(toCsvTable(parsePlain(a)), ",", true),
   base64: a => toBase64(a),
   url: a => encodeURIComponent(a),
   html: a => escapeHtml(a),
