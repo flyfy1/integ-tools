@@ -110,7 +110,7 @@ export function CronTool({ locale }: { locale: Locale }) {
       </div>;
     })}</div>
     <div style={{ marginTop: 14 }}>
-      {parsed.ok ? <Summary detail={runs[0] ? tr(`next at ${runs[0].toLocaleString(intlLocale(locale))}`, `下次：${runs[0].toLocaleString(intlLocale(locale))}`) : tr("No run in the next 5 years", "未来 5 年内不会运行")}>“{describeCron(parsed.cron, zh)}”</Summary> : <ErrorNote message={parsed.field >= 0 ? `${tr(FIELD_NAMES[parsed.field][0], FIELD_NAMES[parsed.field][1])}: ${parsed.error}` : parsed.error}/>}
+      {parsed.ok ? <Summary detail={runs[0] ? tr(`next at ${runs[0].toLocaleString("en")}`, `下次：${runs[0].toLocaleString(intlLocale(locale))}`) : tr("No run in the next 5 years", "未来 5 年内不会运行")}>“{describeCron(parsed.cron, zh)}”</Summary> : <ErrorNote message={parsed.field >= 0 ? `${tr(FIELD_NAMES[parsed.field][0], FIELD_NAMES[parsed.field][1])}: ${parsed.error}` : parsed.error}/>}
     </div>
     <div className="dk-grid">
       <div className="dk-stack">
