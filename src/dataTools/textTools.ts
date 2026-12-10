@@ -181,7 +181,9 @@ export function unicodeUnescape(text: string): string {
     .replace(/(?:\\u[\da-f]{4})+/gi, run => String.fromCharCode(...run.split("\\u").filter(Boolean).map(h => parseInt(h.slice(0, 4), 16))))
     .replace(/\\x([\da-f]{2})/gi, (_, h: string) => String.fromCharCode(parseInt(h, 16)))
     // CSS escapes: a short all-digit run (e.g. a regex \1) only counts when it ends with the CSS terminator space.
-    .replace(/\\([\da-f]{1,6})( ?)/gi, (whole, h: string, space: string) => !space && h.length < 4 && /^\d+$/.test(h) ? whole : fromCp(parseInt(h, 16), whole));
+    // Only 2–6 hex digits followed by the terminator space (what the encoder emits), or a full 6-digit escape,
+    // so Windows paths (C:\data), regex escapes (\d \b) and words like \beef stay untouched.
+    .replace(/\\([\da-f]{2,6}) |\\([\da-f]{6})/gi, (whole, a?: string, b?: string) => fromCp(parseInt((a ?? b)!, 16), whole));
 }
 
 /* ---------- PII redaction ---------- */
@@ -195,7 +197,7 @@ const PII: { kind: PiiKind; re: RegExp; ok?: (m: string) => boolean }[] = [
   { kind: "secret", re: /(?<=\b(?:api[_-]?key|secret|token|password|passwd|pwd)\s*[:=]\s*["']?)[^\s"']{6,}/gi },
   { kind: "email", re: /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi },
   { kind: "idcard", re: /\b[1-9]\d{5}(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[\dXx]\b/g },
-  { kind: "card", re: /\b(?:\d[ -]?){12,18}\d\b/g, ok: m => luhn(m.replace(/\D/g, "")) },
+  { kind: "card", re: /(?<![+\d])\b(?:\d[ -]?){12,18}\d\b/g, ok: m => luhn(m.replace(/\D/g, "")) },
   { kind: "ip", re: /\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b|\b(?:[\da-f]{1,4}:){7}[\da-f]{1,4}\b/gi },
   { kind: "phone", re: /(?<![\w.+])(?:\+\d{1,3}[ .-]?)?(?:\(\d{1,4}\)[ .-]?)?\d{2,4}[ .-]?\d{3,4}(?:[ .-]?\d{3,4})?(?![\w.])|(?<!\d)1[3-9]\d{9}(?!\d)/g },
 ];
@@ -209,8 +211,8 @@ export function findPii(text: string, kinds: PiiKind[] = PII_KINDS): PiiSpan[] {
     for (const m of text.matchAll(p.re)) {
       const s = m.index!, e = s + m[0].length;
       if (!m[0] || taken(s, e) || (p.ok && !p.ok(m[0]))) continue;
-      // Phones need 7+ digits; a bare digit run (no +, spaces, dashes or brackets) needs 10+ so prices and IDs stay.
-      if (p.kind === "phone") { const digits = m[0].replace(/\D/g, "").length; if (digits < 7 || (!/[ .()+-]/.test(m[0]) && digits < 10)) continue; }
+      // Phones need 10+ digits, or 7+ with a country code or area-code brackets, so ranges (2019-2024) and short numbers stay.
+      if (p.kind === "phone") { const digits = m[0].replace(/\D/g, "").length; if (digits < 7 || (!/[+(]/.test(m[0]) && digits < 10)) continue; }
       spans.push({ start: s, end: e, kind: p.kind, text: m[0] });
     }
   }
@@ -265,6 +267,17 @@ export function prettySql(sql: string, o: { keywordCase?: "upper" | "lower" | "k
   const newline = (level: number) => { if (line.trim()) lines.push(line.trimEnd()); line = ind.repeat(Math.max(0, level)); };
   const emit = (v: string, space = true) => { if (space && line.trim() && !/[(.]$/.test(line) && !/^[,).;]/.test(v)) line += " "; line += v; };
   const base = () => stack.length ? stack[stack.length - 1].base : 0;
+  const clauseStarts = new Set(CLAUSES.map(c => c.split(" ")[0]));
+  const listHasComma = (from: number) => {
+    for (let j = from, d = 0; j < toks.length; j++) {
+      const v = toks[j].v;
+      if (v === "(") d++;
+      else if (v === ")") { if (--d < 0) return false; }
+      else if (d === 0 && (v === ";" || (toks[j].t === "word" && clauseStarts.has(v.toUpperCase())))) return false;
+      else if (d === 0 && v === ",") return true;
+    }
+    return false;
+  };
   for (let i = 0; i < toks.length; i++) {
     const tk = toks[i];
     if (tk.t === "word") {
@@ -277,7 +290,8 @@ export function prettySql(sql: string, o: { keywordCase?: "upper" | "lower" | "k
         newline(base()); emit(toks.slice(i, i + words).map(x => kw(x.v)).join(" "));
         clause = clauseHit.replace(" DISTINCT", "");
         i += words - 1; depth = base() + 1;
-        if (["SELECT", "GROUP BY", "ORDER BY", "SET", "RETURNING", "VALUES"].includes(clause)) newline(depth);
+        // Lists break one item per line; a single item (SELECT 1, ORDER BY name) stays on the clause line.
+        if (["SELECT", "GROUP BY", "ORDER BY", "SET", "RETURNING", "VALUES"].includes(clause) && listHasComma(i + 1)) newline(depth);
         continue;
       }
       if (joinHit) { const words = joinHit.split(" ").length; newline(base()); emit(toks.slice(i, i + words).map(x => kw(x.v)).join(" ")); i += words - 1; clause = "JOIN"; depth = base() + 1; continue; }

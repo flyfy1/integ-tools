@@ -211,6 +211,11 @@ test("text tools: entities, unicode escapes, PII, SQL, XML", () => {
   assert.equal(T.decodeEntities("&lt;b&gt; &#x4e16;&#30028; &amp;amp;"), "<b> 世界 &amp;");
   for (const f of T.escapeFormats) assert.equal(T.unicodeUnescape(T.unicodeEscape("Hi 世界 😀", f, true)), "Hi 世界 😀", f);
   assert.equal(T.unicodeEscape("世"), "\\u{4e16}");
+  for (const plain of ["C:\\data\\files", "\\d+ \\b \\f", "\\beef", "\\1"]) assert.equal(T.unicodeUnescape(plain), plain);
+  for (const s of ["2019-2024", "pages 100-2000", "order 1234 5678", "v1.2.3", "price 1234567"]) assert.deepEqual(T.findPii(s), [], s);
+  assert.deepEqual(T.findPii("+86 138 1234 5678, 555 123 4567").map(x => x.kind), ["phone", "phone"]);
+  assert.equal(T.prettySql("select 1"), "SELECT 1;");
+  assert.equal(T.prettySql("select a from t order by name"), "SELECT a\nFROM t\nORDER BY name;");
   const text = "Email ada@example.com, call +1 (415) 555-0123, server 192.168.1.10, price 1234567, v1.2.3, card 4111 1111 1111 1111";
   const spans = T.findPii(text);
   assert.deepEqual(spans.map(x => x.kind), ["email", "phone", "ip", "card"]);

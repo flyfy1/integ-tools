@@ -194,7 +194,7 @@
 .dt-tokens .dt-stats { margin-top: 14px; }
 .dt-lorem .dt-output-pane textarea { height: 360px; font: 15px/1.7 system-ui, sans-serif; }
 .dt-pii-preview { padding: 12px 14px; max-height: 260px; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.7 var(--dt-mono); }
-.dt-pii, .dt-swatch { border-radius: 3px; background: #ffd9a8; }
+.dt-pii, .dt-swatch { border-radius: 3px; background: #ffd9a8; color: inherit; }
 .dt-swatch { display: inline-block; width: 10px; height: 10px; }
 .dt-pii-email { background: #cfe3ff; } .dt-pii-phone { background: #d8f0c8; } .dt-pii-ip { background: #ecdcff; } .dt-pii-card { background: #ffd0d0; } .dt-pii-secret { background: #ffe39b; } .dt-pii-idcard { background: #c9f0ec; }
 [data-integ-theme="dark"] .dt-pii-email { background: #23466e; } [data-integ-theme="dark"] .dt-pii-phone { background: #2f5428; } [data-integ-theme="dark"] .dt-pii-ip { background: #4a3566; } [data-integ-theme="dark"] .dt-pii-card { background: #6b2f2f; } [data-integ-theme="dark"] .dt-pii-secret { background: #66521c; } [data-integ-theme="dark"] .dt-pii-idcard { background: #1f5550; }
