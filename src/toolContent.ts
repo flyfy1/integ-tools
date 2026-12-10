@@ -11,6 +11,7 @@ import { getDeveloperEngine } from "./engines/registry.ts";
 import { devExamples, devOptions } from "./toolExamples.ts";
 import { labels as qrLabels } from "./qrLabels.ts";
 import { localizedIntro } from "./localizedIntro.ts";
+import { liveKinds, liveStep } from "./devkit/kinds.ts";
 
 type Fill = Record<string, string>;
 const fill = (template: string, values: Fill) => template.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? "");
@@ -169,9 +170,8 @@ export function toolContent(tool: Tool, locale: Locale): ToolContent {
     steps = [
       fill(s.input, { input: t.input }) + (example ? s.sample : ""),
       ...(options ? [fill(s.mode, { options: options.join(join) })] : []),
-      fill(s.run, { run: t.run, output: t.output }),
-      // Reset restores the preloaded example; tools without one just clear the box.
-      fill(example ? s.copy : s.copyOnly, { copy: t.copy, reset: t.reset }),
+      // Reset restores the preloaded example; tools without one just clear the box. Live tools have neither button.
+      ...(liveKinds.has(tool.kind) ? [liveStep[locale]] : [fill(s.run, { run: t.run, output: t.output }), fill(example ? s.copy : s.copyOnly, { copy: t.copy, reset: t.reset })]),
     ];
   }
   const q = questions[locale], name = localizedName(tool, locale);
