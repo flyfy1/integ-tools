@@ -118,8 +118,8 @@ test('all localized routes mount with the already-loaded comments SDK', async ()
     assert.equal(document.documentElement.dataset.integTheme, 'dark');
     assert.equal(localStorage.getItem('integ-ui.appearance'), 'dark');
     assert.equal(document.querySelector('textarea[readonly]').value, beforeAppearance);
-    // @integ-life/ui 0.6.5 bumped the exported uiVersion again (it said 0.6.0 for 0.6.0-0.6.4).
-    assert.equal(document.querySelector('[data-ui-version]').dataset.uiVersion, '0.6.5');
+    // The exported uiVersion follows the package version (since 0.6.5).
+    assert.equal(document.querySelector('[data-ui-version]').dataset.uiVersion, '0.7.0');
     // The wordmark goes to the current locale's home, client-side (same document, catalog renders).
     const wordmark = document.querySelector('a.il-wordmark');
     assert.equal(wordmark.getAttribute('href'), '/zh/');
