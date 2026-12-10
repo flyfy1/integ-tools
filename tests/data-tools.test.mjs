@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { parseJsonDoc, formatJsonDoc, jsonPath, jsPath, visibleRows, searchDoc, setOpenAll, openToDepth, JsonSyntaxError } from "../src/dataTools/jsonModel.ts";
 import { getJsonPath } from "../src/engines/developer.ts";
+import * as T from "../src/dataTools/textTools.ts";
 
 const sample = '{"id":12345678901234567890,"name":"Ada","odd key":{"a\'b":[1,{"x]y":true}]},"esc":"\\u00e9\\n","list":[[],{}],"n":null}';
 
@@ -185,4 +186,41 @@ test("JSONPath supports descendants, filters, slices, unions and returns normali
   assert.deepEqual(q("$['store']['bike'].price"), [["$.store.bike.price", 19]]);
   assert.deepEqual(q("$.store.book[::-1].title").map(x => x[1]), ["C", "B", "A"]);
   assert.throws(() => queryJsonPath(store, "store.book"), /must start with \$/);
+});
+
+test("text tools: lines, case, stats, slug, lorem", () => {
+  const r = T.processLines("pear\napple\n\nbanana\napple", { sort: "asc", dedupe: true, trim: true, removeEmpty: true });
+  assert.deepEqual(r.lines, ["apple", "banana", "pear"]);
+  assert.equal(r.removedDuplicates, 1);
+  assert.deepEqual(T.processLines("a10\na2\na1", { sort: "natural" }).lines, ["a1", "a2", "a10"]);
+  assert.equal(T.convertCase("Private browser tools", "camel"), "privateBrowserTools");
+  assert.equal(T.convertCase("Private browser tools", "snake"), "private_browser_tools");
+  assert.equal(T.convertCase("parseHTTPResponse", "kebab"), "parse-http-response");
+  const s = T.textStats("隐私优先。Privacy first tools!");
+  assert.equal(s.cjk, 4); assert.equal(s.latinWords, 3); assert.equal(s.words, 7);
+  assert.equal(T.slugify("Private Browser Tools!"), "private-browser-tools");
+  assert.equal(T.slugify("Crème brûlée", { separator: "_" }), "creme_brulee");
+  assert.ok(T.slugify("a very long title here", { maxLength: 10 }).length <= 10);
+  const p = T.placeholderText(3, "paragraphs", { wordsPerParagraph: 48 });
+  assert.equal(p.length, 3);
+  assert.match(p[0], /^Lorem ipsum dolor sit amet, consectetur adipiscing elit\./);
+});
+
+test("text tools: entities, unicode escapes, PII, SQL, XML", () => {
+  assert.equal(T.encodeEntities('<a href="x">&</a>'), "&lt;a href=&quot;x&quot;&gt;&amp;&lt;/a&gt;");
+  assert.equal(T.decodeEntities("&lt;b&gt; &#x4e16;&#30028; &amp;amp;"), "<b> 世界 &amp;");
+  for (const f of T.escapeFormats) assert.equal(T.unicodeUnescape(T.unicodeEscape("Hi 世界 😀", f, true)), "Hi 世界 😀", f);
+  assert.equal(T.unicodeEscape("世"), "\\u{4e16}");
+  const text = "Email ada@example.com, call +1 (415) 555-0123, server 192.168.1.10, price 1234567, v1.2.3, card 4111 1111 1111 1111";
+  const spans = T.findPii(text);
+  assert.deepEqual(spans.map(x => x.kind), ["email", "phone", "ip", "card"]);
+  const numbered = T.applyRedaction(text, spans, "numbered");
+  assert.match(numbered.text, /\[EMAIL_1\]/);
+  assert.ok(numbered.mapping.some(([, v]) => v === "ada@example.com"));
+  assert.doesNotMatch(T.applyRedaction(text, spans).text, /ada@example|192\.168/);
+  const sql = T.prettySql("select a from t where x between 1 and 2 or y in (1, 2)");
+  assert.match(sql, /\n  OR y IN/);
+  assert.doesNotMatch(sql, /\n\s+AND 2/);
+  assert.equal(T.prettyXml("<a><b id=\"1\">x</b><c/></a>"), '<a>\n  <b id="1">x</b>\n  <c/>\n</a>');
+  assert.equal(T.minifyXml("<a>\n  <b>x</b>\n</a>"), "<a><b>x</b></a>");
 });
