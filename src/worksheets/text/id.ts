@@ -4,7 +4,7 @@ const text: WorksheetText = {
   ui: {
     pdf: 'Unduh PDF', pdfWorking: 'Membuat PDF…', print: 'Cetak', pages: '({n} halaman)', page: 'Halaman {i} dari {n}', prev: 'Halaman sebelumnya', next: 'Halaman berikutnya', preview: 'Pratinjau lembar latihan, halaman {i} dari {n}',
     loading: 'Memuat huruf…', failed: 'Huruf gagal dimuat.', retry: 'Coba lagi',
-    size: 'Tinggi huruf besar', style: 'Huruf untuk ditebalkan', dashed: 'Putus-putus', gray: 'Abu-abu muda', trace: 'Baris untuk ditebalkan', fill: 'Penuhi halaman', blank: 'Baris kosong', repeat: 'Maksimal salinan per baris', asMany: 'Sebanyak yang muat',
+    size: 'Tinggi huruf besar', style: 'Huruf untuk ditebalkan', dashed: 'Putus-putus', gray: 'Abu-abu muda', empty: 'Baris kosong', trace: 'Baris untuk ditebalkan', fill: 'Penuhi halaman', blank: 'Baris kosong', repeat: 'Maksimal salinan per baris', asMany: 'Sebanyak yang muat',
     lines: 'Garis bantu', full: 'Atas, tengah, dan dasar', base: 'Garis dasar saja', none: 'Tanpa garis', paper: 'Kertas', letter: 'US Letter', a4: 'A4', direction: 'Arah halaman', portrait: 'Tegak', landscape: 'Mendatar',
     more: 'Pengaturan lain', example: 'Mulai dengan contoh bergaris utuh', heading: 'Kolom nama dan tanggal di atas (Name / Date)', each: 'Tiap baris di halaman baru',
     missing: 'Tidak ada di alfabet ini, jadi dilewati: {chars}', skipped: 'Tidak dibuatkan halaman: {names}', latin: 'Lembar latihan memakai huruf Latin, termasuk huruf beraksen.',

@@ -43,7 +43,7 @@ def area(glyphs, name):
 def part_lines(part, spur=1.3, step=4):
     """Medial axis of one connected shape as long lines that run straight through crossings."""
     x0, y0, x1, y1 = part.bounds; w = 2 * part.area / part.length
-    if part.length < w * 9 and max(x1 - x0, y1 - y0) < w * 2.6 and max(x1 - x0, y1 - y0) < 1.35 * min(x1 - x0, y1 - y0):
+    if part.length < w * 9 and max(x1 - x0, y1 - y0) < w * 2.6 and max(x1 - x0, y1 - y0) < 1.7 * min(x1 - x0, y1 - y0):
         return [[(part.centroid.x, part.centroid.y)] * 2]  # a dot
     P = np.array([r.interpolate(d).coords[0] for r in (part.exterior, *part.interiors) for d in np.arange(0, r.length, step)])
     V = Voronoi(P + np.random.default_rng(1).normal(0, 1e-3, P.shape)); pos = V.vertices
@@ -188,7 +188,8 @@ def lines_of(glyphs, name, spur=1.3, sigma=0, corner=1.9):
     for part in [] if shape.is_empty else getattr(shape, 'geoms', [shape]):
         if part.area > 20:
             w = 2 * part.area / part.length
-            for l in part_lines(part, spur): out.append(smooth(l, sigma) if sigma else ruled(even_ends(l, w), w, corner))
+            found = part_lines(part, spur) or [[(part.centroid.x, part.centroid.y)] * 2]  # never lose a piece
+            for l in found: out.append(smooth(l, sigma) if sigma else ruled(even_ends(l, w), w, corner))
     return out
 
 
@@ -246,6 +247,9 @@ def print_letters(path, out):
             k = big; fit = lambda x, y: (x * k, (y - base) * k)
         dense = [list(LineString(l).segmentize(8).coords) if l[0] != l[-1] or len(l) > 2 else l for l in lines]
         lines = [[fit(x, y) for x, y in l] for l in dense]; adv = widths[name][0] * k + (45 if kind == 'Ll' else 0)
+        if kind == 'Lu' and ord(root) in cmap or root == 'u':  # bars sit half a stroke lower than stems end: bring them to the line
+            goal = 500 if root == 'u' else 1000; reach = (max(ys(raw(root))) - base) * k / goal
+            if .97 < reach < 1: lines = [[(x, y / reach if y > 0 else y) for x, y in l] for l in lines]
         if c == 'Q':  # a plain slanted tail
             ring = [l for l in lines_of(glyphs, cmap[ord('O')])]; x1 = max(x for l in ring for x, _ in l) * k
             lines = [[fit(x, y) for x, y in l] for l in ring] + [[(x1 - 340, 300), (x1, -40)]]

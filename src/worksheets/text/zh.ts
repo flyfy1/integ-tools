@@ -4,7 +4,7 @@ const text: WorksheetText = {
   ui: {
     pdf: '下载 PDF', pdfWorking: '正在生成 PDF…', print: '打印', pages: '（{n} 页）', page: '第 {i} 页，共 {n} 页', prev: '上一页', next: '下一页', preview: '练习纸预览，第 {i} 页，共 {n} 页',
     loading: '正在加载字形…', failed: '字形没有加载成功。', retry: '重试',
-    size: '大写字母高度', style: '描写样式', dashed: '虚线', gray: '浅灰', trace: '描写行数', fill: '写满一页', blank: '空白行数', repeat: '每行最多重复', asMany: '能放几个放几个',
+    size: '大写字母高度', style: '描写样式', dashed: '虚线', gray: '浅灰', empty: '空白行', trace: '描写行数', fill: '写满一页', blank: '空白行数', repeat: '每行最多重复', asMany: '能放几个放几个',
     lines: '辅助线', full: '顶线、中线、基线', base: '只有基线', none: '不要', paper: '纸张', letter: '美国信纸 Letter', a4: 'A4', direction: '方向', portrait: '竖版', landscape: '横版',
     more: '更多设置', example: '开头放一个实线范字', heading: '页顶加姓名、日期栏（Name / Date）', each: '每行内容单独一页',
     missing: '字体里没有、已略去的字符：{chars}', skipped: '没有生成页面：{names}', latin: '练习纸只支持拉丁字母（含带重音的字母），中文名请填拼音或英文名。',

@@ -4,7 +4,7 @@ const text: WorksheetText = {
   ui: {
     pdf: 'Descargar PDF', pdfWorking: 'Creando el PDF…', print: 'Imprimir', pages: '({n} páginas)', page: 'Página {i} de {n}', prev: 'Página anterior', next: 'Página siguiente', preview: 'Vista previa de la ficha, página {i} de {n}',
     loading: 'Cargando las letras…', failed: 'No se han podido cargar las letras.', retry: 'Reintentar',
-    size: 'Altura de la mayúscula', style: 'Letras para repasar', dashed: 'Discontinuas', gray: 'Gris claro', trace: 'Filas para repasar', fill: 'Llenar la página', blank: 'Filas vacías', repeat: 'Máximo de copias por fila', asMany: 'Las que quepan',
+    size: 'Altura de la mayúscula', style: 'Letras para repasar', dashed: 'Discontinuas', gray: 'Gris claro', empty: 'Líneas vacías', trace: 'Filas para repasar', fill: 'Llenar la página', blank: 'Filas vacías', repeat: 'Máximo de copias por fila', asMany: 'Las que quepan',
     lines: 'Líneas guía', full: 'Superior, media y base', base: 'Solo la línea base', none: 'Ninguna', paper: 'Papel', letter: 'Carta (Letter)', a4: 'A4', direction: 'Orientación', portrait: 'Vertical', landscape: 'Horizontal',
     more: 'Más ajustes', example: 'Empezar con un modelo en trazo continuo', heading: 'Línea para nombre y fecha arriba (Name / Date)', each: 'Cada línea en una página nueva',
     missing: 'No están en este alfabeto y se han omitido: {chars}', skipped: 'No se ha creado página para: {names}', latin: 'Las fichas usan el alfabeto latino, con letras acentuadas.',

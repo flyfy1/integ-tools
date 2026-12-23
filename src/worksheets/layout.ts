@@ -6,7 +6,8 @@ export const MM = 72 / 25.4
 export const PAPERS = { letter: [612, 792], a4: [595.28, 841.89] } as const
 export type Settings = {
   paper: keyof typeof PAPERS; landscape: boolean
-  style: 'dashed' | 'gray'; guides: 'full' | 'base' | 'none'
+  style: 'dashed' | 'gray' | 'empty' // empty: only the solid example, nothing to trace
+  guides: 'full' | 'base' | 'none'
   size: number // capital height in mm
   repeat: number // copies in a row at most; 0 = as many as fit
   trace: number // rows to trace below the example row; 0 = fill the page (only with one entry per page)
@@ -95,7 +96,7 @@ export function layout(entries: string[], letters: Letters, set: Settings, label
     const rowsOn = () => Math.floor((bottom - top0 + unit * 0.16 * scale) / pitch)
     measure()
     if (set.each) while (lines.length > rowsOn()) { ({ lines, scale } = fit(text, letters, scale * 0.92, inner)); measure() } // a very long entry still fits its page
-    const n = lines.length, fits = Math.max(1, rowsOn()), example = set.example ? 1 : 0
+    const n = lines.length, fits = Math.max(1, rowsOn()), example = set.example || set.style === 'empty' ? 1 : 0
     const blank = set.each ? Math.min(set.blank, Math.max(0, fits - n)) : set.blank
     const groups = set.each && !set.trace ? Math.max(1, Math.floor((fits - blank) / n)) : Math.max(1, set.trace + example)
 
@@ -106,7 +107,10 @@ export function layout(entries: string[], letters: Letters, set: Settings, label
       if (line) {
         const word = letters.write(line), wide = (word.x1 - word.x0) * scale, gap = unit * scale * 0.75
         const most = n > 1 ? 1 : Math.max(1, Math.floor((inner + gap + 0.01) / (wide + gap))), copies = set.repeat ? Math.min(most, set.repeat) : most
-        for (let i = 0; i < copies; i++) page!.marks.push({ shape: shape(letters, line, scale, first && i === 0 ? 'solid' : set.style), x: left + i * (wide + gap), y: base_ })
+        for (let i = 0; i < copies; i++) {
+          const look = first && i === 0 ? 'solid' : set.style
+          if (look !== 'empty') page!.marks.push({ shape: shape(letters, line, scale, look), x: left + i * (wide + gap), y: base_ })
+        }
       }
       y += pitch
     }
@@ -116,12 +120,12 @@ export function layout(entries: string[], letters: Letters, set: Settings, label
       const together = (groups + set.blank) * pitch
       for (const line of lines) {
         if (page && y + together - unit * 0.16 * scale > bottom + 0.01 && together <= bottom - top0) { while (y + pitch - unit * 0.16 * scale <= bottom + 0.01) row(null, false); open() }
-        for (let g = 0; g < groups; g++) row(line, set.example && g === 0)
+        for (let g = 0; g < groups; g++) row(line, example > 0 && g === 0)
         for (let b = 0; b < set.blank; b++) row(null, false)
       }
       return () => { while (y + pitch - unit * 0.16 * scale <= bottom + 0.01) row(null, false) }
     }
-    for (let g = 0; g < groups; g++) for (const line of lines) row(line, set.example && g === 0)
+    for (let g = 0; g < groups; g++) for (const line of lines) row(line, example > 0 && g === 0)
     for (let b = 0; b < blank; b++) row(null, false)
     if (!set.trace) while (y + pitch - unit * 0.16 * scale <= bottom + 0.01) row(null, false)
     return undefined

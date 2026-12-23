@@ -4,7 +4,7 @@ const text: WorksheetText = {
   ui: {
     pdf: 'PDF をダウンロード', pdfWorking: 'PDF を作成中…', print: '印刷', pages: '（{n} ページ）', page: '{i} / {n} ページ', prev: '前のページ', next: '次のページ', preview: '練習シートのプレビュー、{n} ページ中 {i} ページ目',
     loading: '文字を読み込み中…', failed: '文字を読み込めませんでした。', retry: '再試行',
-    size: '大文字の高さ', style: 'なぞる文字', dashed: '点線', gray: '薄いグレー', trace: 'なぞる行', fill: 'ページいっぱい', blank: '空白の行', repeat: '1 行の最大くり返し数', asMany: '入るだけ',
+    size: '大文字の高さ', style: 'なぞる文字', dashed: '点線', gray: '薄いグレー', empty: '空白の行', trace: 'なぞる行', fill: 'ページいっぱい', blank: '空白の行', repeat: '1 行の最大くり返し数', asMany: '入るだけ',
     lines: '罫線', full: '上・中央・基準線', base: '基準線のみ', none: 'なし', paper: '用紙', letter: 'US レター', a4: 'A4', direction: '向き', portrait: '縦', landscape: '横',
     more: 'その他の設定', example: '最初に実線の見本を入れる', heading: '上に名前と日付の欄（Name / Date）', each: '1 行ごとに新しいページにする',
     missing: 'この文字セットにないため省いた文字：{chars}', skipped: 'ページを作れなかった名前：{names}', latin: '使えるのはアルファベット（アクセント付きを含む）です。日本語の名前はローマ字で入力してください。',

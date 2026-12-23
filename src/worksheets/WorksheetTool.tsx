@@ -117,7 +117,7 @@ export function WorksheetTool({ T, kind }: P) {
     </div>
     <div className="ws-set">
       <p className="ws-hint">{u.privacy}</p>
-      {pick(u.style, 'style', [['dashed', u.dashed], ['gray', u.gray]])}
+      {pick(u.style, 'style', [['dashed', u.dashed], ['gray', u.gray], ['empty', u.empty]])}
       {pick(u.size, 'size', SIZES.map(([mm, inch]) => [mm, `\u2066${Math.round(mm)} mm (${inch} in)\u2069`]))}
       {pick(u.trace, 'trace', [...(set.each ? [[0, u.fill] as [number, string]] : []), ...count(1, 6)])}
       {pick(u.blank, 'blank', count(0, 4))}

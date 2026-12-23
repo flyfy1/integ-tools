@@ -25,7 +25,7 @@ const gap = (a, b) => { let d = Infinity; for (const p of a) for (const q of b) 
 
 test('letters touch the guide lines they belong to, within half a pen width', () => {
   for (const letters of [print, cursive]) {
-    const tolerance = 25; // of 1000; the pen is 55 wide
+    const tolerance = letters === print ? 12 : 25; // of 1000; the pen is 55 wide
     const { base, x, cap, desc } = letters.metrics, near = (a, b, what) => assert.ok(Math.abs(a - b) <= tolerance, `${what}: ${a} for ${b}`);
     assert.ok(Math.abs((x - base) / (cap - base) - 0.5) < 0.01, 'the middle line is halfway');
     for (const c of letters === print ? 'aceimnorsuvwxz' : 'aceimnorsuvwx') near(letters.write(c).y0, base, `${c} on the baseline`);
@@ -90,6 +90,13 @@ test('characters the alphabet lacks are named and never drawn', () => {
   const sheet = layout(['Влад', 'Emma 李'], print, NAMES);
   assert.equal(sheet.pages.length, 1); assert.deepEqual(sheet.skipped, ['Влад']); assert.deepEqual(sheet.missing, ['В', 'л', 'а', 'д', '李']);
   assert.equal(layout([''], print, NAMES).pages.length, 1); // ruled paper
+});
+
+test('every character an alphabet claims leaves ink; the empty style keeps only the example', async () => {
+  const listed = { print: Object.keys(JSON.parse(await file('print.json')).letters), cursive: [...JSON.parse(await file('cursive.json')).chars] };
+  for (const [letters, chars] of [[print, listed.print], [cursive, listed.cursive]]) assert.deepEqual(chars.filter((c) => c.trim() && letters.has(c) && !letters.write(c).lines.length), []);
+  for (const letters of [print, cursive]) for (const [c, n] of [['.', 1], ['!', 2], ['?', 2], [':', 2], ['i', 2], ['ë', 3]]) assert.ok(letters.write(c).lines.length >= n, `${c}: all its parts`);
+  for (const set of [NAMES, TEXT]) { const page = layout(['Mia'], print, { ...set, style: 'empty', example: false, heading: false }).pages[0]; assert.equal(page.marks.length, 1); assert.ok(page.rows.length > 5); }
 });
 
 test('dashes keep both ends of a stroke', () => {

@@ -4,7 +4,7 @@ const text: WorksheetText = {
   ui: {
     pdf: 'Download PDF', pdfWorking: 'Making the PDF…', print: 'Print', pages: '({n} pages)', page: 'Page {i} of {n}', prev: 'Previous page', next: 'Next page', preview: 'Worksheet preview, page {i} of {n}',
     loading: 'Loading the letters…', failed: 'The letters did not load.', retry: 'Try again',
-    size: 'Capital height', style: 'Letters to trace', dashed: 'Dashed', gray: 'Light gray', trace: 'Rows to trace', fill: 'Fill the page', blank: 'Empty rows', repeat: 'Most copies in a row', asMany: 'As many as fit',
+    size: 'Capital height', style: 'Letters to trace', dashed: 'Dashed', gray: 'Light gray', empty: 'Empty lines', trace: 'Rows to trace', fill: 'Fill the page', blank: 'Empty rows', repeat: 'Most copies in a row', asMany: 'As many as fit',
     lines: 'Guide lines', full: 'Top, middle and base', base: 'Baseline only', none: 'None', paper: 'Paper', letter: 'US Letter', a4: 'A4', direction: 'Page direction', portrait: 'Portrait', landscape: 'Landscape',
     more: 'More settings', example: 'Start with a solid example', heading: 'Name and date line at the top', each: 'Start each line on a new page',
     missing: 'Not in this alphabet, so left out: {chars}', skipped: 'No page was made for: {names}', latin: 'The worksheets use the Latin alphabet, including accented letters.',

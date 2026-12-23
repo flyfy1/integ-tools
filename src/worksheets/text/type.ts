@@ -7,7 +7,7 @@ export type WorksheetText = {
     pages: string // {n}
     page: string // {i} {n}
     prev: string; next: string; preview: string; loading: string; failed: string; retry: string
-    size: string; style: string; dashed: string; gray: string
+    size: string; style: string; dashed: string; gray: string; empty: string
     trace: string; fill: string; blank: string; repeat: string; asMany: string
     lines: string; full: string; base: string; none: string
     paper: string; letter: string; a4: string; direction: string; portrait: string; landscape: string
