@@ -59,8 +59,10 @@ test('long names shrink or wrap and are never cut off', () => {
   for (const letters of [print, cursive]) for (const paper of ['letter', 'a4']) for (const landscape of [false, true]) for (const size of [9.525, 25.4]) {
     const sheet = layout(long, letters, { ...NAMES, paper, landscape, size });
     assert.equal(sheet.pages.length, long.length); insidePage(sheet);
+    for (const page of sheet.pages) assert.ok(page.marks.some((m) => sheet.shapes[m.shape].gray > 0.2), 'something to trace');
     const text = layout([long.join(' ')], letters, { ...TEXT, paper, landscape, size }, label); insidePage(text);
   }
+  for (const trace of [1, 6]) assert.equal(layout(long, print, { ...NAMES, landscape: true, size: 25.4, trace, blank: 4 }).pages.length, long.length);
   const wrapped = layout(['Maria Fernanda Gonzalez-Rodriguez'], print, NAMES).pages[0];
   assert.ok(wrapped.rows[0].cap > 50 && new Set(wrapped.marks.map((m) => m.y)).size > 2);
   const one = layout(['Christopher Montgomery'], print, NAMES).pages[0]; // only a little too long: smaller, one row

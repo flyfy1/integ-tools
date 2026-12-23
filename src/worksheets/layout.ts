@@ -95,10 +95,15 @@ export function layout(entries: string[], letters: Letters, set: Settings, label
     }
     const rowsOn = () => Math.floor((bottom - top0 + unit * 0.16 * scale) / pitch)
     measure()
-    if (set.each) while (lines.length > rowsOn()) { ({ lines, scale } = fit(text, letters, scale * 0.92, inner)); measure() } // a very long entry still fits its page
-    const n = lines.length, fits = Math.max(1, rowsOn()), example = set.example || set.style === 'empty' ? 1 : 0
-    const blank = set.each ? Math.min(set.blank, Math.max(0, fits - n)) : set.blank
-    const groups = set.each && !set.trace ? Math.max(1, Math.floor((fits - blank) / n)) : Math.max(1, set.trace + example)
+    // on a page of its own an entry always has room for the example and one copy to trace
+    const example = set.example || set.style === 'empty' ? 1 : 0, least = 1 + (set.style === 'empty' ? 0 : example)
+    if (set.each) while (lines.length * least > rowsOn()) { ({ lines, scale } = fit(text, letters, scale * 0.92, inner)); measure() } // a very long entry still fits its page
+    const n = lines.length, fits = Math.max(1, rowsOn())
+    let blank = set.blank, groups = Math.max(1, set.trace + example)
+    if (set.each) { // never more than the one page
+      groups = Math.min(Math.floor(fits / n), set.trace ? groups : Math.max(least, Math.floor((fits - blank) / n)))
+      blank = Math.min(blank, fits - groups * n)
+    }
 
     const row = (line: string | null, first: boolean) => {
       if (!page || y + pitch - unit * 0.16 * scale > bottom + 0.01) open()
