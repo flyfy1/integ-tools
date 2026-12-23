@@ -79,6 +79,8 @@ test('all localized routes mount with the already-loaded comments SDK', async ()
         const comments = document.querySelector('integ-comments');
         assert.equal(comments.loadedResource, `tool:${tool.slug}`);
         assert.equal(comments.loadedLanguage, locale);
+        const feedback = document.querySelectorAll('.tool-feedback integ-feedback');
+        assert.deepEqual([...feedback].map(el => [el.getAttribute('item'), el.lang]), [[tool.name, locale]]);
         if (tool.kind === 'component-scanner') {
           assert.ok(document.querySelector('video[playsinline]'));
           assert.equal(document.querySelectorAll('.scanner-bands select').length, 4);

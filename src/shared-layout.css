@@ -110,3 +110,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .tool-related ul { list-style:none; padding:0; margin:0 0 16px; display:flex; flex-wrap:wrap; gap:8px 20px; }
 .tool-related a { color:var(--il-text); }
 .tool-languages { color:var(--il-muted); line-height:1.9; margin:0; }
+/* The feedback button sits right under the tool, on screen only. */
+.tool-feedback { margin:-20px 0 28px; color:var(--il-muted); }
+@media print { .tool-feedback { display:none; } }
