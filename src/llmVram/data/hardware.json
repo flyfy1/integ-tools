@@ -1,0 +1,278 @@
+{
+ "checked": "2026-12-23",
+ "gpus": [
+  {
+   "id": "rtx-5090",
+   "name": "RTX 5090",
+   "gb": 32,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rtx-5080",
+   "name": "RTX 5080",
+   "gb": 16,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rtx-5070-ti",
+   "name": "RTX 5070 Ti",
+   "gb": 16,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rtx-5070",
+   "name": "RTX 5070",
+   "gb": 12,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rtx-5060-ti-16-gb",
+   "name": "RTX 5060 Ti 16 GB",
+   "gb": 16,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rtx-5060-ti-8-gb",
+   "name": "RTX 5060 Ti 8 GB",
+   "gb": 8,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rtx-5060",
+   "name": "RTX 5060",
+   "gb": 8,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rtx-5050",
+   "name": "RTX 5050",
+   "gb": 8,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rtx-4090",
+   "name": "RTX 4090",
+   "gb": 24,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rtx-4080-4080-super",
+   "name": "RTX 4080 / 4080 SUPER",
+   "gb": 16,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rtx-4070-ti-super",
+   "name": "RTX 4070 Ti SUPER",
+   "gb": 16,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rtx-4070-super-ti",
+   "name": "RTX 4070 / SUPER / Ti",
+   "gb": 12,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rtx-4060-ti-16-gb",
+   "name": "RTX 4060 Ti 16 GB",
+   "gb": 16,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rtx-4060-ti-8-gb",
+   "name": "RTX 4060 Ti 8 GB",
+   "gb": 8,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rtx-4060",
+   "name": "RTX 4060",
+   "gb": 8,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rtx-3090-3090-ti",
+   "name": "RTX 3090 / 3090 Ti",
+   "gb": 24,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rtx-3080-ti",
+   "name": "RTX 3080 Ti",
+   "gb": 12,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rtx-3080-12-gb",
+   "name": "RTX 3080 12 GB",
+   "gb": 12,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rtx-3080-10-gb",
+   "name": "RTX 3080 10 GB",
+   "gb": 10,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rtx-3070-3070-ti",
+   "name": "RTX 3070 / 3070 Ti",
+   "gb": 8,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rtx-3060-ti",
+   "name": "RTX 3060 Ti",
+   "gb": 8,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rtx-3060-12-gb",
+   "name": "RTX 3060 12 GB",
+   "gb": 12,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rtx-3060-8-gb",
+   "name": "RTX 3060 8 GB",
+   "gb": 8,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rtx-3050-8-gb",
+   "name": "RTX 3050 8 GB",
+   "gb": 8,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rtx-2080-ti",
+   "name": "RTX 2080 Ti",
+   "gb": 11,
+   "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+  },
+  {
+   "id": "rx-9070-xt",
+   "name": "RX 9070 XT",
+   "gb": 16,
+   "source": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html"
+  },
+  {
+   "id": "rx-9070",
+   "name": "RX 9070",
+   "gb": 16,
+   "source": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070.html"
+  },
+  {
+   "id": "rx-9060-xt-16-gb",
+   "name": "RX 9060 XT 16 GB",
+   "gb": 16,
+   "source": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html"
+  },
+  {
+   "id": "rx-7900-xtx",
+   "name": "RX 7900 XTX",
+   "gb": 24,
+   "source": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html"
+  },
+  {
+   "id": "rx-7900-xt",
+   "name": "RX 7900 XT",
+   "gb": 20,
+   "source": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xt.html"
+  },
+  {
+   "id": "rtx-pro-6000",
+   "name": "RTX PRO 6000 Blackwell",
+   "gb": 96,
+   "source": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/"
+  },
+  {
+   "id": "l40s",
+   "name": "L40S",
+   "gb": 48,
+   "source": "https://www.nvidia.com/en-us/data-center/l40s/"
+  },
+  {
+   "id": "a100-80gb",
+   "name": "A100 80 GB",
+   "gb": 80,
+   "source": "https://www.nvidia.com/en-us/data-center/a100/"
+  },
+  {
+   "id": "h100-80gb",
+   "name": "H100 80 GB",
+   "gb": 80,
+   "source": "https://www.nvidia.com/en-us/data-center/h100/"
+  },
+  {
+   "id": "h200",
+   "name": "H200 141 GB",
+   "gb": 141,
+   "source": "https://www.nvidia.com/en-us/data-center/h200/"
+  }
+ ],
+ "macs": [
+  {
+   "gb": 8,
+   "share": 0.667,
+   "source": "https://github.com/peteonrails/voxtype/issues/763"
+  },
+  {
+   "gb": 16,
+   "share": 0.74,
+   "source": "https://github.com/leejet/stable-diffusion.cpp/issues/1706"
+  },
+  {
+   "gb": 24,
+   "share": 0.74,
+   "source": "https://github.com/0xShug0/audio.cpp/issues/356"
+  },
+  {
+   "gb": 32,
+   "share": 0.78,
+   "source": "https://github.com/ggml-org/llama.cpp/issues/18257"
+  },
+  {
+   "gb": 36,
+   "share": 0.78,
+   "source": "https://github.com/ollama/ollama/issues/19905"
+  },
+  {
+   "gb": 48,
+   "share": 0.78,
+   "source": "https://github.com/ggml-org/llama.cpp/issues/20141"
+  },
+  {
+   "gb": 64,
+   "share": 0.81,
+   "source": "https://github.com/ollama/ollama/issues/15995"
+  },
+  {
+   "gb": 96,
+   "share": 0.75,
+   "source": "https://github.com/ollama/ollama/issues/10668",
+   "old": true
+  },
+  {
+   "gb": 128,
+   "share": 0.84,
+   "source": "https://github.com/ggml-org/llama.cpp/issues/22381"
+  },
+  {
+   "gb": 192,
+   "share": 0.84,
+   "source": "https://github.com/ollama/ollama/issues/12847"
+  },
+  {
+   "gb": 256,
+   "share": 0.87,
+   "source": "https://github.com/ollama/ollama/issues/12900"
+  },
+  {
+   "gb": 512,
+   "share": 0.906,
+   "source": "https://github.com/ggml-org/llama.cpp/issues/20668"
+  }
+ ]
+}

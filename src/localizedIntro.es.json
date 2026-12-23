@@ -103,6 +103,10 @@
   "intro": "Crea códigos QR personalizables a partir de un enlace o de un texto y descárgalos como PNG o SVG. Es útil para carteles, tarjetas, menús o cualquier material impreso o digital que deba llevar a una web o mostrar un texto. Todo se genera en tu navegador.",
   "meta": "Convierte un enlace o un texto en un código QR personalizable y descárgalo en PNG o SVG. Gratis, sin registro y generado en tu navegador."
  },
+ "llm-vram-calculator": {
+  "intro": "Elige tu tarjeta gráfica, tu Mac o una cantidad de GB y verás qué modelos abiertos caben y con qué cuantización. También puedes elegir un modelo y ver cuánto ocupan los pesos, la caché KV y el extra. Si no está en la lista, pega su config.json.",
+  "meta": "Calcula la VRAM que necesita un LLM: elige tu tarjeta o Mac y mira qué modelos caben y con qué cuantización, o elige un modelo y obtén su memoria. Gratis."
+ },
  "image-editor": {
   "intro": "Edita imágenes directamente en el navegador: recorta a una proporción o a un tamaño para redes sociales, gira y voltea, cambia el tamaño, añade color de fondo, márgenes y esquinas redondeadas, y exporta a PNG, JPEG o WebP comparando el peso con el original. Los datos EXIF y GPS se eliminan y la imagen nunca se sube.",
   "meta": "Editor de imágenes gratuito: recorta, gira, redimensiona, añade fondo y esquinas redondeadas, y exporta PNG, JPEG o WebP sin EXIF. Todo ocurre en tu navegador."

@@ -1,0 +1,52 @@
+import type { VramText } from './type.ts'
+
+const text: VramText = {
+  ui: {
+    mode: 'Sentido del cálculo', run: '¿Qué puedo ejecutar?', fit: '¿Cabe este modelo?',
+    hardware: 'Mi hardware', pc: 'Tarjeta de PC', mac: 'Mac', enter: 'Indicar GB', card: 'Tarjeta', workstation: 'Estación de trabajo y servidor', count: 'Cuántas', unified: 'Memoria unificada', share: 'Parte que puede usar la GPU', gbField: 'Memoria de GPU en GB',
+    model: 'Modelo', other: 'Otro modelo…', yourModel: 'Tu modelo',
+    params: 'Parámetros, en miles de millones (B)', layers: 'Capas', heads: 'Cabezas KV', headSize: 'Tamaño de cabeza', maxCtx: 'Contexto máximo que admite', auto: 'auto', tableOnGpu: 'Cargar también la tabla de búsqueda en la GPU',
+    context: 'Contexto', lowest: 'Calidad mínima', quant: 'Cuantización', cache: 'Precisión de la caché', kv: { f16: '16 bits', q8_0: '8 bits', q4_0: '4 bits' }, bits: 'bits', defaultMark: 'predeterminada',
+    copyLink: 'Copiar enlace', copied: 'Enlace copiado', useBar: 'Copia desde la barra de direcciones',
+    word: { room: 'cabe con margen', tight: 'cabe justo', no: 'no cabe' },
+    answer: '{hw}: caben {n} de {total} modelos de la lista en {q} o mejor, con {ctx} tokens de contexto.', gpuMem: '{n} GB de memoria de GPU', macName: 'Mac de {n} GB', macUsable: 'La GPU puede usar unos {gb} GB.', together: 'En total suman {gb} GB.',
+    keyRoom: 'cabe y sobra 1 GB o más', keyRoomCard: 'cabe y sobra 1 GB o más por tarjeta',
+    hRoom: 'Cabe con margen', hTight: 'Cabe justo', hNo: 'No cabe en {q}', noneRoom: 'Nada con estos ajustes. Prueba un contexto más corto o una calidad mínima más baja.', tightHint: 'Queda menos de 1 GB libre en cada dispositivo. Cierra otras aplicaciones o acorta el contexto.', none: 'Ninguno.',
+    tableIn: '+{gb} GB de tabla en la memoria del sistema', ctxLimited: 'contexto limitado a {ctx}', native: '4 bits nativo', at: 'en {q}', moe: 'MoE, {total} en total, {active} activos', levels: 'Niveles de cuantización',
+    needs: '{model} en {q} con {ctx} tokens necesita unos', askParams: 'Escribe el número de parámetros para obtener el total.', askParamsHint: 'Solo la caché necesita {gb} GB con {ctx} tokens. El número de parámetros está en la ficha del modelo, por ejemplo 35B. En un modelo de mezcla de expertos usa el total, no los activos.',
+    weights: 'Pesos', kvCache: 'Caché KV', overhead: 'Extra',
+    howFixed: 'Tamaño del {file}archivo publicado{/file}. Este modelo se publicó en 4 bits y otros niveles apenas ahorran nada.', howFile: 'Tamaño del {file}archivo {q} publicado{/file}', howFormula: '{p}B parámetros × {b} bits', perToken: '× {ctx} tokens, {kv}', state: '+ {mb} MB de estado fijo de las capas de atención lineal', howOverhead: 'Reserva para búferes de trabajo',
+    noteCtx: '{model} admite hasta {ctx} tokens, y ese es el valor usado.', tableCounted: 'Incluye la tabla de búsqueda de embeddings, de {gb} GB.', tableNot: 'Sin contar: una tabla de búsqueda de embeddings de {gb} GB. llama.cpp la deja en la memoria del sistema o la lee del disco. En un Mac comparte la misma memoria.',
+    where: 'Dónde cabe', cardN: 'Tarjeta de {n} GB', caption: '{model} con {ctx} tokens, todos los niveles', level: 'Nivel', total: 'Total', source: 'Tamaños de capa tomados de {file}config.json{/file}, revisado el {date}.', mirror: 'Leído de una copia pública, porque el original pide iniciar sesión.',
+    groups: { full: 'capas completas', window: 'capas de ventana ({n} tokens)', layers: 'capas', heads: 'cabezas KV', latent: 'valores latentes', indexer: 'cachés de índice', passes: 'pasadas', values: 'valores' },
+    paste: {
+      label: 'Pegar config.json', optional: 'opcional, no sale de tu navegador', read: 'Leído: {name}.', est: 'Parámetros calculados a partir de las capas: {p}B. Compruébalo en la ficha del modelo.', noEst: 'Esta configuración no indica el número de parámetros. Escríbelo abajo; está en la ficha del modelo.',
+      badJson: 'No es JSON válido. Pega el archivo entero, desde la primera { hasta la última }.', badConfig: 'No se pudieron leer los tamaños de capa. Pega el config.json completo.',
+      unmodelled: 'Este modelo usa un tipo de atención que aquí no se calcula. Esas capas se cuentan como completas, así que la caché es un límite superior aproximado.', unknown: 'La configuración tiene ajustes que aquí no se reconocen ({names}) y que pueden cambiar la caché. Toma esa cifra como una suposición.', windowUnclear: 'La configuración indica una ventana deslizante, pero no qué capas la usan. Todas se cuentan como completas, así que los contextos largos pueden necesitar menos.',
+    },
+  },
+  article: {
+    title: 'Cómo se calculan las cifras',
+    intro: 'Se supone el uso de <a href="{uLlama}">llama.cpp</a> con archivos GGUF, como hacen Ollama y LM Studio con la mayoría de modelos, y una sola conversación a la vez. Aquí 1 GB son 1024³ bytes. Hugging Face usa 1000³, por eso allí el mismo archivo parece un 7% mayor.',
+    weightsH: 'Pesos', weights: 'En los modelos de la lista es el tamaño de un archivo GGUF publicado, sin la tabla de búsqueda que no va a la GPU. Si no hay archivo, y para tu propio modelo, se usa:', weightsFormula: 'parámetros × bits por peso ÷ 8',
+    weights2: 'Los bits por peso son los que el proyecto llama.cpp <a href="{uQuant}">midió en Llama 3.1 8B</a>. En los modelos de mezcla de expertos se cuentan todos los expertos. No se incluyen los codificadores de imagen y audio.', bpw: 'Bits por peso usados aquí',
+    kvH: 'Caché KV', kvFormula: 'capas × cabezas KV × tamaño de cabeza × 2 × tokens × bytes por valor', kv: 'Ese es el caso normal. Tres tipos de capa se cuentan de otra forma, según el código de llama.cpp:',
+    kvWindow: '<b>Ventana deslizante</b> (Gemma, gpt-oss, Muse Glimmer, Olmo): dejan de crecer al llegar a la ventana más un lote de 512 tokens.', kvLatent: '<b>Atención latente</b> (DeepSeek R1, GLM 4.7 Flash, Mistral Small 4): un vector comprimido por token.', kvLinear: '<b>Atención lineal</b> (Qwen3.5 y posteriores): un estado fijo pequeño; solo una de cada cuatro capas tiene una caché que crece.',
+    overheadH: 'Extra y criterio para decir que cabe', overhead: 'El extra es una reserva fija de 0,5 GB por dispositivo, no un cálculo: los registros públicos muestran entre 0,3 y 0,65 GB con los ajustes por defecto y más de 1 GB con contextos muy largos. «Cabe con margen» significa que queda 1 GB o más en cada dispositivo, el mismo margen que <a href="{uCommon}">usa llama.cpp</a>. Con varias tarjetas las capas no se reparten por igual, así que un ajuste justo puede fallar.',
+    macH: 'Memoria del Mac', mac: 'Apple describe el límite como <a href="{uApple}">una aproximación</a> y no publica la proporción. Estos valores salen de registros públicos. Si tu Mac indica otro, mueve el control.', macCaption: 'Parte de la memoria del Mac que usa la GPU por defecto', macHead: ['Memoria', 'Para la GPU', 'Parte', 'Fuente'], log: 'registro', oldMac: 'macOS anterior',
+    offH: 'Margen de error', off: 'Frente a {files} archivos publicados, la fórmula sola se queda a menos del 5% en el {within}% de ellos. Los peores casos son {low} ({lowOff}) y {high} ({highOff}).',
+    off2: 'La diferencia viene sobre todo de capas cuyo ancho no admiten los formatos K y de archivos «dinámicos» que eligen la precisión por capa. Si un modelo cabe justo, mira el tamaño del archivo antes de descargarlo.',
+    fileSummary: 'La fórmula frente a todos los archivos Q4_K_M', fileCaption: 'GB decimales, como en Hugging Face, sin las tablas de búsqueda', fileHead: ['Modelo', 'Fórmula', 'Archivo', 'Diferencia'],
+    logCaption: 'La caché frente a los registros de llama.cpp, en MiB', logHead: ['Modelo y ajuste', 'Estimación', 'Registro', 'Diferencia'], logWhat: '{ctx} tokens, caché de {kv}', slots: '4 ranuras',
+    notH: 'Qué no cubre', not: 'No están DeepSeek V4, GLM 5, Kimi K3, MiniMax M3, Mistral Large 4, NemoChonk ni Inkling, porque sus reglas aún no se han comprobado. Tampoco se cubren el entrenamiento, varios usuarios a la vez, la decodificación especulativa ni repartir un modelo entre la GPU y la memoria del sistema.',
+    sourcesH: 'Modelos y fuentes', sourcesSummary: 'Ver la lista completa', sourcesCaption: '{n} modelos, con 8K de contexto en Q4_K_M salvo indicación', sourcesHead: ['Modelo', 'Pesos', 'Total', 'Contexto máximo', 'Fuente'], native: '4 bits nativo', mirror: 'copia', readOn: 'Revisión más antigua de un modelo: {date}.',
+    cards: 'La memoria de las tarjetas viene de las páginas de <a href="{uNvidia}">NVIDIA</a> y <a href="{uAmd}">AMD</a>. Las versiones para portátil suelen tener menos: indica los GB a mano. Los nombres de modelos y productos pertenecen a sus dueños y solo sirven para identificarlos.',
+  },
+  faq: [
+    { q: '¿Cuánta VRAM necesito para un modelo de 70B?', a: 'Unos {l4} GB para Llama 3.3 70B en Q4_K_M con 8K de contexto: dos tarjetas de 24 GB o un Mac de 64 GB. En Q8_0 necesita unos {l8} GB. Una sola tarjeta de 24 GB no basta, ni siquiera en Q2_K ({l2} GB).' },
+    { q: '¿Cuánta memoria de un Mac puede usar la GPU?', a: 'No toda. Los registros recientes muestran cerca del {m24}% en Mac de 16 y 24 GB, {m32}% de 32 a 48 GB, {m64}% en 64 GB y {m128}% en 128 GB. El comando sudo sysctl iogpu.wired_limit_mb=N sube el límite hasta el próximo reinicio. Deja varios GB para macOS.' },
+    { q: '¿Los modelos MoE necesitan menos VRAM?', a: 'No. Los parámetros activos influyen en la velocidad, pero hay que cargar todos los expertos. Qwen4 35B-A3B tiene 3B activos y sus pesos ocupan {q4w} GB en Q4_K_M.' },
+    { q: '¿Cuánta VRAM más usa un contexto largo?', a: 'Depende de las capas de atención. De 8K a 128K tokens, la caché de 16 bits de Llama 3.3 70B pasa de {lk8} a {lk128} GB, la de Gemma 4 31B de {gk8} a {gk128} GB y la de Qwen4 35B-A3B de {qk8} a {qk128} GB.' },
+  ],
+}
+export default text

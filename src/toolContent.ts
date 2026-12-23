@@ -153,6 +153,17 @@ const iePrivacy: Record<Locale, string> = {
   id: "Tidak. Gambar dibuka, diedit, dan dienkode hanya di browser ini; tidak ada yang diunggah. File hasil ekspor tidak berisi metadata EXIF atau lokasi GPS.",
 };
 
+// VRAM calculator: names the two directions in words; the explanation and most of the FAQ live in llmVram/ (lazy).
+const vramSteps: Record<Locale, string[]> = {
+  en: ["Under “What can I run?”, choose a card, a Mac or a number of GB. The list shows each model’s best level that fits.", "Click a model, or open “Will it fit?”, to see weights, KV cache and overhead for any level.", "Set the context length you really use; long contexts can need many GB.", "“Copy link” saves the current settings in the address."],
+  zh: ["在「我能跑哪些模型？」里选显卡、Mac 或直接填 GB，列表会给出每个模型放得下的最高档位。", "点模型名，或切到「这个模型放得下吗？」，查看任意档位的权重、KV 缓存和额外开销。", "按实际使用设置上下文长度，长上下文可能多占很多显存。", "「复制链接」会把当前设置写进网址。"],
+  es: ["En «¿Qué puedo ejecutar?», elige una tarjeta, un Mac o una cantidad de GB. La lista muestra el mejor nivel que cabe de cada modelo.", "Pulsa un modelo o abre «¿Cabe este modelo?» para ver pesos, caché KV y extra en cualquier nivel.", "Indica el contexto que usas de verdad: uno largo puede necesitar muchos GB.", "«Copiar enlace» guarda los ajustes en la dirección."],
+  hi: ["“मेरे हार्डवेयर पर क्या चलेगा?” में कार्ड, Mac या GB चुनें। सूची हर मॉडल का सबसे अच्छा स्तर दिखाती है जो आ जाता है।", "मॉडल पर क्लिक करें या “क्या यह मॉडल आएगा?” खोलें और किसी भी स्तर के वेट्स, KV कैश और अतिरिक्त जगह देखें।", "कॉन्टेक्स्ट उतना रखें जितना सच में चाहिए; लंबा कॉन्टेक्स्ट कई GB ले सकता है।", "“लिंक कॉपी करें” मौजूदा सेटिंग पते में सेव करता है।"],
+  ar: ["في «ما الذي يمكنني تشغيله؟» اختر بطاقة أو جهاز Mac أو سعة بالـ GB. تعرض القائمة أفضل مستوى يتسع لكل نموذج.", "اضغط على نموذج أو افتح «هل يتسع هذا النموذج؟» لرؤية الأوزان وذاكرة KV المؤقتة والإضافي لأي مستوى.", "حدد طول السياق الذي تستخدمه فعلًا؛ فالسياق الطويل قد يحتاج إلى سعة كبيرة.", "يحفظ «نسخ الرابط» الإعدادات الحالية في العنوان."],
+  ja: ["「何が動く？」でカード、Mac、または GB 数を選ぶと、各モデルで載る最も高いレベルが一覧に出ます。", "モデル名を押すか「このモデルは載る？」を開くと、各レベルの重み・KV キャッシュ・その他を確認できます。", "コンテキストは実際に使う長さに設定します。長いと数 GB 以上増えることがあります。", "「リンクをコピー」で現在の設定を含む URL をコピーします。"],
+  id: ["Di “Model apa yang bisa saya jalankan?”, pilih kartu, Mac, atau jumlah GB. Daftar menampilkan tingkat terbaik yang muat untuk tiap model.", "Klik model atau buka “Apakah model ini muat?” untuk melihat bobot, cache KV, dan memori tambahan di tiap tingkat.", "Atur panjang konteks yang benar-benar Anda pakai; konteks panjang bisa butuh banyak GB.", "“Salin tautan” menyimpan pengaturan saat ini di alamat."],
+};
+
 // stepsFromHow: the steps are the existing "how" text split into sentences, so pages show them instead of that paragraph.
 // about: extra "about" copy beyond the description shown in the hero (undefined when there is none).
 // summary: the one-sentence description built from the tool's fields / modes.
@@ -183,6 +194,8 @@ export function toolContent(tool: Tool, locale: Locale): ToolContent {
     steps = [fill(s.content, { content: l.content }), fill(s.options, { options: [l.correction, l.size, l.margin, l.foreground, l.background].join(join) }), fill(s.download, { png: l.downloadPng, svg: l.downloadSvg })];
   } else if (tool.kind === "image-editor") {
     steps = ieSteps[locale].map(step => fill(step, ieLabels[locale].tabs));
+  } else if (tool.kind === "llm-vram") {
+    steps = vramSteps[locale];
   } else if (tool.kind.startsWith("codex-")) {
     // Custom calculators with their own UI: the existing "how" paragraph is the guidance.
     steps = [];
@@ -213,7 +226,7 @@ export function toolContent(tool: Tool, locale: Locale): ToolContent {
     ...(tool.category === "finance" ? [{ q: q.advice, a: t.note }] : []),
     ...(tool.category === "ai" ? [{ q: q.prices, a: t.timeSensitive }] : []),
   ];
-  return { steps, stepsFromHow: tool.kind === "component-scanner" || tool.kind === "image-editor", about, summary, example, exampleOutput, startingRows, faq, related: relatedTools(tool) };
+  return { steps, stepsFromHow: ["component-scanner", "image-editor", "llm-vram"].includes(tool.kind), about, summary, example, exampleOutput, startingRows, faq, related: relatedTools(tool) };
 }
 
 // Hero paragraph under the H1: the localized intro when there is one, else the description.

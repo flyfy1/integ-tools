@@ -1,0 +1,1241 @@
+[
+ {
+  "id": "qwen4-35b-a3b",
+  "name": "Qwen4 35B-A3B",
+  "params": 35896231808,
+  "tableParams": 20480458787,
+  "moe": "35B total, 3B active",
+  "gguf": {
+   "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+   "files": {
+    "Q8_0": 38232743968,
+    "Q6_K": 29186982176,
+    "Q5_K_M": 27017823008,
+    "Q4_K_M": 23664328992,
+    "IQ4_XS": 20516282656
+   },
+   "table": {
+    "Q8_0": 21760487424,
+    "Q6_K": 21760487424,
+    "Q5_K_M": 15360344064,
+    "Q4_K_M": 11520258048,
+    "IQ4_XS": 11520258048
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 10,
+    "elems": 1024,
+    "label": "10 full layers × 2 KV heads × 256 × 2"
+   },
+   {
+    "kind": "full",
+    "layers": 10,
+    "elems": 256,
+    "label": "10 indexer caches × 128 × 2"
+   }
+  ],
+  "stateBytes": 65863680,
+  "maxCtx": 1048576,
+  "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "qwen3.8-27b",
+  "name": "Qwen3.8 27B",
+  "params": 27320697856,
+  "gguf": {
+   "url": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
+   "files": {
+    "Q8_0": 29047086048,
+    "Q6_K": 21980441504,
+    "Q5_K_M": 19870878624,
+    "Q4_K_M": 16564259744,
+    "IQ4_XS": 14352911264
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 16,
+    "elems": 2048,
+    "label": "16 full layers × 4 KV heads × 256 × 2"
+   }
+  ],
+  "stateBytes": 156893184,
+  "maxCtx": 262144,
+  "source": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "qwen3.6-35b-a3b",
+  "name": "Qwen3.6 35B-A3B",
+  "params": 34660610688,
+  "moe": "35B total, 3B active",
+  "gguf": {
+   "url": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF",
+   "files": {
+    "Q8_0": 36903140320,
+    "Q6_K": 29308320736,
+    "Q5_K_M": 26456194016,
+    "Q4_K_M": 22134528992,
+    "IQ4_XS": 17730509792,
+    "Q3_K_M": 16600710112
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 10,
+    "elems": 1024,
+    "label": "10 full layers × 2 KV heads × 256 × 2"
+   }
+  ],
+  "stateBytes": 65863680,
+  "maxCtx": 262144,
+  "source": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "qwen3.6-27b",
+  "name": "Qwen3.6 27B",
+  "params": 26895998464,
+  "gguf": {
+   "url": "https://huggingface.co/unsloth/Qwen3.6-27B-GGUF",
+   "files": {
+    "Q8_0": 28595763424,
+    "Q6_K": 22523238624,
+    "Q5_K_M": 19509790944,
+    "Q4_K_M": 16817244384,
+    "IQ4_XS": 15440005344,
+    "Q3_K_M": 13586217184
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 16,
+    "elems": 2048,
+    "label": "16 full layers × 4 KV heads × 256 × 2"
+   }
+  ],
+  "stateBytes": 156893184,
+  "maxCtx": 262144,
+  "source": "https://huggingface.co/Qwen/Qwen3.6-27B/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "qwen3.5-9b",
+  "name": "Qwen3.5 9B",
+  "params": 8953803264,
+  "gguf": {
+   "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF",
+   "files": {
+    "Q8_0": 9527502048,
+    "Q6_K": 7458301152,
+    "Q5_K_M": 6577841376,
+    "Q4_K_M": 5680522464,
+    "IQ4_XS": 5168653536,
+    "Q3_K_M": 4673643744
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 8,
+    "elems": 2048,
+    "label": "8 full layers × 4 KV heads × 256 × 2"
+   }
+  ],
+  "stateBytes": 52690944,
+  "maxCtx": 262144,
+  "source": "https://huggingface.co/Qwen/Qwen3.5-9B/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "qwen3.5-4b",
+  "name": "Qwen3.5 4B",
+  "params": 4205751296,
+  "gguf": {
+   "url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF",
+   "files": {
+    "Q8_0": 4482403488,
+    "Q6_K": 3525956768,
+    "Q5_K_M": 3143656608,
+    "Q4_K_M": 2740937888,
+    "IQ4_XS": 2477053088,
+    "Q3_K_M": 2293388448
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 8,
+    "elems": 2048,
+    "label": "8 full layers × 4 KV heads × 256 × 2"
+   }
+  ],
+  "stateBytes": 52690944,
+  "maxCtx": 262144,
+  "source": "https://huggingface.co/Qwen/Qwen3.5-4B/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "qwen3-32b",
+  "name": "Qwen3 32B",
+  "params": 32762123264,
+  "gguf": {
+   "url": "https://huggingface.co/bartowski/Qwen_Qwen3-32B-GGUF",
+   "files": {
+    "Q8_0": 34817719616,
+    "Q6_K": 26883306816,
+    "Q5_K_M": 23214831936,
+    "Q4_K_M": 19762149696,
+    "IQ4_XS": 17690495296,
+    "Q3_K_M": 15971777856,
+    "Q2_K": 12344652096
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 64,
+    "elems": 2048,
+    "label": "64 full layers × 8 KV heads × 128 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 40960,
+  "source": "https://huggingface.co/Qwen/Qwen3-32B/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "qwen3-coder-30b-a3b",
+  "name": "Qwen3 Coder 30B-A3B",
+  "params": 30532122624,
+  "moe": "30B total, 3B active",
+  "gguf": {
+   "url": "https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+   "files": {
+    "Q8_0": 32483935392,
+    "Q6_K": 25092535456,
+    "Q5_K_M": 21725584544,
+    "Q4_K_M": 18556689568,
+    "IQ4_XS": 16378076320,
+    "Q3_K_M": 14711850144,
+    "Q2_K": 11258612896
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 48,
+    "elems": 1024,
+    "label": "48 full layers × 4 KV heads × 128 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 262144,
+  "source": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "qwen3-14b",
+  "name": "Qwen3 14B",
+  "params": 14768307200,
+  "gguf": {
+   "url": "https://huggingface.co/bartowski/Qwen_Qwen3-14B-GGUF",
+   "files": {
+    "Q8_0": 15698534432,
+    "Q6_K": 12121937952,
+    "Q5_K_M": 10514570272,
+    "Q4_K_M": 9001753632,
+    "IQ4_XS": 8110730272,
+    "Q3_K_M": 7321313312,
+    "Q2_K": 5753984032
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 40,
+    "elems": 2048,
+    "label": "40 full layers × 8 KV heads × 128 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 40960,
+  "source": "https://huggingface.co/Qwen/Qwen3-14B/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "qwen3-8b",
+  "name": "Qwen3 8B",
+  "params": 8190735360,
+  "gguf": {
+   "url": "https://huggingface.co/unsloth/Qwen3-8B-GGUF",
+   "files": {
+    "Q8_0": 8709519168,
+    "Q6_K": 6725900096,
+    "Q5_K_M": 5851113280,
+    "Q4_K_M": 5027784512,
+    "IQ4_XS": 4581287744,
+    "Q3_K_M": 4124161856,
+    "Q2_K": 3281733440
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 36,
+    "elems": 2048,
+    "label": "36 full layers × 8 KV heads × 128 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 40960,
+  "source": "https://huggingface.co/Qwen/Qwen3-8B/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "qwen3-4b",
+  "name": "Qwen3 4B",
+  "params": 4022468096,
+  "gguf": {
+   "url": "https://huggingface.co/unsloth/Qwen3-4B-GGUF",
+   "files": {
+    "Q8_0": 4280405792,
+    "Q6_K": 3306261792,
+    "Q5_K_M": 2889514272,
+    "Q4_K_M": 2497281312,
+    "IQ4_XS": 2270752032,
+    "Q3_K_M": 2075618592,
+    "Q2_K": 1669500192
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 36,
+    "elems": 2048,
+    "label": "36 full layers × 8 KV heads × 128 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 40960,
+  "source": "https://huggingface.co/Qwen/Qwen3-4B/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "gemma-4-31b",
+  "name": "Gemma 4 31B",
+  "params": 30697345340,
+  "gguf": {
+   "url": "https://huggingface.co/unsloth/gemma-4-31B-it-GGUF",
+   "files": {
+    "Q8_0": 32635677632,
+    "Q6_K": 25201486784,
+    "Q5_K_M": 21658401728,
+    "Q4_K_M": 18323733440,
+    "IQ4_XS": 16372460480,
+    "Q3_K_M": 14736608192
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 10,
+    "elems": 4096,
+    "label": "10 full layers × 4 KV heads × 512 × 2"
+   },
+   {
+    "kind": "window",
+    "layers": 50,
+    "elems": 8192,
+    "window": 1024,
+    "label": "50 window layers (1,024 tokens) × 16 KV heads × 256 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 262144,
+  "source": "https://huggingface.co/google/gemma-4-31B-it/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "gemma-4-26b-a4b",
+  "name": "Gemma 4 26B-A4B",
+  "params": 25233141790,
+  "moe": "26B total, 4B active",
+  "gguf": {
+   "url": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF",
+   "files": {
+    "Q8_0": 26859861728,
+    "Q6_K": 23172478688,
+    "Q5_K_M": 21150365408,
+    "Q4_K_M": 16947541728,
+    "IQ4_XS": 13597177568,
+    "Q3_K_M": 12728497888
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 5,
+    "elems": 2048,
+    "label": "5 full layers × 2 KV heads × 512 × 2"
+   },
+   {
+    "kind": "window",
+    "layers": 25,
+    "elems": 4096,
+    "window": 1024,
+    "label": "25 window layers (1,024 tokens) × 8 KV heads × 256 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 262144,
+  "source": "https://huggingface.co/google/gemma-4-26B-A4B-it/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "gemma-4-12b",
+  "name": "Gemma 4 12B",
+  "params": 11907350320,
+  "gguf": {
+   "url": "https://huggingface.co/unsloth/gemma-4-12B-it-GGUF",
+   "files": {
+    "Q8_0": 12669647680,
+    "Q6_K": 9786022720,
+    "Q5_K_M": 8413576000,
+    "Q4_K_M": 7121861440,
+    "IQ4_XS": 6375734080,
+    "Q3_K_M": 5693872960
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 8,
+    "elems": 1024,
+    "label": "8 full layers × 1 KV heads × 512 × 2"
+   },
+   {
+    "kind": "window",
+    "layers": 40,
+    "elems": 4096,
+    "window": 1024,
+    "label": "40 window layers (1,024 tokens) × 8 KV heads × 256 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 262144,
+  "source": "https://huggingface.co/google/gemma-4-12B-it/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "gemma-4-e4b",
+  "name": "Gemma 4 E4B",
+  "params": 4699496746,
+  "tableParams": 2818572288,
+  "gguf": {
+   "url": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF",
+   "files": {
+    "Q8_0": 5198220416,
+    "Q6_K": 4080196736,
+    "Q5_K_M": 3544030336,
+    "Q4_K_M": 3039403136,
+    "IQ4_XS": 2777648256,
+    "Q3_K_M": 2472690816
+   },
+   "table": {
+    "Q8_0": 2994733056,
+    "Q6_K": 2994733056,
+    "Q5_K_M": 1937768448,
+    "Q4_K_M": 1937768448,
+    "IQ4_XS": 1937768448,
+    "Q3_K_M": 1585446912
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 4,
+    "elems": 2048,
+    "label": "4 full layers × 2 KV heads × 512 × 2"
+   },
+   {
+    "kind": "window",
+    "layers": 20,
+    "elems": 1024,
+    "window": 512,
+    "label": "20 window layers (512 tokens) × 2 KV heads × 256 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 131072,
+  "source": "https://huggingface.co/google/gemma-4-E4B-it/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "gemma-4-e2b",
+  "name": "Gemma 4 E2B",
+  "params": 2298639651,
+  "tableParams": 2348810240,
+  "gguf": {
+   "url": "https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF",
+   "files": {
+    "Q8_0": 2552741984,
+    "Q6_K": 2006110304,
+    "Q5_K_M": 1741230176,
+    "Q4_K_M": 1491931232,
+    "IQ4_XS": 1369137248,
+    "Q3_K_M": 1215580256
+   },
+   "table": {
+    "Q8_0": 2495610880,
+    "Q6_K": 2495610880,
+    "Q5_K_M": 1614807040,
+    "Q4_K_M": 1614807040,
+    "IQ4_XS": 1614807040,
+    "Q3_K_M": 1321205760
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 3,
+    "elems": 1024,
+    "label": "3 full layers × 1 KV heads × 512 × 2"
+   },
+   {
+    "kind": "window",
+    "layers": 12,
+    "elems": 512,
+    "window": 512,
+    "label": "12 window layers (512 tokens) × 1 KV heads × 256 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 131072,
+  "source": "https://huggingface.co/google/gemma-4-E2B-it/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "gemma-3-27b",
+  "name": "Gemma 3 27B",
+  "params": 27009346304,
+  "gguf": {
+   "url": "https://huggingface.co/bartowski/google_gemma-3-27b-it-GGUF",
+   "files": {
+    "Q8_0": 28707605120,
+    "Q6_K": 22166690432,
+    "Q5_K_M": 19271391872,
+    "Q4_K_M": 16546404992,
+    "IQ4_XS": 14767164032,
+    "Q3_K_M": 13437356672,
+    "Q2_K": 10503436928
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 10,
+    "elems": 4096,
+    "label": "10 full layers × 16 KV heads × 128 × 2"
+   },
+   {
+    "kind": "window",
+    "layers": 52,
+    "elems": 4096,
+    "window": 1024,
+    "label": "52 window layers (1,024 tokens) × 16 KV heads × 128 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 131072,
+  "source": "https://huggingface.co/unsloth/gemma-3-27b-it/blob/main/config.json",
+  "mirror": true,
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "gemma-3-12b",
+  "name": "Gemma 3 12B",
+  "params": 11766034176,
+  "gguf": {
+   "url": "https://huggingface.co/bartowski/google_gemma-3-12b-it-GGUF",
+   "files": {
+    "Q8_0": 12509949984,
+    "Q6_K": 9660608544,
+    "Q5_K_M": 8444833824,
+    "Q4_K_M": 7300575264,
+    "IQ4_XS": 6550761504,
+    "Q3_K_M": 6008614944,
+    "Q2_K": 4768018464
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 8,
+    "elems": 4096,
+    "label": "8 full layers × 8 KV heads × 256 × 2"
+   },
+   {
+    "kind": "window",
+    "layers": 40,
+    "elems": 4096,
+    "window": 1024,
+    "label": "40 window layers (1,024 tokens) × 8 KV heads × 256 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 131072,
+  "source": "https://huggingface.co/unsloth/gemma-3-12b-it/blob/main/config.json",
+  "mirror": true,
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "muse-glimmer-1.5-30b",
+  "name": "Muse Glimmer 1.5 30B",
+  "params": 27854780928,
+  "gguf": {
+   "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF",
+   "files": {
+    "Q8_0": 29612982336,
+    "Q5_K_M": 19194299168,
+    "IQ4_XS": 15678766368
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 13,
+    "elems": 512,
+    "label": "13 full layers × 2 KV heads × 128 × 2"
+   },
+   {
+    "kind": "window",
+    "layers": 39,
+    "elems": 512,
+    "window": 2048,
+    "label": "39 window layers (2,048 tokens) × 2 KV heads × 128 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 1048576,
+  "source": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "llama-3.3-70b",
+  "name": "Llama 3.3 70B",
+  "params": 70553706496,
+  "gguf": {
+   "url": "https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF",
+   "files": {
+    "Q8_0": 74975055008,
+    "Q6_K": 57888148672,
+    "Q5_K_M": 49949822112,
+    "Q4_K_M": 42520398816,
+    "IQ4_XS": 37902666720,
+    "Q3_K_M": 34267499488,
+    "Q2_K": 26375113696
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 80,
+    "elems": 2048,
+    "label": "80 full layers × 8 KV heads × 128 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 131072,
+  "source": "https://huggingface.co/unsloth/Llama-3.3-70B-Instruct/blob/main/config.json",
+  "mirror": true,
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "llama-3.1-8b",
+  "name": "Llama 3.1 8B",
+  "params": 8030261248,
+  "gguf": {
+   "url": "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+   "files": {
+    "Q8_0": 8540775840,
+    "Q6_K": 6596011424,
+    "Q5_K_M": 5732992416,
+    "Q4_K_M": 4920739232,
+    "IQ4_XS": 4447667616,
+    "Q3_K_M": 4018922912,
+    "Q2_K": 3179136416
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 32,
+    "elems": 2048,
+    "label": "32 full layers × 8 KV heads × 128 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 131072,
+  "source": "https://huggingface.co/unsloth/Llama-3.1-8B-Instruct/blob/main/config.json",
+  "mirror": true,
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "llama-3.2-3b",
+  "name": "Llama 3.2 3B",
+  "params": 3212749824,
+  "gguf": {
+   "url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF",
+   "files": {
+    "Q8_0": 3421899296,
+    "Q6_K": 2643853856,
+    "Q5_K_M": 2322154016,
+    "Q4_K_M": 2019377696,
+    "IQ4_XS": 1829110304
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 28,
+    "elems": 2048,
+    "label": "28 full layers × 8 KV heads × 128 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 131072,
+  "source": "https://huggingface.co/unsloth/Llama-3.2-3B-Instruct/blob/main/config.json",
+  "mirror": true,
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "gpt-oss-120b",
+  "name": "gpt-oss 120B",
+  "params": 116829156672,
+  "moe": "117B total, 5B active",
+  "fixed": {
+   "label": "native 4-bit",
+   "bytes": 63387346208,
+   "url": "https://huggingface.co/ggml-org/gpt-oss-120b-GGUF"
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 18,
+    "elems": 1024,
+    "label": "18 full layers × 8 KV heads × 64 × 2"
+   },
+   {
+    "kind": "window",
+    "layers": 18,
+    "elems": 1024,
+    "window": 128,
+    "label": "18 window layers (128 tokens) × 8 KV heads × 64 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 131072,
+  "source": "https://huggingface.co/openai/gpt-oss-120b/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "gpt-oss-20b",
+  "name": "gpt-oss 20B",
+  "params": 20914757184,
+  "moe": "21B total, 4B active",
+  "fixed": {
+   "label": "native 4-bit",
+   "bytes": 12109566624,
+   "url": "https://huggingface.co/ggml-org/gpt-oss-20b-GGUF"
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 12,
+    "elems": 1024,
+    "label": "12 full layers × 8 KV heads × 64 × 2"
+   },
+   {
+    "kind": "window",
+    "layers": 12,
+    "elems": 1024,
+    "window": 128,
+    "label": "12 window layers (128 tokens) × 8 KV heads × 64 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 131072,
+  "source": "https://huggingface.co/openai/gpt-oss-20b/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "mistral-small-4-119b",
+  "name": "Mistral Small 4 119B",
+  "params": 118972845632,
+  "moe": "119B total",
+  "gguf": {
+   "url": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF",
+   "files": {
+    "Q8_0": 126472999072,
+    "Q6_K": 99428126848,
+    "Q5_K_M": 89160470528,
+    "Q4_K_M": 73763180544,
+    "IQ4_XS": 58126815232,
+    "Q3_K_M": 54372913152
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 36,
+    "elems": 320,
+    "label": "36 layers × (256 + 64) latent values"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 1048576,
+  "source": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "devstral-small-2-24b",
+  "name": "Devstral Small 2 24B",
+  "params": 23572403760,
+  "gguf": {
+   "url": "https://huggingface.co/bartowski/mistralai_Devstral-Small-2-24B-Instruct-2512-GGUF",
+   "files": {
+    "Q8_0": 25055308672,
+    "Q6_K": 19346467712,
+    "Q5_K_M": 16764513152,
+    "Q4_K_M": 14334438272,
+    "IQ4_XS": 12759444352,
+    "Q3_K_M": 11474611072,
+    "Q2_K": 8890854272
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 40,
+    "elems": 2048,
+    "label": "40 full layers × 8 KV heads × 128 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 393216,
+  "source": "https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "mistral-small-3.2-24b",
+  "name": "Mistral Small 3.2 24B",
+  "params": 23572403200,
+  "gguf": {
+   "url": "https://huggingface.co/bartowski/mistralai_Mistral-Small-3.2-24B-Instruct-2506-GGUF",
+   "files": {
+    "Q8_0": 25054785664,
+    "Q6_K": 19345944704,
+    "Q5_K_M": 16763990144,
+    "Q4_K_M": 14333915264,
+    "IQ4_XS": 12758921344,
+    "Q3_K_M": 11474088064,
+    "Q2_K": 8890331264
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 40,
+    "elems": 2048,
+    "label": "40 full layers × 8 KV heads × 128 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 131072,
+  "source": "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "ministral-3-14b",
+  "name": "Ministral 3 14B",
+  "params": 13506074160,
+  "gguf": {
+   "url": "https://huggingface.co/unsloth/Ministral-3-14B-Instruct-2512-GGUF",
+   "files": {
+    "Q8_0": 14359311040,
+    "Q6_K": 11088409280,
+    "Q5_K_M": 9620566720,
+    "Q4_K_M": 8239067840,
+    "IQ4_XS": 7432155840,
+    "Q3_K_M": 6682096320,
+    "Q2_K": 5246530240
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 40,
+    "elems": 2048,
+    "label": "40 full layers × 8 KV heads × 128 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 262144,
+  "source": "https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "ministral-3-8b",
+  "name": "Ministral 3 8B",
+  "params": 8489554396,
+  "gguf": {
+   "url": "https://huggingface.co/unsloth/Ministral-3-8B-Instruct-2512-GGUF",
+   "files": {
+    "Q8_0": 9028867616,
+    "Q6_K": 6972872224,
+    "Q5_K_M": 6058743328,
+    "Q4_K_M": 5198386720,
+    "IQ4_XS": 4713190944,
+    "Q3_K_M": 4242052640,
+    "Q2_K": 3352925728
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 34,
+    "elems": 2048,
+    "label": "34 full layers × 8 KV heads × 128 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 262144,
+  "source": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "deepseek-r1",
+  "name": "DeepSeek R1",
+  "params": 671067257432,
+  "moe": "671B total, 37B active",
+  "gguf": {
+   "url": "https://huggingface.co/unsloth/DeepSeek-R1-GGUF",
+   "files": {
+    "Q8_0": 713286514368,
+    "Q6_K": 550798326880,
+    "Q5_K_M": 475396558144,
+    "Q4_K_M": 404430187616,
+    "Q3_K_M": 319198395744,
+    "Q2_K": 244028343936
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 61,
+    "elems": 576,
+    "label": "61 layers × (512 + 64) latent values"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 163840,
+  "source": "https://huggingface.co/deepseek-ai/DeepSeek-R1/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "minimax-m2.7",
+  "name": "MiniMax M2.7",
+  "params": 228703644928,
+  "moe": "229B total",
+  "gguf": {
+   "url": "https://huggingface.co/unsloth/MiniMax-M2.7-GGUF",
+   "files": {
+    "Q8_0": 243136872992,
+    "Q6_K": 188060778912,
+    "Q5_K_M": 168828486080,
+    "Q4_K_M": 140169905504,
+    "IQ4_XS": 108413781312,
+    "Q3_K_M": 101243668768
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 62,
+    "elems": 2048,
+    "label": "62 full layers × 8 KV heads × 128 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 204800,
+  "source": "https://huggingface.co/MiniMaxAI/MiniMax-M2.7/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "glm-4.5-air",
+  "name": "GLM 4.5 Air",
+  "params": 110468824832,
+  "moe": "110B total, 12B active",
+  "gguf": {
+   "url": "https://huggingface.co/unsloth/GLM-4.5-Air-GGUF",
+   "files": {
+    "Q8_0": 117456506240,
+    "Q6_K": 99007528192,
+    "Q5_K_M": 83519589632,
+    "Q4_K_M": 72975748384,
+    "IQ4_XS": 60480900352,
+    "Q3_K_M": 57203694848,
+    "Q2_K": 45322103872
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 46,
+    "elems": 2048,
+    "label": "46 full layers × 8 KV heads × 128 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 131072,
+  "source": "https://huggingface.co/zai-org/GLM-4.5-Air/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "glm-4.7-flash",
+  "name": "GLM 4.7 Flash",
+  "params": 29943393920,
+  "moe": "30B total, 3B active",
+  "gguf": {
+   "url": "https://huggingface.co/unsloth/GLM-4.7-Flash-GGUF",
+   "files": {
+    "Q8_0": 31842799968,
+    "Q6_K": 24693098848,
+    "Q5_K_M": 21408850272,
+    "Q4_K_M": 18312339808,
+    "IQ4_XS": 16271360352,
+    "Q3_K_M": 14614624608,
+    "Q2_K": 11344720224
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 47,
+    "elems": 576,
+    "label": "47 layers × (512 + 64) latent values"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 202752,
+  "source": "https://huggingface.co/zai-org/GLM-4.7-Flash/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "minicpm5-15b-a2.5b",
+  "name": "MiniCPM5 15B-A2.5B",
+  "params": 15002556640,
+  "moe": "15B total, 2.5B active",
+  "gguf": {
+   "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF",
+   "files": {
+    "Q8_0": 15971711008,
+    "Q4_K_M": 9115883936
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 28,
+    "elems": 512,
+    "label": "28 full layers × 2 KV heads × 128 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 524288,
+  "source": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "granite-4.2-30b",
+  "name": "Granite 4.2 30B",
+  "params": 29276770304,
+  "gguf": {
+   "url": "https://huggingface.co/ibm-granite/granite-4.2-30b-GGUF",
+   "files": {
+    "Q8_0": 31111705312,
+    "Q6_K": 24021365472,
+    "Q5_K_M": 20775957216,
+    "Q4_K_M": 17721455328,
+    "Q3_K_M": 14133162720,
+    "Q2_K": 10858656480
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 64,
+    "elems": 2048,
+    "label": "64 full layers × 8 KV heads × 128 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 131072,
+  "source": "https://huggingface.co/ibm-granite/granite-4.2-30b/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "granite-4.2-8b",
+  "name": "Granite 4.2 8B",
+  "params": 8791592960,
+  "gguf": {
+   "url": "https://huggingface.co/ibm-granite/granite-4.2-8b-GGUF",
+   "files": {
+    "Q8_0": 9345613952,
+    "Q6_K": 7216480384,
+    "Q5_K_M": 6253887616,
+    "Q4_K_M": 5347917952,
+    "Q3_K_M": 4347052160,
+    "Q2_K": 3412312192
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 40,
+    "elems": 2048,
+    "label": "40 full layers × 8 KV heads × 128 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 131072,
+  "source": "https://huggingface.co/ibm-granite/granite-4.2-8b/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "olmo-3.1-32b",
+  "name": "Olmo 3.1 32B",
+  "params": 32233522176,
+  "gguf": {
+   "url": "https://huggingface.co/bartowski/allenai_Olmo-3.1-32B-Instruct-GGUF",
+   "files": {
+    "Q8_0": 34254797856,
+    "Q6_K": 26448496928,
+    "Q5_K_M": 22859713952,
+    "Q4_K_M": 19482035872,
+    "IQ4_XS": 17332139232,
+    "Q3_K_M": 15600962368,
+    "Q2_K": 12005941632
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 16,
+    "elems": 2048,
+    "label": "16 full layers × 8 KV heads × 128 × 2"
+   },
+   {
+    "kind": "window",
+    "layers": 48,
+    "elems": 2048,
+    "window": 4096,
+    "label": "48 window layers (4,096 tokens) × 8 KV heads × 128 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 65536,
+  "source": "https://huggingface.co/allenai/Olmo-3.1-32B-Instruct/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "phi-4",
+  "name": "Phi-4 14B",
+  "params": 14659507200,
+  "gguf": {
+   "url": "https://huggingface.co/bartowski/phi-4-GGUF",
+   "files": {
+    "Q8_0": 15580500416,
+    "Q6_K": 12030251456,
+    "Q5_K_M": 10604188096,
+    "Q4_K_M": 9053114816,
+    "IQ4_XS": 7941378496,
+    "Q3_K_M": 7363269056,
+    "Q2_K": 5547348416
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 40,
+    "elems": 2560,
+    "label": "40 full layers × 10 KV heads × 128 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 16384,
+  "source": "https://huggingface.co/microsoft/phi-4/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "phi-4-mini",
+  "name": "Phi-4 mini 3.8B",
+  "params": 3836021760,
+  "gguf": {
+   "url": "https://huggingface.co/bartowski/microsoft_Phi-4-mini-instruct-GGUF",
+   "files": {
+    "Q8_0": 4084611456,
+    "Q6_K": 3155623296,
+    "Q5_K_M": 2848128384,
+    "Q4_K_M": 2491874688,
+    "IQ4_XS": 2224487808,
+    "Q3_K_M": 2117533056,
+    "Q2_K": 1682636160
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 32,
+    "elems": 2048,
+    "label": "32 full layers × 8 KV heads × 128 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 131072,
+  "source": "https://huggingface.co/microsoft/Phi-4-mini-instruct/blob/main/config.json",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "nanbeige-4.3-3b",
+  "name": "Nanbeige 4.3 3B",
+  "params": 4169800704,
+  "gguf": {
+   "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF",
+   "files": {
+    "Q8_0": 4434786912,
+    "Q6_K": 3722832480,
+    "Q4_K_M": 2793675360
+   }
+  },
+  "groups": [
+   {
+    "kind": "full",
+    "layers": 44,
+    "elems": 2048,
+    "label": "2 passes × 22 full layers × 8 KV heads × 128 × 2"
+   }
+  ],
+  "stateBytes": 0,
+  "maxCtx": 524288,
+  "source": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B/blob/main/config.json",
+  "checked": "2026-12-23"
+ }
+]

@@ -1,0 +1,52 @@
+import type { VramText } from './type.ts'
+
+const text: VramText = {
+  ui: {
+    mode: 'Arah hitungan', run: 'Model apa yang bisa saya jalankan?', fit: 'Apakah model ini muat?',
+    hardware: 'Perangkat saya', pc: 'Kartu PC', mac: 'Mac', enter: 'Isi GB', card: 'Kartu', workstation: 'Workstation dan server', count: 'Jumlah', unified: 'Memori terpadu', share: 'Bagian yang bisa dipakai GPU', gbField: 'Memori GPU dalam GB',
+    model: 'Model', other: 'Model lain…', yourModel: 'Model Anda',
+    params: 'Parameter, dalam miliar (B)', layers: 'Lapisan', heads: 'Head KV', headSize: 'Ukuran head', maxCtx: 'Konteks terpanjang yang didukung', auto: 'otomatis', tableOnGpu: 'Muat juga tabel lookup ke GPU',
+    context: 'Konteks', lowest: 'Kualitas terendah', quant: 'Kuantisasi', cache: 'Presisi cache', kv: { f16: '16-bit', q8_0: '8-bit', q4_0: '4-bit' }, bits: 'bit', defaultMark: 'bawaan',
+    copyLink: 'Salin tautan', copied: 'Tautan disalin', useBar: 'Salin dari bilah alamat',
+    word: { room: 'muat dengan sisa', tight: 'pas-pasan', no: 'tidak muat' },
+    answer: '{hw} bisa menjalankan {n} dari {total} model dalam daftar pada {q} atau lebih baik dengan konteks {ctx} token.', gpuMem: 'Memori GPU {n} GB', macName: 'Mac {n} GB', macUsable: 'GPU bisa memakai sekitar {gb} GB.', together: 'Totalnya {gb} GB.',
+    keyRoom: 'muat dengan sisa 1 GB atau lebih', keyRoomCard: 'muat dengan sisa 1 GB atau lebih per kartu',
+    hRoom: 'Muat dengan sisa', hTight: 'Pas-pasan', hNo: 'Tidak muat pada {q}', noneRoom: 'Tidak ada pada pengaturan ini. Coba konteks lebih pendek atau kualitas minimum lebih rendah.', tightHint: 'Sisa kurang dari 1 GB di tiap perangkat. Tutup aplikasi lain atau pendekkan konteks.', none: 'Tidak ada.',
+    tableIn: '+{gb} GB tabel di memori sistem', ctxLimited: 'konteks dibatasi {ctx}', native: '4-bit asli', at: 'pada {q}', moe: 'MoE, total {total}, aktif {active}', levels: 'Tingkat kuantisasi',
+    needs: '{model} pada {q} dengan {ctx} token butuh sekitar', askParams: 'Isi jumlah parameter untuk melihat total.', askParamsHint: 'Cache saja butuh {gb} GB pada {ctx} token. Jumlah parameter ada di kartu model, misalnya 35B. Untuk model mixture-of-experts, pakai jumlah total, bukan yang aktif.',
+    weights: 'Bobot', kvCache: 'Cache KV', overhead: 'Tambahan',
+    howFixed: 'Ukuran {file}berkas yang dirilis{/file}. Model ini dirilis dalam 4-bit, dan tingkat lain hampir tidak menghemat apa pun.', howFile: 'Ukuran {file}berkas {q} yang dirilis{/file}', howFormula: '{p}B parameter × {b} bit', perToken: '× {ctx} token, {kv}', state: '+ {mb} MB state tetap untuk lapisan linear attention', howOverhead: 'Cadangan untuk buffer kerja',
+    noteCtx: '{model} mendukung hingga {ctx} token, jadi angka itulah yang dipakai.', tableCounted: 'Sudah termasuk tabel lookup embedding {gb} GB.', tableNot: 'Belum dihitung: tabel lookup embedding {gb} GB. llama.cpp menyimpannya di memori sistem atau membacanya dari disk. Di Mac, tabel ini memakai memori yang sama.',
+    where: 'Muat di mana', cardN: 'Kartu {n} GB', caption: '{model} pada {ctx} token, semua tingkat', level: 'Tingkat', total: 'Total', source: 'Ukuran lapisan dari {file}config.json{/file}, dicek {date}.', mirror: 'Dibaca dari salinan publik karena halaman aslinya perlu login.',
+    groups: { full: 'lapisan penuh', window: 'lapisan jendela ({n} token)', layers: 'lapisan', heads: 'head KV', latent: 'nilai laten', indexer: 'cache indeks', passes: 'putaran', values: 'nilai' },
+    paste: {
+      label: 'Tempel config.json', optional: 'opsional, tetap di browser Anda', read: 'Terbaca: {name}.', est: 'Parameter dihitung dari ukuran lapisan: {p}B. Cocokkan dengan kartu model.', noEst: 'Config ini tidak memuat jumlah parameter. Isi di bawah; angkanya ada di kartu model.',
+      badJson: 'Ini bukan JSON yang valid. Tempel seluruh berkas, dari { pertama sampai } terakhir.', badConfig: 'Ukuran lapisan tidak terbaca. Tempel config.json secara utuh.',
+      unmodelled: 'Model ini memakai jenis attention yang belum dihitung di sini. Lapisan itu dihitung sebagai lapisan penuh, jadi angka cache adalah batas atas kasar.', unknown: 'Config ini punya pengaturan yang tidak dikenali ({names}) dan bisa mengubah cache. Anggap angka cache sebagai perkiraan kasar.', windowUnclear: 'Config menyebut sliding window, tetapi tidak menyebut lapisan mana yang memakainya. Semua dihitung penuh, jadi konteks panjang mungkin butuh lebih sedikit.',
+    },
+  },
+  article: {
+    title: 'Cara angka ini dihitung',
+    intro: 'Perhitungan mengandaikan <a href="{uLlama}">llama.cpp</a> dan berkas GGUF, yang juga dipakai Ollama dan LM Studio untuk sebagian besar model, dengan satu percakapan pada satu waktu. Di sini 1 GB adalah 1024³ byte. Hugging Face memakai 1000³, jadi berkas yang sama tampak 7% lebih besar di sana.',
+    weightsH: 'Bobot', weights: 'Untuk model dalam daftar, ini adalah ukuran berkas GGUF yang dirilis, dikurangi tabel lookup yang tidak masuk GPU. Jika berkasnya tidak ada, dan untuk model Anda sendiri, rumusnya:', weightsFormula: 'parameter × bit per bobot ÷ 8',
+    weights2: 'Bit per bobot adalah nilai yang <a href="{uQuant}">diukur proyek llama.cpp pada Llama 3.1 8B</a>. Untuk model mixture-of-experts, semua expert dihitung. Encoder gambar dan audio tidak termasuk.', bpw: 'Bit per bobot yang dipakai',
+    kvH: 'Cache KV', kvFormula: 'lapisan × head KV × ukuran head × 2 × token × byte per nilai', kv: 'Itu kasus biasa. Tiga jenis lapisan dihitung berbeda, mengikuti kode sumber llama.cpp:',
+    kvWindow: '<b>Sliding window</b> (Gemma, gpt-oss, Muse Glimmer, Olmo): berhenti bertambah pada ukuran jendela ditambah satu batch 512 token.', kvLatent: '<b>Latent attention</b> (DeepSeek R1, GLM 4.7 Flash, Mistral Small 4): satu vektor terkompresi per token.', kvLinear: '<b>Linear attention</b> (Qwen3.5 dan sesudahnya): state kecil yang tetap; hanya satu dari empat lapisan yang cache-nya bertambah.',
+    overheadH: 'Tambahan dan arti “muat”', overhead: 'Tambahan adalah cadangan tetap 0,5 GB per perangkat, bukan hasil hitungan: log publik menunjukkan sekitar 0,3 sampai 0,65 GB pada pengaturan bawaan dan lebih dari 1 GB pada konteks sangat panjang. “Muat dengan sisa” berarti tersisa 1 GB atau lebih di tiap perangkat, sama dengan margin yang <a href="{uCommon}">dipakai llama.cpp</a>. Dengan beberapa kartu, lapisan tidak terbagi rata, jadi hasil pas-pasan bisa saja gagal.',
+    macH: 'Memori Mac', mac: 'Apple menyebut batas ini <a href="{uApple}">perkiraan</a> dan tidak menerbitkan rasionya. Nilai bawaan ini berasal dari log publik. Jika Mac Anda menunjukkan angka lain, geser penggesernya.', macCaption: 'Bagian memori Mac yang bisa dipakai GPU secara bawaan', macHead: ['Memori Mac', 'Untuk GPU', 'Bagian', 'Sumber'], log: 'log', oldMac: 'macOS lama',
+    offH: 'Seberapa besar selisihnya', off: 'Dibandingkan dengan {files} berkas yang dirilis, rumusnya saja meleset kurang dari 5% pada {within}% berkas. Kasus terburuk adalah {low} ({lowOff}) dan {high} ({highOff}).',
+    off2: 'Selisih terutama berasal dari lapisan yang lebarnya tidak didukung format K dan dari berkas “dinamis” yang memilih presisi per lapisan. Jika hasilnya pas-pasan, cek ukuran berkas sebelum mengunduh.',
+    fileSummary: 'Rumus dibandingkan semua berkas Q4_K_M', fileCaption: 'GB desimal, seperti di Hugging Face, tanpa tabel lookup terpisah', fileHead: ['Model', 'Rumus', 'Berkas', 'Selisih'],
+    logCaption: 'Cache dibandingkan log llama.cpp, dalam MiB', logHead: ['Model dan pengaturan', 'Perkiraan', 'Log', 'Selisih'], logWhat: '{ctx} token, cache {kv}', slots: '4 slot',
+    notH: 'Yang tidak dicakup', not: 'DeepSeek V4, GLM 5, Kimi K3, MiniMax M3, Mistral Large 4, NemoChonk, dan Inkling belum dimasukkan karena aturannya belum diperiksa. Pelatihan, banyak pengguna sekaligus, speculative decoding, dan pembagian model antara GPU dan memori sistem juga tidak dicakup.',
+    sourcesH: 'Model dan sumber', sourcesSummary: 'Tampilkan daftar lengkap', sourcesCaption: '{n} model, konteks 8K pada Q4_K_M kecuali disebutkan lain', sourcesHead: ['Model', 'Bobot', 'Total', 'Konteks terpanjang', 'Sumber'], native: '4-bit asli', mirror: 'salinan', readOn: 'Pengecekan model paling lama: {date}.',
+    cards: 'Memori kartu diambil dari halaman spesifikasi <a href="{uNvidia}">NVIDIA</a> dan <a href="{uAmd}">AMD</a>. Versi laptop sering kali lebih kecil, jadi isi GB sendiri. Nama model dan produk adalah milik pemiliknya masing-masing dan hanya dipakai untuk identifikasi.',
+  },
+  faq: [
+    { q: 'Berapa VRAM yang dibutuhkan untuk model 70B?', a: 'Sekitar {l4} GB untuk Llama 3.3 70B pada Q4_K_M dengan konteks 8K, jadi dua kartu 24 GB atau Mac 64 GB. Pada Q8_0 butuh sekitar {l8} GB. Satu kartu 24 GB tidak cukup, bahkan pada Q2_K ({l2} GB).' },
+    { q: 'Berapa banyak memori Mac yang bisa dipakai GPU?', a: 'Tidak semuanya. Log terbaru menunjukkan sekitar {m24}% pada Mac 16 dan 24 GB, {m32}% pada 32 sampai 48 GB, {m64}% pada 64 GB, dan {m128}% pada 128 GB. Perintah sudo sysctl iogpu.wired_limit_mb=N menaikkan batas sampai Mac dinyalakan ulang. Sisakan beberapa GB untuk macOS.' },
+    { q: 'Apakah model MoE butuh VRAM lebih sedikit?', a: 'Tidak. Jumlah parameter aktif memengaruhi kecepatan, tetapi semua expert tetap harus dimuat. Qwen4 35B-A3B punya 3B parameter aktif, sedangkan bobotnya memakan {q4w} GB pada Q4_K_M.' },
+    { q: 'Berapa tambahan VRAM untuk konteks panjang?', a: 'Tergantung lapisan attention-nya. Dari 8K ke 128K token, cache 16-bit Llama 3.3 70B naik dari {lk8} ke {lk128} GB, Gemma 4 31B dari {gk8} ke {gk128} GB, dan Qwen4 35B-A3B dari {qk8} ke {qk128} GB.' },
+  ],
+}
+export default text

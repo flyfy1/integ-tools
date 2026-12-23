@@ -1,0 +1,52 @@
+{
+ "logs": [
+  {
+   "model": "gemma-4-e2b",
+   "ctx": 4096,
+   "ubatch": 256,
+   "window": 2048,
+   "kv": "f16",
+   "mib": 51,
+   "url": "https://github.com/ggml-org/llama.cpp/issues/32258",
+   "what": "4,096 tokens, 4 slots"
+  },
+  {
+   "model": "gpt-oss-20b",
+   "ctx": 4096,
+   "ubatch": 512,
+   "window": 512,
+   "kv": "f16",
+   "mib": 120,
+   "url": "https://github.com/ggml-org/llama.cpp/issues/22800",
+   "what": "4,096 tokens, 4 slots"
+  },
+  {
+   "model": "qwen3-coder-30b-a3b",
+   "ctx": 100864,
+   "ubatch": 512,
+   "kv": "q8_0",
+   "mib": 5023.5,
+   "url": "https://github.com/ggml-org/llama.cpp/issues/20550",
+   "what": "100,864 tokens, 8-bit cache",
+   "as_": "Qwen3 30B-A3B"
+  },
+  {
+   "model": "glm-4.7-flash",
+   "ctx": 72192,
+   "ubatch": 512,
+   "kv": "f16",
+   "mib": 3727.69,
+   "url": "https://github.com/ggml-org/llama.cpp/issues/20464",
+   "what": "72,192 tokens"
+  },
+  {
+   "model": "qwen3.6-35b-a3b",
+   "ctx": 262144,
+   "ubatch": 1024,
+   "kv": "q4_0",
+   "mib": 1502.81,
+   "url": "https://github.com/ggml-org/llama.cpp/issues/25721",
+   "what": "262,144 tokens, 4-bit cache"
+  }
+ ]
+}

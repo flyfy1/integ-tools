@@ -2,7 +2,7 @@
 
 Privacy-first browser utilities and practical calculators for
 [tools.integ.life](https://tools.integ.life). The site is fully static, runs
-tool inputs locally, and publishes 469 indexable pages in English, Chinese,
+tool inputs locally, and publishes 476 indexable pages in English, Chinese,
 Spanish, Hindi, Arabic, Japanese, and Indonesian.
 
 ## Development
@@ -27,6 +27,28 @@ query strings, fragments, referrers, tool inputs, results and arbitrary paths
 are excluded. Pageviews cover initial loads and browser history navigation,
 with duplicate paths suppressed. Local, preview and embedded pages do not load
 the Google tag. Ad personalization and Google signals are disabled.
+
+## LLM VRAM calculator
+
+`/en/llm-vram-calculator/`, code in `src/llmVram/`. The maths (`calc.ts`), the config.json reader (`config.ts`), the
+data and one language file are lazy chunks, loaded on that page only; `lazy.tsx` must not import them statically.
+Settings live in the query string, which analytics never reports. `article.ts` renders the explanation, checks and
+FAQ for both the app and the static pages.
+
+Add a model:
+
+1. Add an entry to `src/llmVram/data/model-list.json`: `id`, `name`, `repo` (Hugging Face repo with a public
+   config.json), `gguf` (repo with published GGUF files), and `moe` such as `"35B total, 3B active"` if it applies.
+   Use `mirror: true` when the original needs a login, `fixed` for models released only in their own low-bit format.
+2. Run `npm run vram-models -- <id>` (Node 22.18+). It reads config.json, tensor headers and file sizes, never
+   weights, and rewrites that model in `models.json`. Without an id it refreshes every model.
+3. If it stops with a warning, the cache layout is not one `config.ts` understands: leave the model out, or add the
+   rule there with a check against a llama.cpp log in `data/checks.json`.
+4. Run `npm test`. `tests/render.test.mjs` expects "34 of 40" for the default card; update it when the list changes.
+
+Cards and the default GPU share of Mac memory are in `data/hardware.json`, each with its source. Texts are in
+`text/<locale>.ts`; model and quantization names are not translated. The calculator started as a standalone project;
+this copy is the maintained one.
 
 ## Component camera reader
 

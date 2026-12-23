@@ -121,3 +121,15 @@ test('internal devices: ?internal=1 sets the family cookie and nothing loads; ?i
   assert.equal(views(off).length, 1);
   off.close();
 });
+
+test('VRAM calculator settings in the address never reach analytics', () => {
+  const page = 'https://tools.integ.life/en/llm-vram-calculator/';
+  const { window } = new JSDOM('', { url: `${page}?mode=fit&params=7.25&layers=full.32.2048&utm_source=a` });
+  startAnalytics(window);
+  window.history.replaceState(null, '', '/en/llm-vram-calculator/?hw=mac&mac=64&share=71&utm_source=a');
+  window.history.pushState(null, '', '/en/llm-vram-calculator/?mode=fit&model=gemma-4-31b');
+  window.dispatchEvent(new window.PopStateEvent('popstate'));
+  assert.deepEqual(views(window).map(value => value[2].page_location), [`${page}?utm_source=a`]);
+  assert.doesNotMatch(JSON.stringify(window.dataLayer.map(value => typeof value.length === 'number' ? Array.from(value) : value)), /mode=|params|7\.25|2048|share|gemma/);
+  window.close();
+});

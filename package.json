@@ -12,6 +12,7 @@
     "build": "vite build && node scripts/generate-pages.mjs",
     "preview": "vite preview",
     "test": "npm run build && node --test --test-concurrency=1 tests/*.test.mjs",
+    "vram-models": "node scripts/update-vram-models.ts",
     "lint": "eslint src scripts --max-warnings=0"
   },
   "dependencies": {

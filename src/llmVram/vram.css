@@ -1,0 +1,101 @@
+/* LLM VRAM calculator. Everything is under .vram or a vram- class; colours come from the shared --il-* tokens. */
+.vram, .vram-article { --v-room: #1d6b43; --v-tight: #8a5300; --v-tight-bg: #fff6e6; --v-w: var(--il-accent); --v-k: #c9772b; --v-o: #8f9b90; }
+:root[data-integ-theme="dark"] :is(.vram, .vram-article) { --v-room: #8fd4a8; --v-tight: #f2c46d; --v-tight-bg: #3c3323; --v-k: #e39a55; --v-o: #7f8d80; }
+.vram { scroll-margin-top: 72px; font: 15px/1.5 system-ui, sans-serif; }
+.vram label, .vram-legend { display: grid; gap: 6px; min-width: 0; color: var(--il-muted); font: 500 14px/1.4 system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
+.vram-legend { margin-bottom: 6px; }
+.vram label small { font-weight: 400; }
+.vram :is(select, input[type=number], textarea) { width: 100%; min-width: 0; min-height: 44px; margin: 0; padding: 9px 10px; border: 1px solid var(--il-border); border-radius: 6px; background: var(--il-surface); color: var(--il-text); font: 16px system-ui, sans-serif; }
+.vram textarea { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }
+.vram input[type=range] { width: 100%; height: 32px; margin: 0; padding: 0; accent-color: var(--il-accent); }
+.vram output { color: var(--il-text); font-weight: 600; white-space: nowrap; }
+.vram .vram-check { display: flex; align-items: center; gap: 8px; min-height: 32px; color: var(--il-text); }
+.vram-check input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--il-accent); }
+
+.vram-seg { display: flex; border: 1px solid var(--il-border); border-radius: var(--il-radius); overflow: hidden; }
+.vram-seg button { flex: 1; min-height: 44px; padding: 6px 8px; border: 0; background: var(--il-surface); color: var(--il-text); font: 500 14px/1.3 system-ui, sans-serif; cursor: pointer; }
+.vram-seg button + button { border-inline-start: 1px solid var(--il-border); }
+.vram-seg button:focus-visible { outline-offset: -3px; }
+.vram-seg button[aria-pressed="true"] { background: var(--il-subtle); color: var(--il-accent); font-weight: 650; }
+.vram-tabs { margin-bottom: 20px; }
+.vram-tabs button { min-height: 48px; font-size: 15px; font-weight: 600; }
+.vram-tabs button[aria-pressed="true"] { background: var(--il-accent); color: var(--il-on-accent); }
+
+.vram-layout { display: grid; gap: 24px; }
+.vram-form { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.vram-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: end; }
+.vram-card { grid-template-columns: minmax(0, 1fr) 96px; }
+.vram-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vram-copy { min-height: 44px; padding: 8px 14px; border: 1px solid var(--il-border); border-radius: var(--il-radius); background: transparent; color: var(--il-text); font: 500 14px system-ui, sans-serif; cursor: pointer; }
+.vram-copy:hover { border-color: var(--il-accent); }
+
+.vram-result { min-width: 0; outline: none; }
+.vram-result h3 { margin: 22px 0 4px; font-size: 16px; font-weight: 600; }
+.vram-result small { margin-inline-start: 4px; color: var(--il-muted); font-size: 14px; font-weight: 400; }
+.vram-result summary, .vram-article summary { min-height: 44px; padding: 10px 0; color: var(--il-accent); font-weight: 600; cursor: pointer; }
+.vram a { color: var(--il-accent); }
+.vram-answer { margin: 0 0 10px; font-size: 17px; line-height: 1.6; }
+.vram-hint { margin: 6px 0; color: var(--il-muted); font-size: 14px; }
+.vram-form .vram-hint:empty { display: none; }
+.vram .vram-warn { color: var(--v-tight); }
+.vram-big { margin: 0 0 14px; font-size: 44px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+[dir="rtl"] .vram-big { text-align: right; }
+
+.vram-rows, .vram-chips { margin: 0; padding: 0; list-style: none; }
+.vram-rows > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; padding: 12px 0; border-top: 1px solid var(--il-border); }
+.vram-who a { display: inline-block; padding: 2px 0; font-weight: 600; }
+.vram-who span, .vram-amount span { display: block; color: var(--il-muted); font-size: 13px; }
+.vram-amount { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.vram-meter { grid-column: 1 / -1; height: 6px; overflow: hidden; border-radius: 3px; background: var(--il-subtle); }
+.vram-meter i { display: block; height: 100%; background: var(--v-room); }
+.tight > .vram-meter i { background: var(--v-k); }
+.no > .vram-meter i { background: var(--v-o); }
+.vram-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.vram-rows .vram-chips { grid-column: 1 / -1; }
+.vram-result > .vram-chips { margin: 8px 0; }
+:is(.vram-chips:not(.vram-key) > li, .vram-key i) { padding: 0 7px; border: 1px solid transparent; border-radius: 4px; font: 500 13px/1.6 system-ui, sans-serif; }
+.vram :is(.vram-chips > .room, .vram-key .room) { border-color: var(--v-room); background: var(--v-room); color: var(--il-surface); }
+.vram :is(.vram-chips > .tight, .vram-key .tight) { border-color: var(--v-tight); background: var(--v-tight-bg); color: var(--v-tight); }
+.vram :is(.vram-chips > .no, .vram-key .no) { background: var(--il-subtle); color: var(--il-muted); text-decoration: line-through; }
+.vram-result > .vram-key { gap: 6px 16px; color: var(--il-muted); font-size: 14px; }
+.vram-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.vram-stack { display: flex; gap: 2px; height: 20px; overflow: hidden; border-radius: 4px; }
+.vram-stack i { min-width: 2px; }
+.vram :is(.vram-stack, .vram-parts th) .w { background: var(--v-w); }
+.vram :is(.vram-stack, .vram-parts th) .k { background: var(--v-k); }
+.vram :is(.vram-stack, .vram-parts th) .o { background: var(--v-o); }
+.vram-parts i { display: inline-block; width: 10px; height: 10px; margin-inline-end: 8px; border-radius: 2px; }
+.vram-parts td span { display: block; }
+.vram-scroll { max-width: 100%; margin: 14px 0; overflow-x: auto; }
+:is(.vram, .vram-article) table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+:is(.vram, .vram-article) caption { padding: 4px 0; color: var(--il-muted); text-align: start; }
+:is(.vram, .vram-article) :is(th, td) { padding: 7px 0; padding-inline-end: 12px; border-top: 1px solid var(--il-border); font-weight: 400; text-align: start; vertical-align: top; }
+:is(.vram, .vram-article) thead th { border-top: 0; color: var(--il-muted); white-space: nowrap; }
+[dir="rtl"] :is(.vram, .vram-article) td[dir="ltr"] { text-align: right; }
+.vram-parts { margin: 10px 0; }
+.vram-parts :is(th, td:nth-child(2)) { white-space: nowrap; }
+.vram-parts td:last-child { width: 100%; padding-inline-end: 0; color: var(--il-muted); overflow-wrap: anywhere; }
+.vram-levels th:first-child { padding-inline-start: 8px; }
+.vram-levels .on :is(th, td) { background: var(--il-subtle); font-weight: 600; }
+
+@media (min-width: 900px) {
+  .vram-layout { grid-template-columns: 340px minmax(0, 1fr); gap: 36px; align-items: start; }
+  .vram-rows > li { grid-template-columns: minmax(0, 1fr) 210px 112px; align-items: center; }
+  .vram-who { grid-row: 1 / 3; }
+  .vram-amount { grid-column: 3; grid-row: 1 / 3; }
+  .vram-meter { grid-column: 2; align-self: end; }
+  .vram-rows .vram-chips { grid-column: 2; gap: 4px; }
+  .vram-rows .vram-chips > li { padding: 0 5px; }
+}
+
+/* The explanation under the tool; matches .tool-faq */
+.vram-article { max-width: 850px; padding: 0 0 40px; }
+.vram-article h2 { margin: 0 0 12px; font-size: 24px; font-weight: 600; }
+.vram-article h3 { margin: 26px 0 6px; font-size: 17px; font-weight: 600; }
+.vram-article :is(p, ul) { margin: 0 0 12px; color: var(--il-muted); line-height: 1.7; }
+.vram-article ul { padding-inline-start: 20px; }
+.vram-article li { margin-bottom: 6px; }
+.vram-article b { color: var(--il-text); font-weight: 600; }
+.vram-article a { color: var(--il-accent); }
+.vram-article .vram-formula { padding: 10px 14px; border-radius: 6px; background: var(--il-subtle); color: var(--il-text); font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }

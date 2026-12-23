@@ -1,0 +1,52 @@
+import type { VramText } from './type.ts'
+
+const text: VramText = {
+  ui: {
+    mode: '計算の方向', run: '何が動く？', fit: 'このモデルは載る？',
+    hardware: '使う機材', pc: 'グラフィックカード', mac: 'Mac', enter: 'GB を入力', card: 'カード', workstation: 'ワークステーション・サーバー', count: '枚数', unified: 'ユニファイドメモリ', share: 'GPU が使える割合', gbField: 'GPU メモリ（GB）',
+    model: 'モデル', other: 'その他のモデル…', yourModel: '入力したモデル',
+    params: 'パラメータ数（10億単位、B）', layers: '層数', heads: 'KV ヘッド数', headSize: 'ヘッドの次元', maxCtx: '対応する最大コンテキスト', auto: '自動', tableOnGpu: '参照テーブルも GPU に載せる',
+    context: 'コンテキスト', lowest: '許容する最低品質', quant: '量子化', cache: 'キャッシュの精度', kv: { f16: '16 ビット', q8_0: '8 ビット', q4_0: '4 ビット' }, bits: 'ビット', defaultMark: '標準',
+    copyLink: 'リンクをコピー', copied: 'コピーしました', useBar: 'アドレスバーからコピーしてください',
+    word: { room: '余裕あり', tight: 'ぎりぎり', no: '載らない' },
+    answer: '{hw} では、{q} 以上・コンテキスト {ctx} トークンで、一覧の {total} モデル中 {n} モデルが動きます。', gpuMem: 'GPU メモリ {n} GB', macName: '{n} GB の Mac', macUsable: 'GPU が使えるのは約 {gb} GB です。', together: '合計 {gb} GB です。',
+    keyRoom: '1 GB 以上の余裕あり', keyRoomCard: '1 枚あたり 1 GB 以上の余裕あり',
+    hRoom: '余裕あり', hTight: 'ぎりぎり', hNo: '{q} では載らない', noneRoom: 'この設定では該当なし。コンテキストを短くするか、最低品質を下げてください。', tightHint: '各デバイスの残りが 1 GB 未満です。ほかのアプリを閉じるか、コンテキストを短くしてください。', none: 'なし。',
+    tableIn: 'ほかに {gb} GB のテーブルをシステムメモリに配置', ctxLimited: 'コンテキスト上限 {ctx}', native: '4 ビットで公開', at: '{q}', moe: 'MoE、合計 {total}、アクティブ {active}', levels: '量子化レベル',
+    needs: '{model}（{q}、{ctx} トークン）に必要な量は約', askParams: '合計を出すにはパラメータ数を入力してください。', askParamsHint: 'キャッシュだけで {ctx} トークン時に {gb} GB 必要です。パラメータ数はモデルカードに載っています（例：35B）。MoE モデルはアクティブ数ではなく総数を入力します。',
+    weights: '重み', kvCache: 'KV キャッシュ', overhead: 'その他',
+    howFixed: '{file}公開ファイル{/file}のサイズ。このモデルは 4 ビットで公開されており、ほかのレベルにしてもほとんど小さくなりません。', howFile: '{file}公開されている {q} ファイル{/file}のサイズ', howFormula: '{p}B パラメータ × {b} ビット', perToken: '× {ctx} トークン、{kv}', state: '+ 線形アテンション層の固定状態 {mb} MB', howOverhead: '作業用バッファの見込み',
+    noteCtx: '{model} の上限は {ctx} トークンなので、その値で計算しています。', tableCounted: '{gb} GB の埋め込み参照テーブルを含みます。', tableNot: '{gb} GB の埋め込み参照テーブルは含みません。llama.cpp はこれをシステムメモリに置くか、ディスクから読みます。Mac では同じメモリを共有します。',
+    where: '載る機材', cardN: '{n} GB のカード', caption: '{model}、{ctx} トークン、全レベル', level: 'レベル', total: '合計', source: '層の構成は {file}config.json{/file} より（{date} 確認）。', mirror: '元のページはログインが必要なため、公開ミラーを参照しています。',
+    groups: { full: '層（通常）', window: '層（ウィンドウ {n} トークン）', layers: '層', heads: 'KV ヘッド', latent: '潜在値', indexer: '層（インデックス）', passes: '回', values: '値' },
+    paste: {
+      label: 'config.json を貼り付け', optional: '任意。ブラウザの外には送信されません', read: '{name} を読み込みました。', est: '層のサイズから求めたパラメータ数は {p}B です。モデルカードと照合してください。', noEst: 'この設定にはパラメータ数がありません。モデルカードで確認して下に入力してください。',
+      badJson: '正しい JSON ではありません。最初の { から最後の } まで、ファイル全体を貼り付けてください。', badConfig: '層の構成を読み取れませんでした。config.json 全体を貼り付けてください。',
+      unmodelled: 'このモデルは、ここで扱っていないアテンション方式を使っています。該当する層は通常の層として数えるため、キャッシュは大まかな上限です。', unknown: '認識できない設定（{names}）があり、キャッシュ量が変わる可能性があります。キャッシュの値は目安としてください。', windowUnclear: 'スライディングウィンドウの指定はありますが、どの層で使うかが不明です。すべて通常の層として数えるため、長いコンテキストでは実際より多めに出ることがあります。',
+    },
+  },
+  article: {
+    title: '計算方法',
+    intro: '<a href="{uLlama}">llama.cpp</a> と GGUF ファイルを使い、同時に 1 つの会話だけを処理する前提です。Ollama や LM Studio も多くのモデルで同じ仕組みを使います。ここでの 1 GB は 1024³ バイトです。Hugging Face は 1000³ で表示するため、同じファイルが 7% 大きく見えます。',
+    weightsH: '重み', weights: '一覧のモデルでは、公開されている GGUF ファイルのサイズから、GPU に載せない参照テーブルを引いた値です。ファイルがない場合と、自分で入力したモデルでは次の式を使います。', weightsFormula: 'パラメータ数 × 重みあたりのビット数 ÷ 8',
+    weights2: '重みあたりのビット数は、llama.cpp プロジェクトが <a href="{uQuant}">Llama 3.1 8B で測定した値</a>です。MoE モデルはすべてのエキスパートを数えます。画像・音声エンコーダーは含みません。', bpw: '使用している重みあたりのビット数',
+    kvH: 'KV キャッシュ', kvFormula: '層数 × KV ヘッド数 × ヘッドの次元 × 2 × トークン数 × 値あたりのバイト数', kv: 'これは通常の場合です。次の 3 種類の層は、llama.cpp のソースに従って別に計算します。',
+    kvWindow: '<b>スライディングウィンドウ</b>（Gemma、gpt-oss、Muse Glimmer、Olmo）：ウィンドウ＋512 トークン 1 バッチ分で増加が止まります。', kvLatent: '<b>潜在アテンション</b>（DeepSeek R1、GLM 4.7 Flash、Mistral Small 4）：トークンごとに圧縮ベクトルを 1 つだけ保持します。', kvLinear: '<b>線形アテンション</b>（Qwen3.5 以降）：小さな固定状態だけを持ち、キャッシュが増えるのは 4 層に 1 層です。',
+    overheadH: 'その他の使用量と「載る」の基準', overhead: 'その他は 1 デバイスあたり一律 0.5 GB の見込みで、計算値ではありません。公開ログでは標準設定で約 0.3〜0.65 GB、非常に長いコンテキストでは 1 GB を超えます。「余裕あり」は各デバイスに 1 GB 以上残る状態で、llama.cpp の自動調整が<a href="{uCommon}">確保する余白</a>と同じです。複数枚では層が均等に分かれないため、ぎりぎりの場合は失敗することがあります。',
+    macH: 'Mac のメモリ', mac: 'Apple はこの上限を<a href="{uApple}">おおよその値</a>と説明しており、割合は公表していません。既定値は公開ログに出力された数値です。お使いの Mac の値が違う場合はスライダーで調整してください。', macCaption: 'Mac のメモリのうち GPU が標準で使える割合', macHead: ['Mac のメモリ', 'GPU が使える量', '割合', '出典'], log: 'ログ', oldMac: '旧 macOS',
+    offH: '誤差の目安', off: '公開ファイル {files} 個と比べると、式だけの計算でも {within}% が誤差 5% 以内です。最も外れたのは {low}（{lowOff}）と {high}（{highOff}）です。',
+    off2: '主な原因は、K 形式で保存できない幅の層と、層ごとに精度を選ぶ「動的」量子化ファイルです。ぎりぎりの結果なら、ダウンロード前にファイルサイズを確認してください。',
+    fileSummary: '式とすべての Q4_K_M ファイルの比較', fileCaption: '10 進 GB（Hugging Face と同じ表示）。別置きの参照テーブルは除く', fileHead: ['モデル', '式', 'ファイル', '差'],
+    logCaption: 'キャッシュと llama.cpp のログの比較（MiB）', logHead: ['モデルと設定', '推定', 'ログ', '差'], logWhat: '{ctx} トークン、{kv}キャッシュ', slots: '4 スロット',
+    notH: '対象外', not: 'DeepSeek V4、GLM 5、Kimi K3、MiniMax M3、Mistral Large 4、NemoChonk、Inkling は、計算規則を確認できていないため載せていません。学習、複数ユーザーの同時利用、投機的デコード、GPU とシステムメモリへの分割も対象外です。',
+    sourcesH: 'モデルと出典', sourcesSummary: '一覧をすべて表示', sourcesCaption: '全 {n} モデル。注記がなければ Q4_K_M、コンテキスト 8K', sourcesHead: ['モデル', '重み', '合計', '最大コンテキスト', '出典'], native: '4 ビットで公開', mirror: 'ミラー', readOn: 'モデル情報の最も古い確認日：{date}。',
+    cards: 'カードのメモリ量は <a href="{uNvidia}">NVIDIA</a> と <a href="{uAmd}">AMD</a> の仕様ページによります。ノート PC 版は少ないことが多いので、GB を直接入力してください。モデル名と製品名は各所有者のもので、識別のためだけに使っています。',
+  },
+  faq: [
+    { q: '70B モデルにはどれくらいの VRAM が必要ですか？', a: 'Llama 3.3 70B を Q4_K_M、コンテキスト 8K で動かすと約 {l4} GB です。24 GB のカード 2 枚か、64 GB の Mac が目安です。Q8_0 では約 {l8} GB 必要です。24 GB のカード 1 枚には Q2_K（{l2} GB）でも載りません。' },
+    { q: 'Mac のメモリは GPU がどれくらい使えますか？', a: '全部は使えません。最近のログでは、16・24 GB の Mac で約 {m24}%、32〜48 GB で約 {m32}%、64 GB で約 {m64}%、128 GB で約 {m128}% です。sudo sysctl iogpu.wired_limit_mb=N で再起動まで上限を上げられます。macOS 用に数 GB は残してください。' },
+    { q: 'MoE モデルは VRAM が少なくて済みますか？', a: 'いいえ。アクティブなパラメータ数は速度に関わる値で、エキスパートはすべて読み込む必要があります。Qwen4 35B-A3B のアクティブ数は 3B ですが、重みは Q4_K_M で {q4w} GB です。' },
+    { q: 'コンテキストを長くすると VRAM はどれくらい増えますか？', a: 'アテンション層の構成によります。8K から 128K トークンにすると、16 ビットのキャッシュは Llama 3.3 70B で {lk8} GB から {lk128} GB、Gemma 4 31B で {gk8} GB から {gk128} GB、Qwen4 35B-A3B で {qk8} GB から {qk128} GB に増えます。' },
+  ],
+}
+export default text

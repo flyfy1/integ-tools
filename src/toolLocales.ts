@@ -445,6 +445,7 @@ const addedNames: Record<
     hi: "फ्रीलांस प्रति घंटा दर",
     ar: "حاسبة سعر العمل الحر",
   },
+  "llm-vram-calculator": { zh: "LLM 显存计算器", es: "Calculadora de VRAM para LLM", hi: "LLM VRAM कैलकुलेटर", ar: "حاسبة VRAM لنماذج LLM", ja: "LLM VRAM 計算ツール", id: "Kalkulator VRAM LLM" },
   "image-editor": { zh: "图片编辑", es: "Editor de imágenes", hi: "इमेज एडिटर", ar: "محرر الصور", ja: "画像エディター", id: "Editor Gambar" },
   "codex-plan-cost": { zh: "Codex 订阅成本比较器", es: "Comparador de costes de Codex", hi: "Codex प्लान लागत तुलना", ar: "مقارنة تكلفة خطط Codex", ja: "Codex プラン料金比較", id: "Perbandingan Biaya Paket Codex" },
   "codex-reset-timer": { zh: "Codex 用量重置倒计时", es: "Temporizador de reinicio de Codex", hi: "Codex रीसेट टाइमर", ar: "مؤقت إعادة ضبط Codex", ja: "Codex 使用量リセットタイマー", id: "Timer Reset Penggunaan Codex" },
@@ -725,6 +726,7 @@ export function localizedName(tool: Tool, locale: Locale) {
 // Hand-written zh descriptions for the most searched tools; others use the template below.
 const zhDescriptions: Record<string, string> = {
   "json-formatter": "在线格式化、压缩和校验 JSON，语法有错会直接提示。数据只在浏览器本地处理，接口返回和配置文件不会被上传。",
+  "llm-vram-calculator": "看看你的显卡或 Mac 能跑哪些开源大模型、用哪个量化档位；也可以选一个模型，算出它需要多少显存。",
   "image-editor": "裁剪、旋转、调整尺寸，加背景色、留白和圆角，再导出 PNG、JPEG 或 WebP，并自动去除 EXIF。图片只在浏览器本地处理，不会上传。",
   "qr-code-generator": "把网址或文字做成二维码，可调纠错级别、尺寸、边距和颜色，下载 PNG 或 SVG。二维码在浏览器本地生成，内容不会上传。",
   "timestamp": "把 Unix 时间戳转换成 ISO 8601 和本地时间，自动识别秒和毫秒。在浏览器本地换算，不需要联网上传。",

@@ -14,6 +14,7 @@ const dom = new JSDOM('<div id="root"></div>', { url: 'https://tools.integ.life/
 for (const key of ['window', 'document', 'location', 'history', 'localStorage', 'HTMLElement', 'PopStateEvent']) globalThis[key] = dom.window[key];
 for (const key of ['addEventListener', 'removeEventListener', 'dispatchEvent']) globalThis[key] = dom.window[key].bind(dom.window);
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+dom.window.Element.prototype.scrollIntoView = () => {}; // not in jsdom
 // Match the production SDK: resource is getter-only and consumed on connection.
 class IntegComments extends HTMLElement {
   get resource() { return this.getAttribute('resource') || location.pathname; }
@@ -36,8 +37,8 @@ test('all localized routes mount with the already-loaded comments SDK', async ()
     await act(async () => root.render(createElement(App)));
     for (const locale of locales) {
       await navigate(`/${locale}/`);
-      assert.equal(document.querySelectorAll('.catalog article').length, 66);
-      assert.equal(document.querySelectorAll('.card-category svg[aria-hidden="true"]').length, 66);
+      assert.equal(document.querySelectorAll('.catalog article').length, 67);
+      assert.equal(document.querySelectorAll('.card-category svg[aria-hidden="true"]').length, 67);
       assert.equal(document.querySelectorAll('.trust-column svg[aria-hidden="true"]').length, 3);
       assert.equal(document.querySelector('.hero-art').getAttribute('alt'), '');
       const t = copy[locale];
@@ -65,7 +66,7 @@ test('all localized routes mount with the already-loaded comments SDK', async ()
       await act(async () => { setValue.call(search, 'zzzz-no-matching-tool'); search.dispatchEvent(new window.Event('input', { bubbles: true })); });
       assert.equal(document.querySelectorAll('.catalog article').length, 0);
       await act(async () => { setValue.call(search, ''); search.dispatchEvent(new window.Event('input', { bubbles: true })); });
-      assert.equal(document.querySelectorAll('.catalog article').length, 66);
+      assert.equal(document.querySelectorAll('.catalog article').length, 67);
       for (const tool of tools) {
         await navigate(`/${locale}/${tool.slug}/`);
         assert.equal(document.querySelector('.tool-hero .time-sensitive')?.textContent ?? null, tool.category === 'ai' ? t.timeSensitive : null);
@@ -84,6 +85,21 @@ test('all localized routes mount with the already-loaded comments SDK', async ()
           // No image yet: the drop zone with a file picker and the two samples.
           assert.ok(document.querySelector('.ie-empty input[type="file"]'), `${locale}/${tool.slug}: missing image picker`);
           assert.equal(document.querySelectorAll('.ie-samples button').length, 2);
+          continue;
+        }
+        if (tool.kind === 'llm-vram') {
+          // Lazy chunk: the default result, the explanation and the extra questions arrive together.
+          for (let attempt = 0; !document.querySelector('.vram-article') && attempt < 80; attempt++) await act(async () => { await new Promise(resolve => setTimeout(resolve, 25)); });
+          assert.match(outputText(), /RTX 4090.*34.*40|40.*34/s, `${locale}/${tool.slug}: default result`);
+          assert.doesNotMatch(document.querySelector('.il-tool-page').textContent, /NaN|undefined|\{\w+\}/, `${locale}/${tool.slug}`);
+          assert.ok(document.querySelectorAll('.tool-faq h3').length >= 5);
+          // Open a model from the list: other direction, settings in the address, kept when the language changes.
+          await act(async () => [...document.querySelectorAll('.vram-rows a')].at(-1).click());
+          assert.match(location.search, /^\?mode=fit&model=/);
+          assert.ok(document.querySelector('.vram-big'));
+          const query = location.search, language = document.querySelector('.il-icon-slot--language select'), other = locale === 'zh' ? 'en' : 'zh';
+          await act(async () => { language.value = other; language.dispatchEvent(new window.Event('change', { bubbles: true })); });
+          assert.equal(location.pathname + location.search, `/${other}/${tool.slug}/${query}`);
           continue;
         }
         if (tool.kind === 'qrcode') {
