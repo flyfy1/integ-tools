@@ -110,6 +110,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .tool-related ul { list-style:none; padding:0; margin:0 0 16px; display:flex; flex-wrap:wrap; gap:8px 20px; }
 .tool-related a { color:var(--il-text); }
 .tool-languages { color:var(--il-muted); line-height:1.9; margin:0; }
-/* The feedback button sits right under the tool, on screen only. */
-.tool-feedback { margin:-20px 0 28px; color:var(--il-muted); }
-@media print { .tool-feedback { display:none; } }
+/* Feedback: always in the header, and asked for right under the tool. On screen only. */
+.tool-feedback { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin:-12px 0 32px; }
+.tool-feedback p { margin:0; color:var(--il-text); font-size:16px; line-height:1.5; }
+.tool-feedback button { min-height:44px; border-color:var(--il-text); font-weight:600; }
+.header-feedback { display:inline-flex; align-items:center; gap:7px; min-height:36px; margin-inline-end:4px; padding:0 12px; border:1px solid var(--il-text); border-radius:10px; background:transparent; color:var(--il-text); font:600 14px/1.2 system-ui,-apple-system,sans-serif; white-space:nowrap; cursor:pointer; }
+.header-feedback:hover { background:var(--il-hover); }
+.header-feedback:focus-visible { outline:2px solid var(--il-focus); outline-offset:2px; }
+.header-feedback svg { flex:none; }
+@media (max-width:700px) { .header-feedback { min-height:40px; padding:0 10px; } }
+@media print { .tool-feedback,.header-feedback { display:none; } }

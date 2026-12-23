@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FamilyBar } from "@integ-life/ui";
+import { feedbackText, openFeedback } from "./feedback";
 import { toolUse } from "./analytics";
 import { copy, homeMeta, locales, optionLabel, sisterTitle, sisters, type Locale } from "./i18n";
 import { tools, findTool, type Tool } from "./tools";
@@ -36,11 +37,12 @@ export function App(){
  // Tool intros are per-locale chunks (main.tsx loads the first one before rendering); re-render once a switched-to locale arrives.
  const [,setIntrosReady]=useState(0);
  useEffect(()=>{ if(introsLoaded(route.locale))return; let live=true; loadIntros(route.locale).then(()=>{ if(live)setIntrosReady(n=>n+1); },()=>{}); return()=>{live=false}; },[route.locale]);
- return <div className="app"><Header locale={route.locale}/>{tool?<ToolPage tool={tool} locale={route.locale}/>:<Home locale={route.locale}/>}<footer><b>{t.name}</b><span>{tool?.kind === "component-scanner" ? (route.locale === "zh" ? "扫描在本机处理；Debug 报告仅在你同意并提交后上传所选图片和诊断信息。" : "Scanning runs locally. Debug uploads your selected image and diagnostics only after consent and submission.") : t.privacyBody}</span><nav className="sister-row" aria-label={sisterTitle[route.locale]}><span>{sisterTitle[route.locale]}</span>{sisters.map(s=><a key={s.url} href={s.url}>{route.locale==="zh"?s.zh:s.en}</a>)}</nav><span>© {new Date().getFullYear()} integ.life</span></footer></div>
+ return <div className="app"><Header locale={route.locale} page={tool?.name??"Home page"}/>{tool?<ToolPage tool={tool} locale={route.locale}/>:<Home locale={route.locale}/>}<footer><b>{t.name}</b><span>{tool?.kind === "component-scanner" ? (route.locale === "zh" ? "扫描在本机处理；Debug 报告仅在你同意并提交后上传所选图片和诊断信息。" : "Scanning runs locally. Debug uploads your selected image and diagnostics only after consent and submission.") : t.privacyBody}</span><nav className="sister-row" aria-label={sisterTitle[route.locale]}><span>{sisterTitle[route.locale]}</span>{sisters.map(s=><a key={s.url} href={s.url}>{route.locale==="zh"?s.zh:s.en}</a>)}</nav><span>© {new Date().getFullYear()} integ.life</span></footer></div>
 }
-function Header({locale}:{locale:Locale}) {
+function Header({locale,page}:{locale:Locale,page:string}) {
  const t=copy[locale];
  return <FamilyBar product="tools" name={t.name} logo="/tools.svg" homeHref={routeUrl(locale)} onHome={()=>nav(locale)} locale={locale} status={t.local}
+  actions={<FeedbackButton key={`${locale} ${page}`} item={page} locale={locale} className="header-feedback"/>}
   language={{value:locale,options:locales.map(l=>({value:l,label:languageLabels[l]})),onChange:l=>switchLocale(l as Locale)}} />;
 }
 const languageLabels:Record<Locale,string>={en:"English",zh:"中文",es:"Español",hi:"हिन्दी",ar:"العربية",ja:"日本語",id:"Bahasa Indonesia"};
@@ -51,17 +53,14 @@ function Privacy({locale}:{locale:Locale}){const t=copy[locale];return <section 
 
 function ToolPage({tool,locale}:{tool:Tool,locale:Locale}){ const t=copy[locale],localized=localizeTool(tool,locale),guide=toolContent(tool,locale); useEffect(()=>{document.title=`${localized.name} — ${t.name}`},[localized.name,t.name]); return <main className="il-tool-page"><div className="breadcrumbs"><button onClick={()=>nav(locale)}>{t.browse}</button><span>/</span><span>{localized.name}</span></div><section className="tool-hero"><p className="eyebrow">{t[tool.category]} · {t.local}</p><h1>{localized.name}</h1><p>{heroText(tool,locale)}</p>{tool.category==="ai"&&<p className="note time-sensitive">{t.timeSensitive}</p>}</section><ToolBox tool={tool} locale={locale}/><ToolFeedback name={tool.name} locale={locale}/><section className="explain">{guide.about&&<div><p className="eyebrow">{t.about}</p><h2>{localized.name}</h2><p>{guide.about}</p></div>}<div><p className="eyebrow">{t.how}</p>{!guide.stepsFromHow&&<p>{localized.how}</p>}{guide.steps.length>0&&<ol className="tool-steps">{guide.steps.map(step=><li key={step}>{step}</li>)}</ol>}{guide.example&&<><p className="eyebrow">{exampleTitle[locale]}</p><pre className="tool-example">{guide.example}</pre></>}{guide.exampleOutput&&<><p className="eyebrow">{t.output}</p><pre className="tool-example tool-output">{guide.exampleOutput}</pre></>}{guide.startingRows&&<><p className="eyebrow">{startingValuesTitle[locale]}</p><p className="tool-sample-inputs">{guide.startingRows.inputs.map(row=>`${row.label}: ${row.value}`).join(" · ")}</p><ul className="tool-sample-results">{guide.startingRows.results.map(row=><li key={row.label}><span>{row.label}</span> <strong>{row.value}</strong></li>)}</ul></>}{tool.category==="finance"&&<p className="note">{t.note}</p>}</div></section>{tool.slug===VRAM_SLUG&&<LlmVram locale={locale} part="article"/>}{WORKSHEETS[tool.slug]&&<Worksheet slug={tool.slug} locale={locale} part="article"/>}<section className="tool-faq"><h2>{faqTitle[locale]}</h2>{guide.faq.map(item=><div key={item.q}><h3>{item.q}</h3><p>{item.a}</p></div>)}{tool.slug===VRAM_SLUG&&<LlmVram locale={locale} part="faq"/>}{WORKSHEETS[tool.slug]&&<Worksheet slug={tool.slug} locale={locale} part="faq"/>}</section><section className="tool-related"><h2>{relatedTitle[locale]}</h2><ul>{guide.related.map(other=><li key={other.slug}><a href={routeUrl(locale,other.slug)} onClick={event=>{event.preventDefault();nav(locale,other.slug);}}>{localizedName(other,locale)}</a></li>)}</ul><p className="tool-languages">{languagesTitle[locale]}: {locales.filter(l=>l!==locale).map((l,i)=><span key={l}>{i>0&&" · "}<a href={routeUrl(l,tool.slug)} lang={l} hrefLang={l} onClick={event=>{event.preventDefault();switchLocale(l);}}>{languageNames[l]}</a></span>)}</p></section><ToolComments slug={tool.slug} locale={locale}/></main> }
 
-/** The shared feedback button (integ-life/integ-feedback docs/widget.md): private, goes to the owner. Empty when its script is blocked. */
+/** Under the tool as well as in the header, for someone who has just used it. */
 function ToolFeedback({name,locale}:{name:string,locale:Locale}) {
- const host=useRef<HTMLDivElement>(null);
- useEffect(()=>{
-  const button=document.createElement("integ-feedback");
-  button.setAttribute("item",name);
-  button.setAttribute("lang",locale);
-  host.current?.append(button);
-  return()=>button.remove();
- },[name,locale]);
- return <div ref={host} className="tool-feedback"/>;
+ return <div className="tool-feedback"><p>{feedbackText[locale].ask}</p><FeedbackButton key={`${locale} ${name}`} item={name} locale={locale} className="il-control"/></div>;
+}
+function FeedbackButton({item,locale,className}:{item:string,locale:Locale,className:string}) {
+ const [failed,setFailed]=useState(false), text=feedbackText[locale];
+ return <button type="button" className={className} data-feedback={item} onClick={()=>{ setFailed(false); openFeedback(item,locale).catch(()=>setFailed(true)); }}>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg><span role="status">{failed?text.failed:text.button}</span></button>;
 }
 
 function ToolComments({slug,locale}:{slug:string,locale:Locale}) {

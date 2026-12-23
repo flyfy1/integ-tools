@@ -69,6 +69,7 @@ test('all localized routes mount with the already-loaded comments SDK', async ()
       const setValue = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
       await act(async () => { setValue.call(search, 'zzzz-no-matching-tool'); search.dispatchEvent(new window.Event('input', { bubbles: true })); });
       assert.equal(document.querySelectorAll('.catalog article').length, 0);
+      assert.equal(document.querySelector('.il-bar-actions .header-feedback').dataset.feedback, 'Home page');
       await act(async () => { setValue.call(search, ''); search.dispatchEvent(new window.Event('input', { bubbles: true })); });
       assert.equal(document.querySelectorAll('.catalog article').length, 69);
       for (const tool of tools) {
@@ -79,8 +80,8 @@ test('all localized routes mount with the already-loaded comments SDK', async ()
         const comments = document.querySelector('integ-comments');
         assert.equal(comments.loadedResource, `tool:${tool.slug}`);
         assert.equal(comments.loadedLanguage, locale);
-        const feedback = document.querySelectorAll('.tool-feedback integ-feedback');
-        assert.deepEqual([...feedback].map(el => [el.getAttribute('item'), el.lang]), [[tool.name, locale]]);
+        // Feedback: in the header, seen without scrolling, and again right under the tool. Both name the tool.
+        assert.deepEqual([...document.querySelectorAll('.il-bar-actions .header-feedback, .tool-feedback button')].map(el => el.dataset.feedback), [tool.name, tool.name]);
         if (tool.kind === 'component-scanner') {
           assert.ok(document.querySelector('video[playsinline]'));
           assert.equal(document.querySelectorAll('.scanner-bands select').length, 4);
