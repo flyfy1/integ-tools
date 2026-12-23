@@ -266,5 +266,13 @@
  "freelance-rate": {
   "intro": "Hitung berapa tarif per jam yang perlu Anda patok sebagai freelancer berdasarkan target pendapatan tahunan, biaya usaha, jam yang dapat ditagihkan per tahun, serta biaya platform dan pembayaran. Dengan nilai awal, tarif minimum per jam adalah 95,83 dan 106,48 termasuk biaya. Tersedia juga tarif per hari delapan jam dan target pendapatan bulanan.",
   "meta": "Hitung tarif per jam freelancer atau konsultan: tarif minimum, tarif termasuk biaya platform, tarif harian delapan jam, dan target pendapatan bulanan."
+ },
+ "name-tracing-generator": {
+  "intro": "Ketik satu nama atau tempel daftar kelas untuk membuat lembar menebalkan nama: contoh bergaris utuh, huruf putus-putus atau abu-abu muda, dan baris kosong. Satu halaman per nama dalam satu PDF.",
+  "meta": "Buat lembar menebalkan nama: tempel daftar kelas dan dapatkan satu halaman per anak dengan garis bantu, ukuran Letter atau A4. Satu PDF, gratis, tanpa akun."
+ },
+ "cursive-worksheet-generator": {
+  "intro": "Ketik kata, kalimat, atau huruf untuk membuat lembar latihan huruf sambung. Hurufnya benar-benar bersambung dan garis bantunya pas dengan tinggi huruf. Cetak atau simpan sebagai PDF.",
+  "meta": "Pembuat lembar latihan huruf sambung: kata, kalimat, atau Aa–Zz dengan huruf yang bersambung untuk ditebalkan. Letter atau A4, PDF tajam, gratis, tanpa akun."
  }
 }

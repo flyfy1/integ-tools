@@ -153,6 +153,17 @@ const iePrivacy: Record<Locale, string> = {
   id: "Tidak. Gambar dibuka, diedit, dan dienkode hanya di browser ini; tidak ada yang diunggah. File hasil ekspor tidak berisi metadata EXIF atau lokasi GPS.",
 };
 
+// Practice sheets: the explanation and most of the FAQ live in worksheets/text (lazy).
+const sheetSteps: Record<Locale, { names: string; text: string; settings: string; print: string }> = {
+  en: { names: "Type a name, or paste a class list with one name per line.", text: "Type words, sentences or letters, or start from one of the examples.", settings: "The preview changes as you type. Adjust the letter size, dashed or gray letters, rows and paper if you need to.", print: "Press “Download PDF” for one file with all pages, or “Print”. Print at 100% to keep the letter size." },
+  zh: { names: "输入一个名字，或粘贴全班名单，一行一个。", text: "输入单词、句子或字母，也可以从示例开始。", settings: "预览随输入更新。需要时再调整字高、虚线或浅灰、行数和纸张。", print: "点「下载 PDF」得到包含所有页的一个文件，或点「打印」。打印比例选 100%，字的大小才准确。" },
+  es: { names: "Escribe un nombre o pega la lista de la clase, un nombre por línea.", text: "Escribe palabras, frases o letras, o empieza con un ejemplo.", settings: "La vista previa cambia mientras escribes. Ajusta si hace falta el tamaño, el tipo de trazo, las filas y el papel.", print: "Pulsa «Descargar PDF» para obtener un archivo con todas las páginas, o «Imprimir». Imprime al 100 % para conservar el tamaño." },
+  hi: { names: "एक नाम लिखें, या कक्षा की सूची पेस्ट करें, हर पंक्ति में एक नाम।", text: "शब्द, वाक्य या अक्षर लिखें, या किसी उदाहरण से शुरू करें।", settings: "लिखते ही प्रीव्यू बदलता है। ज़रूरत हो तो आकार, डैश या ग्रे अक्षर, पंक्तियाँ और काग़ज़ बदलें।", print: "“PDF डाउनलोड करें” से सारे पेज एक फ़ाइल में मिलते हैं, या “प्रिंट करें” दबाएँ। सही आकार के लिए 100% पर प्रिंट करें।" },
+  ar: { names: "اكتب اسمًا أو الصق قائمة الصف، اسم واحد في كل سطر.", text: "اكتب كلمات أو جملًا أو حروفًا إنجليزية، أو ابدأ بأحد الأمثلة.", settings: "تتغير المعاينة أثناء الكتابة. عدّل المقاس ونوع الحروف والأسطر والورق عند الحاجة.", print: "اضغط «تنزيل PDF» للحصول على ملف واحد بكل الصفحات، أو «طباعة». اطبع بنسبة 100% للحفاظ على المقاس." },
+  ja: { names: "名前を入力するか、クラスの名簿を 1 行 1 人で貼り付けます。", text: "単語・文・文字を入力するか、例から始めます。", settings: "プレビューは入力に合わせて変わります。必要に応じて大きさ、点線かグレー、行数、用紙を調整します。", print: "「PDF をダウンロード」で全ページを 1 つのファイルに保存、または「印刷」を押します。大きさを保つには倍率 100% で印刷します。" },
+  id: { names: "Ketik satu nama, atau tempel daftar kelas dengan satu nama per baris.", text: "Ketik kata, kalimat, atau huruf, atau mulai dari salah satu contoh.", settings: "Pratinjau berubah saat Anda mengetik. Bila perlu, atur ukuran, jenis huruf, jumlah baris, dan kertas.", print: "Tekan “Unduh PDF” untuk satu file berisi semua halaman, atau “Cetak”. Cetak pada skala 100% agar ukurannya tepat." },
+};
+
 // VRAM calculator: names the two directions in words; the explanation and most of the FAQ live in llmVram/ (lazy).
 const vramSteps: Record<Locale, string[]> = {
   en: ["Under “What can I run?”, choose a card, a Mac or a number of GB. The list shows each model’s best level that fits.", "Click a model, or open “Will it fit?”, to see weights, KV cache and overhead for any level.", "Set the context length you really use; long contexts can need many GB.", "“Copy link” saves the current settings in the address."],
@@ -196,6 +207,9 @@ export function toolContent(tool: Tool, locale: Locale): ToolContent {
     steps = ieSteps[locale].map(step => fill(step, ieLabels[locale].tabs));
   } else if (tool.kind === "llm-vram") {
     steps = vramSteps[locale];
+  } else if (tool.kind === "worksheet") {
+    const s = sheetSteps[locale];
+    steps = [tool.slug === "name-tracing-generator" ? s.names : s.text, s.settings, s.print];
   } else if (tool.kind.startsWith("codex-")) {
     // Custom calculators with their own UI: the existing "how" paragraph is the guidance.
     steps = [];
@@ -222,11 +236,12 @@ export function toolContent(tool: Tool, locale: Locale): ToolContent {
   const whatAnswer = about || (calculator ? summary : summary && `${description} ${summary}`);
   const faq = [
     ...(whatAnswer ? [{ q: fill(q.what, { name }), a: whatAnswer }] : []),
-    { q: q.upload, a: tool.kind === "component-scanner" ? scannerPrivacy[locale] : tool.kind === "image-editor" ? iePrivacy[locale] : t.privacyBody },
+    // the worksheet pages answer this themselves, about names
+    ...(tool.kind === "worksheet" ? [] : [{ q: q.upload, a: tool.kind === "component-scanner" ? scannerPrivacy[locale] : tool.kind === "image-editor" ? iePrivacy[locale] : t.privacyBody }]),
     ...(tool.category === "finance" ? [{ q: q.advice, a: t.note }] : []),
     ...(tool.category === "ai" ? [{ q: q.prices, a: t.timeSensitive }] : []),
   ];
-  return { steps, stepsFromHow: ["component-scanner", "image-editor", "llm-vram"].includes(tool.kind), about, summary, example, exampleOutput, startingRows, faq, related: relatedTools(tool) };
+  return { steps, stepsFromHow: ["component-scanner", "image-editor", "llm-vram", "worksheet"].includes(tool.kind), about, summary, example, exampleOutput, startingRows, faq, related: relatedTools(tool) };
 }
 
 // Hero paragraph under the H1: the localized intro when there is one, else the description.

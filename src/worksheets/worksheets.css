@@ -1,0 +1,65 @@
+/* Practice sheets. Everything is under .ws or a ws- class; colours come from the shared --il-* tokens, the paper is always white. */
+.ws { display: grid; gap: 20px; font: 15px/1.5 system-ui, sans-serif; }
+.ws > * { min-width: 0; }
+.ws label { display: grid; gap: 6px; min-width: 0; margin: 0; color: var(--il-muted); font: 500 14px/1.4 system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
+.ws-write > label { margin-bottom: 6px; color: var(--il-text); font-size: 16px; font-weight: 600; }
+.ws :is(select, textarea) { width: 100%; min-width: 0; min-height: 44px; margin: 0; padding: 9px 10px; border: 1px solid var(--il-border); border-radius: 6px; background: var(--il-surface); color: var(--il-text); font: 16px/1.4 system-ui, sans-serif; }
+.ws textarea { display: block; min-height: 0; font-size: 18px; resize: vertical; }
+.ws .ws-hint { margin: 6px 0 0; color: var(--il-muted); font-size: 13px; }
+.ws button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--il-border); border-radius: var(--il-radius); background: transparent; color: var(--il-text); font: 500 15px system-ui, sans-serif; cursor: pointer; }
+.ws button:hover:not(:disabled) { border-color: var(--il-accent); }
+.ws button:disabled { opacity: .5; cursor: default; }
+.ws .primary { flex: 1; background: var(--il-accent); border-color: var(--il-accent); color: var(--il-on-accent); font-weight: 600; }
+.ws .primary small { font-size: 13px; font-weight: 400; white-space: nowrap; }
+.ws-actions { display: flex; gap: 10px; margin-top: 12px; }
+.ws-samples { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 8px; color: var(--il-muted); font-size: 14px; }
+.ws-samples button { min-height: 36px; padding: 4px 12px; font-size: 14px; }
+.ws-warn p { margin: 10px 0 0; padding: 10px 12px; border-inline-start: 3px solid #c9772b; background: var(--il-subtle); color: var(--il-text); font-size: 14px; overflow-wrap: anywhere; }
+
+.ws-paper { max-width: 640px; margin: 0 auto; border: 1px solid var(--il-border); background: #fff; aspect-ratio: 612 / 792; }
+.ws-paper:has(svg) { aspect-ratio: auto; }
+.ws-paper.wide { max-width: none; }
+.ws-paper svg, .ws-print svg { display: block; width: 100%; height: auto; }
+.ws-wait { margin: 0; padding: 40px 20px; color: #444; text-align: center; }
+.ws .ws-wait button { color: #222; }
+.ws-pager { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.ws-pager button { min-width: 44px; font-size: 20px; }
+.ws-pager i { display: block; font-style: normal; }
+[dir="rtl"] .ws-pager i { transform: scaleX(-1); }
+
+.ws-set { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: end; align-content: start; }
+.ws-set :is(details, .ws-hint) { grid-column: 1 / -1; }
+.ws-set > .ws-hint { margin: 0; }
+.ws-set summary { min-height: 44px; padding: 10px 0; color: var(--il-accent); font-weight: 600; cursor: pointer; }
+.ws-set details > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ws .ws-check { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; min-height: 32px; color: var(--il-text); }
+.ws-check input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--il-accent); }
+
+@media (max-width: 899px) {
+  .ws { gap: 14px; }
+  .ws textarea { height: 88px; }
+  .ws-samples button { padding: 4px 9px; }
+}
+@media (min-width: 900px) {
+  .ws { grid-template-columns: 350px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 20px 32px; }
+  .ws-view { grid-column: 2; grid-row: 1 / 3; }
+}
+
+.ws-article { max-width: 850px; padding: 0 0 40px; }
+.ws-article h2 { margin: 28px 0 8px; font-size: 22px; font-weight: 600; }
+.ws-article h2:first-child { margin-top: 0; }
+.ws-article :is(p, ul) { margin: 0 0 12px; color: var(--il-muted); line-height: 1.7; }
+.ws-article ul { padding-inline-start: 20px; }
+.ws-article li { margin-bottom: 6px; }
+.ws-article b { color: var(--il-text); font-weight: 600; }
+.ws-article a { color: var(--il-accent); }
+.ws-article .ws-fonts { font-size: 13px; }
+
+.ws-print { display: none; }
+@media print {
+  html.ws-on, html.ws-on body { margin: 0; padding: 0; background: #fff; }
+  html.ws-on body > :not(.ws-print) { display: none !important; }
+  html.ws-on .ws-print { display: block; }
+  .ws-print > div { overflow: hidden; break-after: page; break-inside: avoid; }
+  .ws-print > div:last-child { break-after: auto; }
+}

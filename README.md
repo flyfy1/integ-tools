@@ -2,7 +2,7 @@
 
 Privacy-first browser utilities and practical calculators for
 [tools.integ.life](https://tools.integ.life). The site is fully static, runs
-tool inputs locally, and publishes 476 indexable pages in English, Chinese,
+tool inputs locally, and publishes 490 indexable pages in English, Chinese,
 Spanish, Hindi, Arabic, Japanese, and Indonesian.
 
 ## Development
@@ -49,6 +49,19 @@ Add a model:
 Cards and the default GPU share of Mac memory are in `data/hardware.json`, each with its source. Texts are in
 `text/<locale>.ts`; model and quantization names are not translated. The calculator started as a standalone project;
 this copy is the maintained one.
+
+## Practice sheets
+
+`/en/name-tracing-generator/` and `/en/cursive-worksheet-generator/`, code in `src/worksheets/`. The pages, the layout
+and HarfBuzz are lazy chunks; the letter data in `public/worksheet-fonts/` loads on these pages only.
+
+- `letters.ts` turns text into pen strokes. `layout.ts` makes rows and pages in points from them. The preview, the
+  print view and `pdf.ts` all draw that one result, so a new sheet type only needs its own entries and settings.
+- The letters are single lines, not outlines, so dashes are clean and the guides sit on the measured heights.
+  `scripts/build-worksheet-fonts.py` derives them from Quicksand and Playwrite US Trad (SIL OFL 1.1). The licence files
+  are next to the data and must stay there. The results may not be called Quicksand, which is a reserved name.
+- In cursive, HarfBuzz applies the font's joining rules. `tests/worksheets.test.mjs` checks every pair of letters.
+- Names are children's personal data: never put them in the address, storage, analytics or a file name.
 
 ## Component camera reader
 

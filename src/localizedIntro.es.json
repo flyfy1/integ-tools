@@ -266,5 +266,13 @@
  "freelance-rate": {
   "intro": "Calcula cuánto cobrar por hora como freelance a partir del objetivo anual de ingresos, los gastos del negocio, las horas facturables al año y las comisiones de plataforma. Con los valores iniciales, la tarifa mínima es 95,83 por hora y 106,48 con comisiones. También da la tarifa diaria de ocho horas y el objetivo mensual de ingresos.",
   "meta": "Calcula tu tarifa por hora como freelance o consultor: tarifa mínima, tarifa con comisiones de plataforma, tarifa diaria y objetivo mensual de ingresos."
+ },
+ "name-tracing-generator": {
+  "intro": "Escribe un nombre o pega la lista de la clase y obtén fichas para repasar: un modelo en trazo continuo, letras discontinuas o en gris claro y filas vacías. Una página por nombre, todo en un solo PDF.",
+  "meta": "Crea fichas para repasar nombres: pega la lista de clase y obtén una página por niño, con líneas guía, en Carta o A4. Un solo PDF, gratis y sin cuenta."
+ },
+ "cursive-worksheet-generator": {
+  "intro": "Escribe palabras, frases o letras y obtén fichas de cursiva para repasar, con letras unidas de verdad y líneas guía a la altura correcta. Imprime o guarda en PDF.",
+  "meta": "Generador de fichas de cursiva: palabras, frases o el abecedario con letras unidas, para repasar y copiar. Carta o A4, PDF nítido, gratis y sin cuenta."
  }
 }

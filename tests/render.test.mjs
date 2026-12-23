@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { build } from 'vite';
 import react from '@vitejs/plugin-react';
 import { JSDOM } from 'jsdom';
@@ -14,6 +15,9 @@ const dom = new JSDOM('<div id="root"></div>', { url: 'https://tools.integ.life/
 for (const key of ['window', 'document', 'location', 'history', 'localStorage', 'HTMLElement', 'PopStateEvent']) globalThis[key] = dom.window[key];
 for (const key of ['addEventListener', 'removeEventListener', 'dispatchEvent']) globalThis[key] = dom.window[key].bind(dom.window);
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+// The worksheet pages fetch their letters from the site itself.
+const fetchOutside = globalThis.fetch;
+globalThis.fetch = async (url, init) => (String(url).startsWith('/worksheet-fonts/') ? new Response(await readFile(`public${url}`)) : fetchOutside(url, init));
 dom.window.Element.prototype.scrollIntoView = () => {}; // not in jsdom
 // Match the production SDK: resource is getter-only and consumed on connection.
 class IntegComments extends HTMLElement {
@@ -37,8 +41,8 @@ test('all localized routes mount with the already-loaded comments SDK', async ()
     await act(async () => root.render(createElement(App)));
     for (const locale of locales) {
       await navigate(`/${locale}/`);
-      assert.equal(document.querySelectorAll('.catalog article').length, 67);
-      assert.equal(document.querySelectorAll('.card-category svg[aria-hidden="true"]').length, 67);
+      assert.equal(document.querySelectorAll('.catalog article').length, 69);
+      assert.equal(document.querySelectorAll('.card-category svg[aria-hidden="true"]').length, 69);
       assert.equal(document.querySelectorAll('.trust-column svg[aria-hidden="true"]').length, 3);
       assert.equal(document.querySelector('.hero-art').getAttribute('alt'), '');
       const t = copy[locale];
@@ -66,7 +70,7 @@ test('all localized routes mount with the already-loaded comments SDK', async ()
       await act(async () => { setValue.call(search, 'zzzz-no-matching-tool'); search.dispatchEvent(new window.Event('input', { bubbles: true })); });
       assert.equal(document.querySelectorAll('.catalog article').length, 0);
       await act(async () => { setValue.call(search, ''); search.dispatchEvent(new window.Event('input', { bubbles: true })); });
-      assert.equal(document.querySelectorAll('.catalog article').length, 67);
+      assert.equal(document.querySelectorAll('.catalog article').length, 69);
       for (const tool of tools) {
         await navigate(`/${locale}/${tool.slug}/`);
         assert.equal(document.querySelector('.tool-hero .time-sensitive')?.textContent ?? null, tool.category === 'ai' ? t.timeSensitive : null);
@@ -100,6 +104,18 @@ test('all localized routes mount with the already-loaded comments SDK', async ()
           const query = location.search, language = document.querySelector('.il-icon-slot--language select'), other = locale === 'zh' ? 'en' : 'zh';
           await act(async () => { language.value = other; language.dispatchEvent(new window.Event('change', { bubbles: true })); });
           assert.equal(location.pathname + location.search, `/${other}/${tool.slug}/${query}`);
+          continue;
+        }
+        if (tool.kind === 'worksheet') {
+          // Lazy chunk and letter data: a finished sheet is there without pressing anything.
+          for (let attempt = 0; !document.querySelector('.ws-paper svg') && attempt < 200; attempt++) await act(async () => { await new Promise(resolve => setTimeout(resolve, 25)); });
+          assert.ok(document.querySelectorAll('.ws-paper svg path').length > 10, `${locale}/${tool.slug}: sample sheet`);
+          assert.doesNotMatch(document.querySelector('.il-tool-page').textContent, /NaN|undefined|\{\w+\}/, `${locale}/${tool.slug}`);
+          assert.ok(document.querySelectorAll('.tool-faq h3').length >= 3);
+          const box = document.getElementById('ws-text'), write = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value').set;
+          await act(async () => { write.call(box, 'Ana 李'); box.dispatchEvent(new window.Event('input', { bubbles: true })); });
+          assert.match(document.querySelector('.ws-warn').textContent, /李/);
+          assert.doesNotMatch(location.href + JSON.stringify({ ...localStorage }), /Ana/);
           continue;
         }
         if (tool.kind === 'qrcode') {

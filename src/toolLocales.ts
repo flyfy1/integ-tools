@@ -445,6 +445,8 @@ const addedNames: Record<
     hi: "फ्रीलांस प्रति घंटा दर",
     ar: "حاسبة سعر العمل الحر",
   },
+  "name-tracing-generator": { zh: "英文名字描红生成器", es: "Generador de nombres para repasar", hi: "नाम ट्रेसिंग वर्कशीट जेनरेटर", ar: "مولّد أوراق تتبع الأسماء", ja: "名前なぞり書きシート作成ツール", id: "Pembuat Lembar Menebalkan Nama" },
+  "cursive-worksheet-generator": { zh: "英文草书练习纸生成器", es: "Generador de fichas de cursiva", hi: "कर्सिव वर्कशीट जेनरेटर", ar: "مولّد أوراق الخط الإنجليزي المتصل", ja: "筆記体練習シート作成ツール", id: "Pembuat Lembar Latihan Huruf Sambung" },
   "llm-vram-calculator": { zh: "LLM 显存计算器", es: "Calculadora de VRAM para LLM", hi: "LLM VRAM कैलकुलेटर", ar: "حاسبة VRAM لنماذج LLM", ja: "LLM VRAM 計算ツール", id: "Kalkulator VRAM LLM" },
   "image-editor": { zh: "图片编辑", es: "Editor de imágenes", hi: "इमेज एडिटर", ar: "محرر الصور", ja: "画像エディター", id: "Editor Gambar" },
   "codex-plan-cost": { zh: "Codex 订阅成本比较器", es: "Comparador de costes de Codex", hi: "Codex प्लान लागत तुलना", ar: "مقارنة تكلفة خطط Codex", ja: "Codex プラン料金比較", id: "Perbandingan Biaya Paket Codex" },
@@ -726,6 +728,8 @@ export function localizedName(tool: Tool, locale: Locale) {
 // Hand-written zh descriptions for the most searched tools; others use the template below.
 const zhDescriptions: Record<string, string> = {
   "json-formatter": "在线格式化、压缩和校验 JSON，语法有错会直接提示。数据只在浏览器本地处理，接口返回和配置文件不会被上传。",
+  "name-tracing-generator": "为一个孩子或整个班制作英文名字描红练习纸。粘贴名单，每人一页，存成一个 PDF 或直接打印。",
+  "cursive-worksheet-generator": "把单词、句子或字母变成英文草书描写练习纸，字母真正连笔，线格与字高对齐，可打印或存成 PDF。",
   "llm-vram-calculator": "看看你的显卡或 Mac 能跑哪些开源大模型、用哪个量化档位；也可以选一个模型，算出它需要多少显存。",
   "image-editor": "裁剪、旋转、调整尺寸，加背景色、留白和圆角，再导出 PNG、JPEG 或 WebP，并自动去除 EXIF。图片只在浏览器本地处理，不会上传。",
   "qr-code-generator": "把网址或文字做成二维码，可调纠错级别、尺寸、边距和颜色，下载 PNG 或 SVG。二维码在浏览器本地生成，内容不会上传。",
